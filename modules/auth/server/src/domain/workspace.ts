@@ -1,3 +1,5 @@
+import type { WorkspaceRole } from "@thatlad/config"
+
 export interface WorkspaceEntity {
   id: string
   projectId: string
@@ -10,6 +12,6 @@ export interface WorkspaceMembershipEntity {
   id: string
   workspaceId: string
   userId: string
-  role: string
+  role: WorkspaceRole
   createdAt: Date
 }

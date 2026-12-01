@@ -1,10 +1,12 @@
+import type { OrgRole } from "@thatlad/config"
+
 import type {
   OrganizationEntity,
   OrganizationMemberEntity,
 } from "../domain/organization"
 import type { IOrganizationDao } from "../ports/organization-dao"
 
-/** In-memory DAO for Phase 0 — replace with Drizzle DAO in Phase 2. */
+/** In-memory DAO — kept for port completeness; composition uses Drizzle. */
 export class MemoryOrganizationDao implements IOrganizationDao {
   private readonly organizations = new Map<string, OrganizationEntity>()
   private readonly members: OrganizationMemberEntity[] = []
@@ -23,5 +25,42 @@ export class MemoryOrganizationDao implements IOrganizationDao {
 
   async addMember(member: OrganizationMemberEntity): Promise<void> {
     this.members.push(member)
+  }
+
+  async listMembers(
+    organizationId: string
+  ): Promise<OrganizationMemberEntity[]> {
+    return this.members.filter(
+      (member) => member.organizationId === organizationId
+    )
+  }
+
+  async findMemberById(
+    memberId: string
+  ): Promise<OrganizationMemberEntity | null> {
+    return this.members.find((member) => member.id === memberId) ?? null
+  }
+
+  async findMemberByOrgAndUser(
+    organizationId: string,
+    consoleUserId: string
+  ): Promise<OrganizationMemberEntity | null> {
+    return (
+      this.members.find(
+        (member) =>
+          member.organizationId === organizationId &&
+          member.consoleUserId === consoleUserId
+      ) ?? null
+    )
+  }
+
+  async updateMemberRole(memberId: string, role: OrgRole): Promise<void> {
+    const member = this.members.find((item) => item.id === memberId)
+    if (member) member.role = role
+  }
+
+  async removeMember(memberId: string): Promise<void> {
+    const index = this.members.findIndex((member) => member.id === memberId)
+    if (index >= 0) this.members.splice(index, 1)
   }
 }

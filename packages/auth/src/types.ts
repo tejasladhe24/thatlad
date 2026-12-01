@@ -1,4 +1,4 @@
-import type { OrgRole } from "@thatlad/config"
+import type { OrgRole, WorkspaceRole } from "@thatlad/config"
 
 /** Plane A — console identity */
 export interface ConsoleUser {
@@ -48,7 +48,7 @@ export interface AppUser {
 export interface WorkspaceMembership {
   workspaceId: string
   userId: string
-  role: string
+  role: WorkspaceRole
 }
 
 export interface AuthClientOptions {

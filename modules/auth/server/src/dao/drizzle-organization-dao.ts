@@ -1,5 +1,6 @@
-import { eq } from "drizzle-orm"
+import { and, eq } from "drizzle-orm"
 
+import type { OrgRole } from "@thatlad/config"
 import type { ConsoleDb } from "@thatlad/platform-db"
 import { organizationMembers, organizations } from "@thatlad/platform-db/schema"
 
@@ -44,6 +45,57 @@ export class DrizzleOrganizationDao implements IOrganizationDao {
       createdAt: member.createdAt,
     })
   }
+
+  async listMembers(
+    organizationId: string
+  ): Promise<OrganizationMemberEntity[]> {
+    const rows = await this.db
+      .select()
+      .from(organizationMembers)
+      .where(eq(organizationMembers.organizationId, organizationId))
+    return rows.map(toMember)
+  }
+
+  async findMemberById(
+    memberId: string
+  ): Promise<OrganizationMemberEntity | null> {
+    const [row] = await this.db
+      .select()
+      .from(organizationMembers)
+      .where(eq(organizationMembers.id, memberId))
+      .limit(1)
+    return row ? toMember(row) : null
+  }
+
+  async findMemberByOrgAndUser(
+    organizationId: string,
+    consoleUserId: string
+  ): Promise<OrganizationMemberEntity | null> {
+    const [row] = await this.db
+      .select()
+      .from(organizationMembers)
+      .where(
+        and(
+          eq(organizationMembers.organizationId, organizationId),
+          eq(organizationMembers.consoleUserId, consoleUserId)
+        )
+      )
+      .limit(1)
+    return row ? toMember(row) : null
+  }
+
+  async updateMemberRole(memberId: string, role: OrgRole): Promise<void> {
+    await this.db
+      .update(organizationMembers)
+      .set({ role })
+      .where(eq(organizationMembers.id, memberId))
+  }
+
+  async removeMember(memberId: string): Promise<void> {
+    await this.db
+      .delete(organizationMembers)
+      .where(eq(organizationMembers.id, memberId))
+  }
 }
 
 function toOrganization(
@@ -53,6 +105,18 @@ function toOrganization(
     id: row.id,
     name: row.name,
     slug: row.slug,
+    createdAt: row.createdAt,
+  }
+}
+
+function toMember(
+  row: typeof organizationMembers.$inferSelect
+): OrganizationMemberEntity {
+  return {
+    id: row.id,
+    organizationId: row.organizationId,
+    consoleUserId: row.consoleUserId,
+    role: row.role,
     createdAt: row.createdAt,
   }
 }

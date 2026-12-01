@@ -25,6 +25,10 @@ export class ProjectService {
     return project
   }
 
+  async getProject(id: string): Promise<ProjectEntity | null> {
+    return this.projectDao.findById(id)
+  }
+
   async listProjects(organizationId: string): Promise<ProjectEntity[]> {
     return this.projectDao.listByOrganizationId(organizationId)
   }
