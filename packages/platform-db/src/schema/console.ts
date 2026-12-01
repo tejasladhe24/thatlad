@@ -1,5 +1,6 @@
 import { ORG_ROLES } from "@thatlad/config"
 import {
+  boolean,
   pgEnum,
   pgTable,
   text,
@@ -9,7 +10,7 @@ import {
 
 /**
  * Plane A + control-plane tables for `thatlad_console`.
- * better-auth tables will be added beside these in Phase 2.
+ * better-auth primary tables land in ticket 6 beside these.
  */
 
 export const orgRoleEnum = pgEnum("org_role", ORG_ROLES)
@@ -74,7 +75,7 @@ export const projectModules = pgTable(
       .notNull()
       .references(() => projects.id),
     moduleId: text("module_id").notNull(),
-    enabled: text("enabled").notNull().default("true"),
+    enabled: boolean("enabled").notNull().default(true),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),

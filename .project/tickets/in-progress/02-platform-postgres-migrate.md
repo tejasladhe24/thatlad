@@ -1,6 +1,6 @@
 # 2 — Platform Postgres migrate
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
 **Depends on:** [1](./01-project-tickets-and-docs-index.md)
 
@@ -21,9 +21,9 @@ Run real Drizzle migrations for platform auth DBs (`thatlad_console` / `thatlad_
 
 ## Done when
 
-- [ ] Migrations apply cleanly on fresh `docker compose up`
-- [ ] Schema matches Organization / Member / Project / Workspace ports used by auth module
-- [ ] Docs: how to migrate locally
+- [x] Migrations apply cleanly on fresh `docker compose up`
+- [x] Schema matches Organization / Member / Project / Workspace ports used by auth module
+- [x] Docs: how to migrate locally
 
 ## Verify
 

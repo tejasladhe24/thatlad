@@ -13,7 +13,9 @@
     "ci": "turbo run //#lint //#format:check typecheck build",
     "thatlad": "node framework/bin/thatlad.js",
     "db:up": "docker compose up -d",
-    "db:down": "docker compose down"
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @thatlad/platform-db db:generate",
+    "db:migrate": "pnpm --filter @thatlad/platform-db db:migrate"
   },
   "devDependencies": {
     "@eslint/js": "^10",

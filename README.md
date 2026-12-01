@@ -47,11 +47,13 @@ nvm use
 corepack enable
 pnpm install
 docker compose up -d
+cp .env.example .env.local   # once
+pnpm db:migrate
 pnpm thatlad help
 pnpm typecheck
 ```
 
-Copy [`.env.example`](./.env.example) to `.env.local` when you start platform services.
+Migrate applies platform schema to `thatlad_console` / `thatlad_app_auth` (see [`packages/platform-db/README.md`](./packages/platform-db/README.md)). Copy [`.env.example`](./.env.example) to `.env.local` for `CONSOLE_DATABASE_URL` and `APP_AUTH_DATABASE_URL`.
 
 ## Coding standards
 

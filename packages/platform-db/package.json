@@ -17,14 +17,22 @@
   "scripts": {
     "build": "pnpm run build:types",
     "build:types": "tsc -b && node ../../tooling/typescript-config/rewrite-dts-aliases.mjs .",
-    "typecheck": "pnpm run build:types"
+    "typecheck": "pnpm run build:types && tsc -p tsconfig.tooling.json --noEmit",
+    "db:generate:console": "drizzle-kit generate --config drizzle.config.console.ts",
+    "db:generate:app-auth": "drizzle-kit generate --config drizzle.config.app-auth.ts",
+    "db:generate": "pnpm run db:generate:console && pnpm run db:generate:app-auth",
+    "db:migrate": "tsx scripts/migrate.ts"
   },
   "dependencies": {
     "@thatlad/config": "workspace:*",
-    "drizzle-orm": "^0.45.1"
+    "drizzle-orm": "^0.45.1",
+    "postgres": "^4.2.0"
   },
   "devDependencies": {
     "@tooling/typescript-config": "workspace:*",
+    "@types/node": "^24.19.2",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
     "typescript": "~6.0.2"
   }
 }
