@@ -46,9 +46,7 @@ export function thatladPlugin(options: ThatladVitePluginOptions = {}): Plugin {
           const viewPath = record.viewPaths[view]
           if (!viewPath) continue
           const varName = `view_${index}_${view.replace(/-/g, "_")}`
-          imports.push(
-            `import ${varName} from "${toImportPath(viewPath)}";`
-          )
+          imports.push(`import ${varName} from "${toImportPath(viewPath)}";`)
           viewEntries.push(`${JSON.stringify(view)}: ${varName}`)
         }
 

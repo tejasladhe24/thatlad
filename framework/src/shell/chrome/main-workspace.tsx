@@ -16,9 +16,7 @@ export type MainWorkspaceProps = {
   dashboard?: ComponentType
 }
 
-export function MainWorkspace({
-  dashboard,
-}: MainWorkspaceProps): ReactElement {
+export function MainWorkspace({ dashboard }: MainWorkspaceProps): ReactElement {
   const { activeViewId } = useShellState()
   const isHome = activeViewId === SHELL_HOME_VIEW
   const isSettings = activeViewId === SHELL_SETTINGS_VIEW

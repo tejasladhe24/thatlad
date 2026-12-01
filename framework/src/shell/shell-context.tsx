@@ -7,7 +7,10 @@ import {
   type ReactNode,
 } from "react"
 
-import type { ExtensionRegistry, ShellExtensionEntry } from "../extensions/types.ts"
+import type {
+  ExtensionRegistry,
+  ShellExtensionEntry,
+} from "../extensions/types.ts"
 import type { IShellStore, ShellState } from "./ports.ts"
 import { ShellStore } from "./shell-store.ts"
 

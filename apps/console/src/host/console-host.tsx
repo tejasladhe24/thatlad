@@ -41,7 +41,9 @@ export function ConsoleHostProvider({
 
   return (
     <ConsoleHostContext.Provider value={value}>
-      <PlatformClientProvider client={client}>{children}</PlatformClientProvider>
+      <PlatformClientProvider client={client}>
+        {children}
+      </PlatformClientProvider>
     </ConsoleHostContext.Provider>
   )
 }

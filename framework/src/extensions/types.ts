@@ -1,9 +1,6 @@
 import type { ComponentType } from "react"
 
-import type {
-  ExtensionMeta,
-  ExtensionRightSheetMeta,
-} from "./meta-schema.ts"
+import type { ExtensionMeta, ExtensionRightSheetMeta } from "./meta-schema.ts"
 import type { ExtensionViewName } from "./view-names.ts"
 
 export type { ExtensionViewName } from "./view-names.ts"

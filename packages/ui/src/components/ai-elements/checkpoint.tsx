@@ -1,17 +1,17 @@
-"use client";
+"use client"
 
-import { Button } from "@workspace/ui/components/button";
-import { Separator } from "@workspace/ui/components/separator";
+import { Button } from "@workspace/ui/components/button"
+import { Separator } from "@workspace/ui/components/separator"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@workspace/ui/components/tooltip";
-import { cn } from "@workspace/ui/lib/utils";
-import { BookmarkIcon, type LucideProps } from "lucide-react";
-import type { ComponentProps, HTMLAttributes } from "react";
+} from "@workspace/ui/components/tooltip"
+import { cn } from "@workspace/ui/lib/utils"
+import { BookmarkIcon, type LucideProps } from "lucide-react"
+import type { ComponentProps, HTMLAttributes } from "react"
 
-export type CheckpointProps = HTMLAttributes<HTMLDivElement>;
+export type CheckpointProps = HTMLAttributes<HTMLDivElement>
 
 export const Checkpoint = ({
   className,
@@ -19,15 +19,18 @@ export const Checkpoint = ({
   ...props
 }: CheckpointProps) => (
   <div
-    className={cn("flex items-center gap-0.5 text-muted-foreground overflow-hidden", className)}
+    className={cn(
+      "flex items-center gap-0.5 overflow-hidden text-muted-foreground",
+      className
+    )}
     {...props}
   >
     {children}
     <Separator />
   </div>
-);
+)
 
-export type CheckpointIconProps = LucideProps;
+export type CheckpointIconProps = LucideProps
 
 export const CheckpointIcon = ({
   className,
@@ -36,15 +39,15 @@ export const CheckpointIcon = ({
 }: CheckpointIconProps) =>
   children ?? (
     <BookmarkIcon className={cn("size-4 shrink-0", className)} {...props} />
-  );
+  )
 
 export type CheckpointTriggerProps = ComponentProps<typeof Button> & {
-  tooltip?: string;
-};
+  tooltip?: string
+}
 
 export const CheckpointTrigger = ({
   children,
-  className,
+  className: _className,
   variant = "ghost",
   size = "sm",
   tooltip,
@@ -52,7 +55,13 @@ export const CheckpointTrigger = ({
 }: CheckpointTriggerProps) =>
   tooltip ? (
     <Tooltip>
-      <TooltipTrigger render={<Button size={size} type="button" variant={variant} {...props} />}>{children}</TooltipTrigger>
+      <TooltipTrigger
+        render={
+          <Button size={size} type="button" variant={variant} {...props} />
+        }
+      >
+        {children}
+      </TooltipTrigger>
       <TooltipContent align="start" side="bottom">
         {tooltip}
       </TooltipContent>
@@ -61,4 +70,4 @@ export const CheckpointTrigger = ({
     <Button size={size} type="button" variant={variant} {...props}>
       {children}
     </Button>
-  );
+  )

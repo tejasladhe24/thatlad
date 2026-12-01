@@ -7,6 +7,8 @@ alwaysApply: true
 
 Read and follow root `AGENTS.md`.
 
+For commits and PRs, follow `.agents/skills/thatlad-git-workflow/SKILL.md` (`bun run ci` before every PR to `dev` or `main`; squash one ticket → `dev`; stack + rebase-merge to batch; `DEPLOYMENT dev->main: …` → `main`).
+
 ## Required on every change
 
 - SOLID + constructor dependency injection; wire concretes only in a composition root

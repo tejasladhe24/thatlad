@@ -62,7 +62,10 @@ export function CommandPalette(): ReactElement {
           <CommandItem value="home" onSelect={() => go(SHELL_HOME_VIEW)}>
             Home
           </CommandItem>
-          <CommandItem value="settings" onSelect={() => go(SHELL_SETTINGS_VIEW)}>
+          <CommandItem
+            value="settings"
+            onSelect={() => go(SHELL_SETTINGS_VIEW)}
+          >
             Settings
           </CommandItem>
           <CommandItem

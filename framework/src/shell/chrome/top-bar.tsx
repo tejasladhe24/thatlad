@@ -32,7 +32,7 @@ export function TopBar(): ReactElement {
   return (
     <header
       data-slot="top-bar"
-      className="flex h-10 px-2 shrink-0 items-center gap-2 border-b border-border bg-sidebar text-sm text-foreground"
+      className="flex h-10 shrink-0 items-center gap-2 border-b border-border bg-sidebar px-2 text-sm text-foreground"
     >
       <div data-slot="top-bar-start" className="flex items-center gap-1">
         <Button
@@ -51,7 +51,7 @@ export function TopBar(): ReactElement {
 
       <div
         data-slot="top-bar-center"
-        className="flex min-w-0 flex-1 items-center gap-2 justify-center"
+        className="flex min-w-0 flex-1 items-center justify-center gap-2"
       >
         <div className="truncate text-sm font-medium tracking-tight">
           {title}

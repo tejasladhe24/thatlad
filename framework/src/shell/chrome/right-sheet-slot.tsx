@@ -40,7 +40,8 @@ export function RightSheetSlot(): ReactElement | null {
               <SheetTitle>
                 {extension.rightSheetMeta?.label ?? extension.name}
               </SheetTitle>
-              {extension.rightSheetMeta?.description || extension.description ? (
+              {extension.rightSheetMeta?.description ||
+              extension.description ? (
                 <SheetDescription>
                   {extension.rightSheetMeta?.description ??
                     extension.description}

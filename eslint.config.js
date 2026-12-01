@@ -59,6 +59,19 @@ export default tseslint.config(
       "react-refresh/only-export-components": "off",
     },
   },
+  // Vendored shadcn AI elements use latest-ref / motion.create patterns that trip
+  // React Compiler eslint rules; keep recommended rules elsewhere.
+  {
+    files: ["packages/ui/src/components/ai-elements/**/*.{ts,tsx}"],
+    rules: {
+      "react-hooks/refs": "off",
+      "react-hooks/static-components": "off",
+      "react-hooks/immutability": "off",
+      "@typescript-eslint/no-explicit-any": "off",
+      // Switch-assigned icon/emoji locals then rendered via `children ?? value`.
+      "no-useless-assignment": "off",
+    },
+  },
   {
     files: [
       "framework/src/cli/**/*.{ts,tsx}",
