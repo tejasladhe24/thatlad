@@ -21,13 +21,13 @@ Never push commits straight to `dev` or `main`. Land changes only via pull reque
 
 Match AgencyOS / existing thatlad practice:
 
-| Kind                         | Pattern                                      | Example                                      |
-| ---------------------------- | -------------------------------------------- | -------------------------------------------- |
-| Single ticket                | `<type>/<ticket>-<short-slug>`               | `feat/3-auth-drizzle-daos`                   |
-| Multi-ticket on one branch   | `<type>/<ticket>-<ticket>-<short-slug>`      | `feat/181-194-platform-client-project-env`   |
-| Stack (batch → `dev`)        | `stack/dev-tickets-<n>-<n>-…`                | `stack/dev-tickets-2-3-4`                    |
-| Docs / tooling / tickets     | `chore/<ticket>-<short-slug>`                | `chore/1-project-tickets-docs-index`         |
-| Bugfix                      | `fix/<ticket>-<short-slug>`                 | `fix/8-right-sheet-triggers`                |
+| Kind                       | Pattern                                 | Example                                    |
+| -------------------------- | --------------------------------------- | ------------------------------------------ |
+| Single ticket              | `<type>/<ticket>-<short-slug>`          | `feat/3-auth-drizzle-daos`                 |
+| Multi-ticket on one branch | `<type>/<ticket>-<ticket>-<short-slug>` | `feat/181-194-platform-client-project-env` |
+| Stack (batch → `dev`)      | `stack/dev-tickets-<n>-<n>-…`           | `stack/dev-tickets-2-3-4`                  |
+| Docs / tooling / tickets   | `chore/<ticket>-<short-slug>`           | `chore/1-project-tickets-docs-index`       |
+| Bugfix                     | `fix/<ticket>-<short-slug>`             | `fix/8-right-sheet-triggers`               |
 
 - `<type>` is `feat` | `fix` | `chore` (same picker as commit titles).
 - `<ticket>` is the number from `.project/tickets/` (no leading zeros required in the branch name).
@@ -73,10 +73,10 @@ Agents: build/merge a stack only when the user asks (or clearly wants to batch o
 
 Today thatlad only runs **CI** on push/PR to `dev` and `main` ([`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml)). There is **no** Cloudflare (or other) deploy workflow yet — that lands with later Phase 3 tickets.
 
-| After merge into | Current behavior                          | Later (Phase 3+)                                      |
-| ---------------- | ----------------------------------------- | ----------------------------------------------------- |
-| **`dev`**        | CI on push                                | Staging deploy (adapter TBD)                          |
-| **`main`**       | CI on push                                | Production deploy (adapter TBD)                       |
+| After merge into | Current behavior | Later (Phase 3+)                |
+| ---------------- | ---------------- | ------------------------------- |
+| **`dev`**        | CI on push       | Staging deploy (adapter TBD)    |
+| **`main`**       | CI on push       | Production deploy (adapter TBD) |
 
 PRs never deploy. Do not invent deploy steps in PR bodies until a deploy workflow exists.
 
@@ -181,10 +181,10 @@ DEPLOYMENT dev->main: 1 2 3
 
 ## Cherry-picked commits
 
-| Ticket | Commit    | Title                                      |
-| ------ | --------- | ------------------------------------------ |
-| 3      | `abc1234` | feat(3): auth drizzle daos                 |
-| 2      | `def5678` | feat(2): platform postgres migrate         |
+| Ticket | Commit    | Title                              |
+| ------ | --------- | ---------------------------------- |
+| 3      | `abc1234` | feat(3): auth drizzle daos         |
+| 2      | `def5678` | feat(2): platform postgres migrate |
 
 ## Merge conflicts
 
