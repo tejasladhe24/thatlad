@@ -17,6 +17,7 @@
   "references": [
     { "path": "../packages/config" },
     { "path": "../packages/platform-db" },
+    { "path": "../packages/auth" },
     { "path": "../modules/auth/server" }
   ],
   "include": ["src"]

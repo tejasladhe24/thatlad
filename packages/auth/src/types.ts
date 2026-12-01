@@ -16,16 +16,20 @@ export interface Organization {
 }
 
 export interface OrganizationMember {
+  id: string
   organizationId: string
   consoleUserId: string
   role: OrgRole
+  createdAt: string
 }
 
-export interface ProjectRef {
+export interface Project {
   id: string
   organizationId: string
   name: string
   slug: string
+  modules: string[]
+  createdAt: string
 }
 
 /** Plane B — application identity */
@@ -46,9 +50,11 @@ export interface AppUser {
 }
 
 export interface WorkspaceMembership {
+  id: string
   workspaceId: string
   userId: string
   role: WorkspaceRole
+  createdAt: string
 }
 
 export interface AuthClientOptions {

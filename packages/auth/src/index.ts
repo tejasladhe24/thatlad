@@ -5,7 +5,7 @@ export type {
   ConsoleUser,
   Organization,
   OrganizationMember,
-  ProjectRef,
+  Project,
   Workspace,
   WorkspaceMembership,
 } from "./types"

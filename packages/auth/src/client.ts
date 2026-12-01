@@ -1,19 +1,79 @@
+import type { OrgRole, WorkspaceRole } from "@thatlad/config"
+
 import type {
   AppUser,
   AuthClientOptions,
   Organization,
+  OrganizationMember,
+  Project,
   Workspace,
+  WorkspaceMembership,
 } from "./types"
 
 export interface IAuthClient {
+  listOrganizations(): Promise<{ items: Organization[] }>
+  createOrganization(input: {
+    name: string
+    ownerConsoleUserId: string
+  }): Promise<Organization>
   getOrganization(organizationId: string): Promise<Organization>
-  listWorkspaces(projectId: string): Promise<Workspace[]>
+
+  listProjects(organizationId: string): Promise<{ items: Project[] }>
+  createProject(input: {
+    organizationId: string
+    name: string
+    modules?: string[]
+  }): Promise<Project>
+  setProjectModules(projectId: string, modules: string[]): Promise<Project>
+
+  listMembers(organizationId: string): Promise<{ items: OrganizationMember[] }>
+  inviteMember(
+    organizationId: string,
+    input: { consoleUserId: string; role: OrgRole }
+  ): Promise<OrganizationMember>
+  updateMember(
+    organizationId: string,
+    memberId: string,
+    input: { role: OrgRole }
+  ): Promise<OrganizationMember>
+  removeMember(organizationId: string, memberId: string): Promise<{ ok: true }>
+
+  listWorkspaces(projectId: string): Promise<{ items: Workspace[] }>
+  createWorkspace(input: {
+    projectId: string
+    name: string
+    adminUserId: string
+    role?: WorkspaceRole
+  }): Promise<Workspace>
+  getWorkspace(workspaceId: string): Promise<Workspace>
+  updateWorkspace(
+    workspaceId: string,
+    input: { name: string }
+  ): Promise<Workspace>
+  deleteWorkspace(workspaceId: string): Promise<{ ok: true }>
+
+  listMemberships(
+    workspaceId: string
+  ): Promise<{ items: WorkspaceMembership[] }>
+  addMembership(
+    workspaceId: string,
+    input: { userId: string; role: WorkspaceRole }
+  ): Promise<WorkspaceMembership>
+  updateMembership(
+    workspaceId: string,
+    membershipId: string,
+    input: { role: WorkspaceRole }
+  ): Promise<WorkspaceMembership>
+  removeMembership(
+    workspaceId: string,
+    membershipId: string
+  ): Promise<{ ok: true }>
+
   getAppUser(userId: string): Promise<AppUser>
 }
 
 /**
- * Typed HTTP client for `modules/auth`.
- * Methods throw until the platform API is implemented (Phase 1–2).
+ * Typed HTTP client for `modules/auth` platform routes.
  */
 export class AuthClient implements IAuthClient {
   private readonly platformUrl: string
@@ -26,20 +86,198 @@ export class AuthClient implements IAuthClient {
     this.consoleSessionToken = options.consoleSessionToken
   }
 
-  async getOrganization(_organizationId: string): Promise<Organization> {
-    throw new Error(
-      "AuthClient.getOrganization: platform API not implemented yet"
+  listOrganizations(): Promise<{ items: Organization[] }> {
+    return this.request("/api/platform/organizations")
+  }
+
+  createOrganization(input: {
+    name: string
+    ownerConsoleUserId: string
+  }): Promise<Organization> {
+    return this.request("/api/platform/organizations", {
+      method: "POST",
+      body: JSON.stringify(input),
+    })
+  }
+
+  getOrganization(organizationId: string): Promise<Organization> {
+    return this.request(`/api/platform/organizations/${organizationId}`)
+  }
+
+  listProjects(organizationId: string): Promise<{ items: Project[] }> {
+    return this.request(
+      `/api/platform/organizations/${organizationId}/projects`
     )
   }
 
-  async listWorkspaces(_projectId: string): Promise<Workspace[]> {
-    throw new Error(
-      "AuthClient.listWorkspaces: platform API not implemented yet"
+  createProject(input: {
+    organizationId: string
+    name: string
+    modules?: string[]
+  }): Promise<Project> {
+    return this.request(
+      `/api/platform/organizations/${input.organizationId}/projects`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          name: input.name,
+          modules: input.modules,
+        }),
+      }
+    )
+  }
+
+  setProjectModules(projectId: string, modules: string[]): Promise<Project> {
+    return this.request(`/api/platform/projects/${projectId}/modules`, {
+      method: "PUT",
+      body: JSON.stringify({ modules }),
+    })
+  }
+
+  listMembers(
+    organizationId: string
+  ): Promise<{ items: OrganizationMember[] }> {
+    return this.request(`/api/platform/organizations/${organizationId}/members`)
+  }
+
+  inviteMember(
+    organizationId: string,
+    input: { consoleUserId: string; role: OrgRole }
+  ): Promise<OrganizationMember> {
+    return this.request(
+      `/api/platform/organizations/${organizationId}/members`,
+      {
+        method: "POST",
+        body: JSON.stringify(input),
+      }
+    )
+  }
+
+  updateMember(
+    organizationId: string,
+    memberId: string,
+    input: { role: OrgRole }
+  ): Promise<OrganizationMember> {
+    return this.request(
+      `/api/platform/organizations/${organizationId}/members/${memberId}`,
+      {
+        method: "PUT",
+        body: JSON.stringify(input),
+      }
+    )
+  }
+
+  removeMember(
+    organizationId: string,
+    memberId: string
+  ): Promise<{ ok: true }> {
+    return this.request(
+      `/api/platform/organizations/${organizationId}/members/${memberId}`,
+      { method: "DELETE" }
+    )
+  }
+
+  listWorkspaces(projectId: string): Promise<{ items: Workspace[] }> {
+    return this.request(`/api/platform/projects/${projectId}/workspaces`)
+  }
+
+  createWorkspace(input: {
+    projectId: string
+    name: string
+    adminUserId: string
+    role?: WorkspaceRole
+  }): Promise<Workspace> {
+    return this.request(
+      `/api/platform/projects/${input.projectId}/workspaces`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          name: input.name,
+          adminUserId: input.adminUserId,
+          role: input.role,
+        }),
+      }
+    )
+  }
+
+  getWorkspace(workspaceId: string): Promise<Workspace> {
+    return this.request(`/api/platform/workspaces/${workspaceId}`)
+  }
+
+  updateWorkspace(
+    workspaceId: string,
+    input: { name: string }
+  ): Promise<Workspace> {
+    return this.request(`/api/platform/workspaces/${workspaceId}`, {
+      method: "PUT",
+      body: JSON.stringify(input),
+    })
+  }
+
+  deleteWorkspace(workspaceId: string): Promise<{ ok: true }> {
+    return this.request(`/api/platform/workspaces/${workspaceId}`, {
+      method: "DELETE",
+    })
+  }
+
+  listMemberships(
+    workspaceId: string
+  ): Promise<{ items: WorkspaceMembership[] }> {
+    return this.request(`/api/platform/workspaces/${workspaceId}/memberships`)
+  }
+
+  addMembership(
+    workspaceId: string,
+    input: { userId: string; role: WorkspaceRole }
+  ): Promise<WorkspaceMembership> {
+    return this.request(`/api/platform/workspaces/${workspaceId}/memberships`, {
+      method: "POST",
+      body: JSON.stringify(input),
+    })
+  }
+
+  updateMembership(
+    workspaceId: string,
+    membershipId: string,
+    input: { role: WorkspaceRole }
+  ): Promise<WorkspaceMembership> {
+    return this.request(
+      `/api/platform/workspaces/${workspaceId}/memberships/${membershipId}`,
+      {
+        method: "PUT",
+        body: JSON.stringify(input),
+      }
+    )
+  }
+
+  removeMembership(
+    workspaceId: string,
+    membershipId: string
+  ): Promise<{ ok: true }> {
+    return this.request(
+      `/api/platform/workspaces/${workspaceId}/memberships/${membershipId}`,
+      { method: "DELETE" }
     )
   }
 
   async getAppUser(_userId: string): Promise<AppUser> {
     throw new Error("AuthClient.getAppUser: platform API not implemented yet")
+  }
+
+  private async request<T>(path: string, init?: RequestInit): Promise<T> {
+    const response = await fetch(this.url(path), {
+      ...init,
+      headers: {
+        ...this.authHeaders(),
+        "content-type": "application/json",
+        ...(init?.headers ?? {}),
+      },
+    })
+    const body = (await response.json()) as T & { error?: string }
+    if (!response.ok) {
+      throw new Error(body.error ?? `Request failed: ${response.status}`)
+    }
+    return body
   }
 
   protected authHeaders(): Record<string, string> {

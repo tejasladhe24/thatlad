@@ -1,60 +1,34 @@
-export interface OrganizationDto {
-  id: string
-  name: string
-  slug: string
-  createdAt: string
-}
+import { AuthClient, type Organization, type Project } from "@thatlad/auth"
 
-export interface ProjectDto {
-  id: string
-  organizationId: string
-  name: string
-  slug: string
-  modules: string[]
-  createdAt: string
-}
+/** @deprecated Prefer `Organization` from `@thatlad/auth`. */
+export type OrganizationDto = Organization
 
+/** @deprecated Prefer `Project` from `@thatlad/auth`. */
+export type ProjectDto = Project
+
+/**
+ * Console-facing facade over `@thatlad/auth` for org / project surfaces.
+ */
 export class PlatformClient {
-  private readonly baseUrl: string
+  private readonly auth: AuthClient
 
   constructor(baseUrl: string) {
-    this.baseUrl = baseUrl
-  }
-
-  private async request<T>(path: string, init?: RequestInit): Promise<T> {
-    const response = await fetch(`${this.baseUrl}${path}`, {
-      ...init,
-      headers: {
-        accept: "application/json",
-        "content-type": "application/json",
-        ...(init?.headers ?? {}),
-      },
-    })
-    const body = (await response.json()) as T & { error?: string }
-    if (!response.ok) {
-      throw new Error(body.error ?? `Request failed: ${response.status}`)
-    }
-    return body
+    this.auth = new AuthClient({ platformUrl: baseUrl })
   }
 
   listOrganizations(): Promise<{ items: OrganizationDto[] }> {
-    return this.request("/api/platform/organizations")
+    return this.auth.listOrganizations()
   }
 
   createOrganization(input: {
     name: string
     ownerConsoleUserId: string
   }): Promise<OrganizationDto> {
-    return this.request("/api/platform/organizations", {
-      method: "POST",
-      body: JSON.stringify(input),
-    })
+    return this.auth.createOrganization(input)
   }
 
   listProjects(organizationId: string): Promise<{ items: ProjectDto[] }> {
-    return this.request(
-      `/api/platform/organizations/${organizationId}/projects`
-    )
+    return this.auth.listProjects(organizationId)
   }
 
   createProject(input: {
@@ -62,22 +36,10 @@ export class PlatformClient {
     name: string
     modules?: string[]
   }): Promise<ProjectDto> {
-    return this.request(
-      `/api/platform/organizations/${input.organizationId}/projects`,
-      {
-        method: "POST",
-        body: JSON.stringify({
-          name: input.name,
-          modules: input.modules,
-        }),
-      }
-    )
+    return this.auth.createProject(input)
   }
 
   setProjectModules(projectId: string, modules: string[]): Promise<ProjectDto> {
-    return this.request(`/api/platform/projects/${projectId}/modules`, {
-      method: "PUT",
-      body: JSON.stringify({ modules }),
-    })
+    return this.auth.setProjectModules(projectId, modules)
   }
 }
