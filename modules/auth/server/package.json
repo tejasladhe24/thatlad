@@ -13,10 +13,12 @@
   "scripts": {
     "build": "pnpm run build:types",
     "build:types": "tsc -b && node ../../../tooling/typescript-config/rewrite-dts-aliases.mjs .",
-    "typecheck": "pnpm --filter @thatlad/config build:types && pnpm run build:types"
+    "typecheck": "pnpm --filter @thatlad/config build:types && pnpm --filter @thatlad/platform-db build:types && pnpm run build:types"
   },
   "dependencies": {
-    "@thatlad/config": "workspace:*"
+    "@thatlad/config": "workspace:*",
+    "@thatlad/platform-db": "workspace:*",
+    "drizzle-orm": "^0.45.1"
   },
   "devDependencies": {
     "@tooling/typescript-config": "workspace:*",

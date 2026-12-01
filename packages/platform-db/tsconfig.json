@@ -9,7 +9,8 @@
       "@/*": ["./src/*"]
     },
     "rootDir": "src",
-    "outDir": "dist"
+    "outDir": "dist",
+    "types": ["node"]
   },
   "references": [{ "path": "../config" }],
   "include": ["src"]

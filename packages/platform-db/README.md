@@ -11,6 +11,8 @@ Drizzle schema and migrations for the platform auth databases:
 
 better-auth user/session tables are deferred to ticket **6**.
 
+Runtime helpers (ticket **3**): `createConsoleDb` / `createAppAuthDb`, plus `loadPlatformEnv` / `requireDatabaseUrl` for gateway composition.
+
 ## Local migrate
 
 From the repo root:

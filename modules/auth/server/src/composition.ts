@@ -1,7 +1,9 @@
+import type { AppAuthDb, ConsoleDb } from "@thatlad/platform-db"
+
 import { AuthController } from "./controller/auth-controller"
-import { MemoryOrganizationDao } from "./dao/memory-organization-dao"
-import { MemoryProjectDao } from "./dao/memory-project-dao"
-import { MemoryWorkspaceDao } from "./dao/memory-workspace-dao"
+import { DrizzleOrganizationDao } from "./dao/drizzle-organization-dao"
+import { DrizzleProjectDao } from "./dao/drizzle-project-dao"
+import { DrizzleWorkspaceDao } from "./dao/drizzle-workspace-dao"
 import { AuthManager } from "./manager/auth-manager"
 import { OrganizationService } from "./service/organization-service"
 import { ProjectService } from "./service/project-service"
@@ -12,11 +14,16 @@ export interface AuthModule {
   manager: AuthManager
 }
 
+export interface CreateAuthModuleDeps {
+  consoleDb: ConsoleDb
+  appAuthDb: AppAuthDb
+}
+
 /** Composition root — the only place that constructs concrete DAOs. */
-export function createAuthModule(): AuthModule {
-  const organizationDao = new MemoryOrganizationDao()
-  const projectDao = new MemoryProjectDao()
-  const workspaceDao = new MemoryWorkspaceDao()
+export function createAuthModule(deps: CreateAuthModuleDeps): AuthModule {
+  const organizationDao = new DrizzleOrganizationDao(deps.consoleDb)
+  const projectDao = new DrizzleProjectDao(deps.consoleDb)
+  const workspaceDao = new DrizzleWorkspaceDao(deps.appAuthDb)
 
   const organizationService = new OrganizationService(organizationDao)
   const projectService = new ProjectService(projectDao)

@@ -6,6 +6,12 @@ import {
 import type { AddressInfo } from "node:net"
 
 import { createAuthModule } from "@thatlad/module-auth"
+import {
+  createAppAuthDb,
+  createConsoleDb,
+  loadPlatformEnv,
+  requireDatabaseUrl,
+} from "@thatlad/platform-db"
 
 import { DEFAULT_GATEWAY_PORT } from "../extensions/constants"
 import { PlatformRouter } from "./platform-router"
@@ -49,7 +55,15 @@ export class GatewayServer {
   async start(options: GatewayServerOptions = {}): Promise<RunningGateway> {
     const host = options.host ?? "127.0.0.1"
     const port = options.port ?? DEFAULT_GATEWAY_PORT
-    const auth = createAuthModule()
+
+    loadPlatformEnv()
+    const consoleDb = createConsoleDb(
+      requireDatabaseUrl("CONSOLE_DATABASE_URL")
+    )
+    const appAuthDb = createAppAuthDb(
+      requireDatabaseUrl("APP_AUTH_DATABASE_URL")
+    )
+    const auth = createAuthModule({ consoleDb, appAuthDb })
     const platformRouter = new PlatformRouter(auth.controller)
 
     const server = createServer((req, res) => {
@@ -66,10 +80,15 @@ export class GatewayServer {
     return {
       host,
       port: address.port,
-      close: () =>
-        new Promise<void>((resolve, reject) => {
+      close: async () => {
+        await new Promise<void>((resolve, reject) => {
           server.close((error) => (error ? reject(error) : resolve()))
-        }),
+        })
+        await Promise.all([
+          consoleDb.$client.end({ timeout: 5 }),
+          appAuthDb.$client.end({ timeout: 5 }),
+        ])
+      },
     }
   }
 
