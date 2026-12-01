@@ -1,6 +1,6 @@
 # 5 — `@thatlad/auth` client
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
 **Depends on:** [4](../done/04-gateway-members-workspace-routes.md)
 
@@ -21,9 +21,9 @@ Implement the typed `@thatlad/auth` package client against the live gateway APIs
 
 ## Done when
 
-- [ ] `@thatlad/auth` client methods work against local gateway (no throw stubs for implemented routes)
-- [ ] Package exports usable from apps/console or framework host DI
-- [ ] `pnpm typecheck` green
+- [x] `@thatlad/auth` client methods work against local gateway (no throw stubs for implemented routes)
+- [x] Package exports usable from apps/console or framework host DI
+- [x] `pnpm typecheck` green
 
 ## Verify
 
