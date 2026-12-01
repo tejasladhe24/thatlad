@@ -1,0 +1,7 @@
+{
+  "name": "Organizations",
+  "description": "Create and browse console Organizations",
+  "order": 10,
+  "icon": "Cube",
+  "activitySection": "primary"
+}

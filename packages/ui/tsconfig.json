@@ -1,0 +1,18 @@
+{
+  "extends": "@tooling/typescript-config/react-library.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@workspace/ui/*": ["./src/*"]
+    }
+  },
+  "include": ["."],
+  "exclude": [
+    "node_modules",
+    "dist",
+    // Registry AI Elements still carry AI-SDK / Radix-era typings that clash with base-lyra.
+    // Keep the sources for use; tighten types when we adapt them to Base UI.
+    "src/components/ai-elements"
+  ]
+}

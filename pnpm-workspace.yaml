@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "framework"
+  - "modules/*/server"
+  - "projects/*"
+  - "tooling/*"
+
+allowBuilds:
+  esbuild: true
+  msw: false

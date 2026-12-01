@@ -1,0 +1,17 @@
+{
+  "name": "@thatlad/module-deployments",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@tooling/typescript-config": "workspace:*",
+    "@types/node": "^24",
+    "typescript": "~6.0.2"
+  }
+}

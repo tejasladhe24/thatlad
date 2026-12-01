@@ -1,0 +1,16 @@
+{
+  "extends": "@tooling/typescript-config/library.json",
+  "compilerOptions": {
+    "composite": true,
+    "emitDeclarationOnly": true,
+    "noEmit": false,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "references": [{ "path": "../config" }],
+  "include": ["src"]
+}

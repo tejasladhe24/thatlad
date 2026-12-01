@@ -1,0 +1,36 @@
+{
+  "name": "thatlad",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "turbo typecheck",
+    "ci": "turbo run //#lint //#format:check typecheck build",
+    "thatlad": "node framework/bin/thatlad.js",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10",
+    "@tooling/typescript-config": "workspace:*",
+    "eslint": "^10",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17",
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "turbo": "^2.11.11",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8"
+  },
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=24"
+  }
+}

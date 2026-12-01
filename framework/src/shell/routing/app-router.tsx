@@ -1,0 +1,159 @@
+import {
+  Outlet,
+  RouterProvider,
+  createBrowserHistory,
+  createMemoryHistory,
+  createRootRoute,
+  createRoute,
+  createRouter,
+  notFound,
+  redirect,
+  type RouterHistory,
+} from "@tanstack/react-router"
+import { useEffect, useState, type ComponentType, type ReactElement } from "react"
+
+import type { ExtensionRegistry } from "../../extensions/types.ts"
+import type { IShellStore } from "../ports.ts"
+import { ShellRoot } from "../shell-root.tsx"
+import { ShellStore } from "../shell-store.ts"
+import { createRouteStoreSync } from "./route-store-sync.ts"
+import { NotFoundPage } from "./not-found-page.tsx"
+import { parseSearchString, stringifySearchRecord } from "./search.ts"
+
+export type CreateAppRouterOptions = {
+  registry: ExtensionRegistry
+  title?: string
+  store?: IShellStore
+  dashboard?: ComponentType
+  dashboardSidebar?: ComponentType
+  /** Start at this pathname with in-memory history (tests / SSR). */
+  initialPathname?: string
+}
+
+export type AppRouterProps = CreateAppRouterOptions
+
+const RenderNothing = (): null => null
+
+/**
+ * Build the Shell router (code-based route tree).
+ *
+ * `_shell` (pathless layout) mounts Shell chrome once. Its children render
+ * nothing: pages stay mounted in MainCanvas, driven by the store. A sync
+ * controller keeps URL ↔ store in step.
+ */
+export function createAppRouter(options: CreateAppRouterOptions) {
+  const title = options.title ?? "thatlad"
+  const registry = options.registry
+  const store = options.store ?? new ShellStore()
+
+  const history: RouterHistory =
+    options.initialPathname != null
+      ? createMemoryHistory({ initialEntries: [options.initialPathname] })
+      : createBrowserHistory()
+
+  const sync = createRouteStoreSync(history, store)
+  sync.bootstrap()
+
+  const rootRoute = createRootRoute({
+    component: Outlet,
+    notFoundComponent: () => <NotFoundPage title={title} />,
+  })
+
+  function ShellLayout(): ReactElement {
+    useEffect(() => {
+      return sync.start()
+    }, [])
+
+    return (
+      <>
+        <ShellRoot
+          registry={registry}
+          title={title}
+          store={store}
+          dashboard={options.dashboard}
+          dashboardSidebar={options.dashboardSidebar}
+        />
+        <Outlet />
+      </>
+    )
+  }
+
+  const shellRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    id: "_shell",
+    beforeLoad: () => {
+      sync.applyLocation()
+    },
+    component: ShellLayout,
+  })
+
+  const homeRoute = createRoute({
+    getParentRoute: () => shellRoute,
+    path: "/",
+    component: RenderNothing,
+  })
+
+  const settingsRoute = createRoute({
+    getParentRoute: () => shellRoute,
+    path: "settings",
+    component: RenderNothing,
+  })
+
+  const extensionsRoute = createRoute({
+    getParentRoute: () => shellRoute,
+    path: "extensions",
+    component: RenderNothing,
+  })
+
+  const extensionRoute = createRoute({
+    getParentRoute: () => shellRoute,
+    path: "ext/$extensionId",
+    beforeLoad: ({ params }) => {
+      const id = params.extensionId
+      if (id === "home") throw redirect({ href: "/" })
+      if (id === "settings") throw redirect({ href: "/settings" })
+      if (id === "extensions") throw redirect({ href: "/extensions" })
+      const extension = registry.extensions.find((ext) => ext.id === id)
+      if (!extension?.views.page) throw notFound()
+    },
+    component: RenderNothing,
+  })
+
+  const catchAllRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "$",
+    beforeLoad: () => {
+      throw notFound()
+    },
+    component: RenderNothing,
+  })
+
+  const routeTree = rootRoute.addChildren([
+    shellRoute.addChildren([
+      homeRoute,
+      settingsRoute,
+      extensionsRoute,
+      extensionRoute,
+    ]),
+    catchAllRoute,
+  ])
+
+  const router = createRouter({
+    routeTree,
+    history,
+    parseSearch: parseSearchString,
+    stringifySearch: stringifySearchRecord,
+    defaultPendingMs: 100,
+    defaultPendingMinMs: 0,
+  })
+
+  return { router, history, sync, store }
+}
+
+export type AppRouterInstance = ReturnType<typeof createAppRouter>
+
+/** Shell root: owns workspace routing + Shell chrome. */
+export function AppRouter(props: AppRouterProps): ReactElement {
+  const [app] = useState(() => createAppRouter(props))
+  return <RouterProvider router={app.router} />
+}

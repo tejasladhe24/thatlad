@@ -1,0 +1,29 @@
+---
+description: thatlad SOLID, DI, layering, glossary, and file-size rules for all agents
+alwaysApply: true
+---
+
+# thatlad coding standards
+
+Read and follow root `AGENTS.md`.
+
+## Required on every change
+
+- SOLID + constructor dependency injection; wire concretes only in a composition root
+- Layers: Controller → Manager → Service → DAO (dependencies point inward)
+- Interfaces / Protocols / traits at the consuming layer
+- Shared `utils/` and `constants/` — no duplicated helpers
+- Max **500 lines per file**
+- Glossary: Organization/Member (console) vs Workspace/User/WorkspaceRole (app) — never mix
+- Forms: `@tanstack/react-form` + Zod — not `useState` field wiring (`.cursor/rules/tanstack-react-form.mdc`)
+
+## Languages
+
+TypeScript primary; Python and Rust modules use the same layer names and DI rules.
+
+## TypeScript imports
+
+- Extend `@tooling/typescript-config/*` templates
+- Apps use `@/` via their own tsconfig `paths`
+- Packages/modules/framework that export TypeScript source use relative imports with `.ts`/`.tsx` extensions (Node ESM cannot resolve `@/` across packages)
+- No `.js` suffixes in TypeScript source

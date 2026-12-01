@@ -1,0 +1,26 @@
+{
+  "name": "@thatlad/module-auth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "pnpm run build:types",
+    "build:types": "tsc -b && node ../../../tooling/typescript-config/rewrite-dts-aliases.mjs .",
+    "typecheck": "pnpm --filter @thatlad/config build:types && pnpm run build:types"
+  },
+  "dependencies": {
+    "@thatlad/config": "workspace:*"
+  },
+  "devDependencies": {
+    "@tooling/typescript-config": "workspace:*",
+    "@types/node": "^24",
+    "typescript": "~6.0.2"
+  }
+}

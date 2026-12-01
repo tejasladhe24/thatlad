@@ -1,0 +1,23 @@
+services:
+  postgres:
+    # pgvector-enabled Postgres for local platform + vector search dogfood
+    image: pgvector/pgvector:pg16
+    container_name: thatlad-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: thatlad
+      POSTGRES_PASSWORD: thatlad
+      POSTGRES_DB: thatlad
+    volumes:
+      - thatlad_pg_data:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U thatlad -d thatlad"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  thatlad_pg_data:

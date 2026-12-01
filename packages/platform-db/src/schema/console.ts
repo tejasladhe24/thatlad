@@ -1,0 +1,119 @@
+import { ORG_ROLES } from "@thatlad/config"
+import {
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+} from "drizzle-orm/pg-core"
+
+/**
+ * Plane A + control-plane tables for `thatlad_console`.
+ * better-auth tables will be added beside these in Phase 2.
+ */
+
+export const orgRoleEnum = pgEnum("org_role", ORG_ROLES)
+
+export const organizations = pgTable(
+  "organizations",
+  {
+    id: text("id").primaryKey(),
+    name: text("name").notNull(),
+    slug: text("slug").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [uniqueIndex("organizations_slug_uidx").on(table.slug)]
+)
+
+export const organizationMembers = pgTable(
+  "organization_members",
+  {
+    id: text("id").primaryKey(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organizations.id),
+    consoleUserId: text("console_user_id").notNull(),
+    role: orgRoleEnum("role").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("organization_members_org_user_uidx").on(
+      table.organizationId,
+      table.consoleUserId
+    ),
+  ]
+)
+
+export const projects = pgTable(
+  "projects",
+  {
+    id: text("id").primaryKey(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organizations.id),
+    name: text("name").notNull(),
+    slug: text("slug").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("projects_org_slug_uidx").on(table.organizationId, table.slug),
+  ]
+)
+
+export const projectModules = pgTable(
+  "project_modules",
+  {
+    id: text("id").primaryKey(),
+    projectId: text("project_id")
+      .notNull()
+      .references(() => projects.id),
+    moduleId: text("module_id").notNull(),
+    enabled: text("enabled").notNull().default("true"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("project_modules_project_module_uidx").on(
+      table.projectId,
+      table.moduleId
+    ),
+  ]
+)
+
+export const connectionRefs = pgTable("connection_refs", {
+  id: text("id").primaryKey(),
+  projectId: text("project_id")
+    .notNull()
+    .references(() => projects.id),
+  label: text("label").notNull(),
+  engine: text("engine").notNull().default("postgres"),
+  /** Opaque vault reference — never store plaintext URLs here */
+  connectionRef: text("connection_ref").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+})
+
+export const deployments = pgTable("deployments", {
+  id: text("id").primaryKey(),
+  projectId: text("project_id")
+    .notNull()
+    .references(() => projects.id),
+  adapter: text("adapter").notNull(),
+  status: text("status").notNull(),
+  imageDigest: text("image_digest"),
+  url: text("url"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+})

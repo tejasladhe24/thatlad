@@ -1,0 +1,79 @@
+---
+description: Forms use @tanstack/react-form + Zod — no useState field wiring
+globs: "**/*.{tsx,ts}"
+alwaysApply: false
+---
+
+# Forms — TanStack React Form + Zod
+
+For any **form submission** (create/edit/settings, dialogs, auth-style UIs):
+
+- Use `@tanstack/react-form` (`useForm`) with a **Zod** schema
+- Put the schema in `validators` (typically `onSubmit`, plus field validators when useful)
+- Bind inputs via `form.Field` / field API — not `useState` + `onChange` per field
+- Submit through `form.handleSubmit` / `onSubmit` on the form instance
+
+## Do not
+
+```tsx
+// ❌ BAD — primitive React form state
+const [name, setName] = useState("")
+const [error, setError] = useState<string | null>(null)
+
+async function onCreate() {
+  if (!name.trim()) return
+  await api.create({ name })
+}
+
+<input value={name} onChange={(e) => setName(e.target.value)} />
+<button onClick={() => void onCreate()}>Save</button>
+```
+
+## Do
+
+```tsx
+// ✅ GOOD
+import { useForm } from "@tanstack/react-form"
+import { z } from "zod"
+
+const schema = z.object({
+  name: z.string().trim().min(1, "Name is required"),
+})
+
+const form = useForm({
+  defaultValues: { name: "" },
+  validators: { onSubmit: schema },
+  onSubmit: async ({ value }) => {
+    await api.create({ name: value.name })
+  },
+})
+
+<form
+  noValidate
+  onSubmit={(e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    void form.handleSubmit()
+  }}
+>
+  <form.Field name="name">
+    {(field) => (
+      <Input
+        value={field.state.value}
+        onBlur={field.handleBlur}
+        onChange={(e) => field.handleChange(e.target.value)}
+      />
+    )}
+  </form.Field>
+  <Button type="submit">Save</Button>
+</form>
+```
+
+## Allowed `useState` near forms
+
+UI-only flags that are **not** field values are fine: submit/server error string, success/done screen, `busy` if not covered by form meta. Do **not** mirror Zod fields in `useState`.
+
+## Stack notes
+
+- Zod is already a workspace dependency; add `@tanstack/react-form` where the UI package/app needs it
+- Prefer Standard Schema / Zod validators on the form; map field errors into `@workspace/ui` `Field` / `FieldError` helpers when present

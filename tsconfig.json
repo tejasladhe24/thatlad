@@ -1,0 +1,15 @@
+{
+  "extends": "@tooling/typescript-config/base.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "apps",
+    "packages",
+    "modules",
+    "framework",
+    "projects"
+  ]
+}

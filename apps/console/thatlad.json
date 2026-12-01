@@ -1,0 +1,8 @@
+{
+  "projectId": "proj_console",
+  "name": "console",
+  "organizationId": "org_thatlad",
+  "platformUrl": "http://127.0.0.1:8787",
+  "modules": ["auth", "database", "deployments"],
+  "extensionsDir": "./extensions"
+}
