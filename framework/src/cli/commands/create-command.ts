@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 
-import type { ICliCommand, ICliWriter } from "../ports.ts"
+import type { ICliCommand, ICliWriter } from "../ports"
 
 const THATLAD_JSON = `{
   "projectId": "proj_local",

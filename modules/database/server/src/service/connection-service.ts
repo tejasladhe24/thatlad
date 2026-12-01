@@ -1,7 +1,4 @@
-import type {
-  ConnectionRecord,
-  IConnectionDao,
-} from "../ports/connection-dao.ts"
+import type { ConnectionRecord, IConnectionDao } from "../ports/connection-dao"
 
 export class ConnectionService {
   constructor(private readonly connectionDao: IConnectionDao) {}

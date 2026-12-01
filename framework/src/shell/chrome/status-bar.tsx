@@ -5,7 +5,7 @@ import {
   useShellContext,
   useShellState,
   useSortedExtensions,
-} from "../shell-context.tsx"
+} from "../shell-context"
 
 export function StatusBar(): ReactElement {
   const { registry } = useShellContext()

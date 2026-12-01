@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { MODULE_IDS } from "./constants.ts"
+import { MODULE_IDS } from "./constants"
 
 export const thatladConfigSchema = z.object({
   $schema: z.string().optional(),

@@ -17,13 +17,13 @@ import {
   type ReactElement,
 } from "react"
 
-import type { ExtensionRegistry } from "../../extensions/types.ts"
-import type { IShellStore } from "../ports.ts"
-import { ShellRoot } from "../shell-root.tsx"
-import { ShellStore } from "../shell-store.ts"
-import { createRouteStoreSync } from "./route-store-sync.ts"
-import { NotFoundPage } from "./not-found-page.tsx"
-import { parseSearchString, stringifySearchRecord } from "./search.ts"
+import type { ExtensionRegistry } from "../../extensions/types"
+import type { IShellStore } from "../ports"
+import { ShellRoot } from "../shell-root"
+import { ShellStore } from "../shell-store"
+import { createRouteStoreSync } from "./route-store-sync"
+import { NotFoundPage } from "./not-found-page"
+import { parseSearchString, stringifySearchRecord } from "./search"
 
 export type CreateAppRouterOptions = {
   registry: ExtensionRegistry

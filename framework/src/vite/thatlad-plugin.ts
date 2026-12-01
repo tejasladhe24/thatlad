@@ -5,9 +5,9 @@ import {
   DEFAULT_EXTENSIONS_DIR,
   RESOLVED_VIRTUAL_REGISTRY_ID,
   VIRTUAL_REGISTRY_ID,
-} from "../extensions/constants.ts"
-import { ExtensionScanner } from "../extensions/scan-extensions.ts"
-import { EXTENSION_VIEW_NAMES } from "../extensions/view-names.ts"
+} from "../extensions/constants"
+import { ExtensionScanner } from "../extensions/scan-extensions"
+import { EXTENSION_VIEW_NAMES } from "../extensions/view-names"
 
 export interface ThatladVitePluginOptions {
   rootDir?: string

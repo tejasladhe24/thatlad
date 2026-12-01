@@ -1,1 +1,1 @@
-export { createDatabaseModule } from "./composition.ts"
+export { createDatabaseModule } from "./composition"

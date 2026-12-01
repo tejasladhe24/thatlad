@@ -3,10 +3,10 @@ import type { OrgRole } from "@thatlad/config"
 import type {
   OrganizationEntity,
   OrganizationMemberEntity,
-} from "../domain/organization.ts"
-import type { IOrganizationDao } from "../ports/organization-dao.ts"
-import { createId } from "../utils/id.ts"
-import { slugify } from "../utils/slugify.ts"
+} from "../domain/organization"
+import type { IOrganizationDao } from "../ports/organization-dao"
+import { createId } from "../utils/id"
+import { slugify } from "../utils/slugify"
 
 export interface CreateOrganizationInput {
   name: string

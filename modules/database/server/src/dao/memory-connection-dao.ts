@@ -1,7 +1,4 @@
-import type {
-  ConnectionRecord,
-  IConnectionDao,
-} from "../ports/connection-dao.ts"
+import type { ConnectionRecord, IConnectionDao } from "../ports/connection-dao"
 
 export class MemoryConnectionDao implements IConnectionDao {
   private readonly records: ConnectionRecord[] = []

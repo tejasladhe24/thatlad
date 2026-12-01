@@ -6,5 +6,5 @@ export {
   orgRoleEnum,
   projectModules,
   projects,
-} from "./console.ts"
-export { workspaceMemberships, workspaces } from "./app-auth.ts"
+} from "./console"
+export { workspaceMemberships, workspaces } from "./app-auth"

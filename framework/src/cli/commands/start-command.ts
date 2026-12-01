@@ -1,10 +1,10 @@
 import { spawn } from "node:child_process"
 import path from "node:path"
 
-import type { ICliCommand, ICliWriter } from "../ports.ts"
-import { ThatladConfigLoader } from "../../config/load-config.ts"
-import { DEFAULT_GATEWAY_PORT } from "../../extensions/constants.ts"
-import { GatewayServer } from "../../gateway/gateway-server.ts"
+import type { ICliCommand, ICliWriter } from "../ports"
+import { ThatladConfigLoader } from "../../config/load-config"
+import { DEFAULT_GATEWAY_PORT } from "../../extensions/constants"
+import { GatewayServer } from "../../gateway/gateway-server"
 
 export class StartCommand implements ICliCommand {
   readonly name = "start"

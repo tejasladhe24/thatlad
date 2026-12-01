@@ -1,13 +1,13 @@
 import { spawn } from "node:child_process"
 import path from "node:path"
 
-import { ThatladConfigLoader } from "../../config/load-config.ts"
+import { ThatladConfigLoader } from "../../config/load-config"
 import {
   DEFAULT_GATEWAY_PORT,
   DEFAULT_VITE_PORT,
-} from "../../extensions/constants.ts"
-import { GatewayServer } from "../../gateway/gateway-server.ts"
-import type { ICliCommand, ICliWriter } from "../ports.ts"
+} from "../../extensions/constants"
+import { GatewayServer } from "../../gateway/gateway-server"
+import type { ICliCommand, ICliWriter } from "../ports"
 
 export class DevCommand implements ICliCommand {
   readonly name = "dev"

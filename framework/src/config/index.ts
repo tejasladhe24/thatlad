@@ -1,1 +1,1 @@
-export { ThatladConfigLoader } from "./load-config.ts"
+export { ThatladConfigLoader } from "./load-config"

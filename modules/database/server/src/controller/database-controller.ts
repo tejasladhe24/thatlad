@@ -1,4 +1,4 @@
-import type { DatabaseManager } from "../manager/database-manager.ts"
+import type { DatabaseManager } from "../manager/database-manager"
 
 export class DatabaseController {
   constructor(private readonly databaseManager: DatabaseManager) {}

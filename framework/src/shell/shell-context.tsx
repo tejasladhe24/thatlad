@@ -10,9 +10,9 @@ import {
 import type {
   ExtensionRegistry,
   ShellExtensionEntry,
-} from "../extensions/types.ts"
-import type { IShellStore, ShellState } from "./ports.ts"
-import { ShellStore } from "./shell-store.ts"
+} from "../extensions/types"
+import type { IShellStore, ShellState } from "./ports"
+import { ShellStore } from "./shell-store"
 
 export interface ShellContextValue {
   registry: ExtensionRegistry

@@ -1,5 +1,5 @@
-import { AUTH_ERROR_CODES } from "../constants/errors.ts"
-import type { AuthManager } from "../manager/auth-manager.ts"
+import { AUTH_ERROR_CODES } from "../constants/errors"
+import type { AuthManager } from "../manager/auth-manager"
 
 export interface JsonResult {
   status: number

@@ -1,9 +1,9 @@
-import type { ShellExtensionEntry } from "../../extensions/types.ts"
+import type { ShellExtensionEntry } from "../../extensions/types"
 import {
   SHELL_EXTENSIONS_VIEW,
   SHELL_HOME_VIEW,
   SHELL_SETTINGS_VIEW,
-} from "../builtins.ts"
+} from "../builtins"
 
 export function leftSidebarColumnHasContent(input: {
   activeViewId: string | null

@@ -7,11 +7,11 @@ export {
   type ModuleId,
   type OrgRole,
   type V1ModuleId,
-} from "./constants.ts"
+} from "./constants"
 export {
   thatladConfigInputSchema,
   thatladConfigSchema,
   type ThatladConfig,
   type ThatladConfigInput,
-} from "./schema.ts"
-export { parseThatladConfig, parseThatladConfigInput } from "./parse.ts"
+} from "./schema"
+export { parseThatladConfig, parseThatladConfigInput } from "./parse"

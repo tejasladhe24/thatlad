@@ -3,8 +3,8 @@ import {
   SHELL_HOME_VIEW,
   SHELL_SETTINGS_VIEW,
   isShellBuiltinView,
-} from "../builtins.ts"
-import { parseSearchString, stringifySearchRecord } from "./search.ts"
+} from "../builtins"
+import { parseSearchString, stringifySearchRecord } from "./search"
 
 /** Path prefix for extension page views (`/ext/<extensionId>`). */
 export const EXTENSION_PATH_PREFIX = "/ext/"

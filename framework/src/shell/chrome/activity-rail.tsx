@@ -12,18 +12,18 @@ import {
 } from "@workspace/ui/components/tooltip"
 import type { ReactElement } from "react"
 
-import type { ShellExtensionEntry } from "../../extensions/types.ts"
+import type { ShellExtensionEntry } from "../../extensions/types"
 import {
   SHELL_EXTENSIONS_VIEW,
   SHELL_HOME_VIEW,
   SHELL_SETTINGS_VIEW,
-} from "../builtins.ts"
+} from "../builtins"
 import {
   useShellContext,
   useShellState,
   useSortedExtensions,
-} from "../shell-context.tsx"
-import { resolveActivityIcon } from "./resolve-activity-icon.tsx"
+} from "../shell-context"
+import { resolveActivityIcon } from "./resolve-activity-icon"
 
 type ActivityItem = {
   id: string

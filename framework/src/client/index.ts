@@ -2,9 +2,9 @@ export {
   PlatformClient,
   type OrganizationDto,
   type ProjectDto,
-} from "./platform-client.ts"
+} from "./platform-client"
 export {
   PlatformClientProvider,
   usePlatformClient,
   type PlatformClientProviderProps,
-} from "./platform-client-context.tsx"
+} from "./platform-client-context"

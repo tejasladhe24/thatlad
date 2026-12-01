@@ -1,12 +1,12 @@
-import type { OrganizationEntity } from "../domain/organization.ts"
-import type { ProjectEntity } from "../domain/project.ts"
-import type { WorkspaceEntity } from "../domain/workspace.ts"
-import type { OrganizationService } from "../service/organization-service.ts"
-import { type CreateOrganizationInput } from "../service/organization-service.ts"
-import type { ProjectService } from "../service/project-service.ts"
-import { type CreateProjectInput } from "../service/project-service.ts"
-import type { WorkspaceService } from "../service/workspace-service.ts"
-import { type CreateWorkspaceInput } from "../service/workspace-service.ts"
+import type { OrganizationEntity } from "../domain/organization"
+import type { ProjectEntity } from "../domain/project"
+import type { WorkspaceEntity } from "../domain/workspace"
+import type { OrganizationService } from "../service/organization-service"
+import { type CreateOrganizationInput } from "../service/organization-service"
+import type { ProjectService } from "../service/project-service"
+import { type CreateProjectInput } from "../service/project-service"
+import type { WorkspaceService } from "../service/workspace-service"
+import { type CreateWorkspaceInput } from "../service/workspace-service"
 
 /**
  * Orchestrates Plane A (Organization / Project) and Plane B (Workspace) use cases.

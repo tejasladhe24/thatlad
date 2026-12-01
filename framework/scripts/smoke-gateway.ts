@@ -1,4 +1,4 @@
-import { GatewayServer } from "../src/gateway/gateway-server.ts"
+import { GatewayServer } from "../src/gateway/gateway-server"
 
 async function main() {
   const gw = new GatewayServer()

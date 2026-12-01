@@ -1,4 +1,4 @@
-import type { ICliCommand, ICliWriter } from "../ports.ts"
+import type { ICliCommand, ICliWriter } from "../ports"
 
 export class BuildCommand implements ICliCommand {
   readonly name = "build"

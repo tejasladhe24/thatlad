@@ -1,7 +1,7 @@
 import type {
   WorkspaceEntity,
   WorkspaceMembershipEntity,
-} from "../domain/workspace.ts"
+} from "../domain/workspace"
 
 export interface IWorkspaceDao {
   findById(id: string): Promise<WorkspaceEntity | null>

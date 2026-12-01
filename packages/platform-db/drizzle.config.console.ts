@@ -1,6 +1,6 @@
 import { defineConfig } from "drizzle-kit"
 
-import { loadEnv, requireDatabaseUrl } from "./scripts/load-env.ts"
+import { loadEnv, requireDatabaseUrl } from "./scripts/load-env"
 
 loadEnv()
 

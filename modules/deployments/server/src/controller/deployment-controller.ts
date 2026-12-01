@@ -1,4 +1,4 @@
-import type { DeploymentManager } from "../manager/deployment-manager.ts"
+import type { DeploymentManager } from "../manager/deployment-manager"
 
 export class DeploymentController {
   constructor(private readonly deploymentManager: DeploymentManager) {}

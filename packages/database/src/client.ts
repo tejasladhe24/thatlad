@@ -1,4 +1,4 @@
-import type { DatabaseClientOptions, DatabaseConnectionRef } from "./types.ts"
+import type { DatabaseClientOptions, DatabaseConnectionRef } from "./types"
 
 export interface IDatabaseClient {
   listConnections(projectId: string): Promise<DatabaseConnectionRef[]>

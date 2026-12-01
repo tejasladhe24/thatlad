@@ -1,4 +1,4 @@
-import type { Deployment, DeploymentsClientOptions } from "./types.ts"
+import type { Deployment, DeploymentsClientOptions } from "./types"
 
 export interface IDeploymentsClient {
   getDeployment(deploymentId: string): Promise<Deployment>

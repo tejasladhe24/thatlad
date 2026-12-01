@@ -9,26 +9,26 @@ import { Toaster, toast } from "@workspace/ui/components/toast"
 import { TooltipProvider } from "@workspace/ui/components/tooltip"
 import { useEffect, useRef, type ComponentType, type ReactElement } from "react"
 
-import type { ExtensionRegistry } from "../extensions/types.ts"
-import type { IShellStore } from "./ports.ts"
-import { ActivityRail } from "./chrome/activity-rail.tsx"
-import { CommandPalette } from "./chrome/command-palette.tsx"
-import { HiddenSlot } from "./chrome/hidden-slot.tsx"
-import { LeftSidebarSlot } from "./chrome/left-sidebar-slot.tsx"
-import { MainWorkspace } from "./chrome/main-workspace.tsx"
-import { RightSheetSlot } from "./chrome/right-sheet-slot.tsx"
-import { RightSidebarSlot } from "./chrome/right-sidebar-slot.tsx"
+import type { ExtensionRegistry } from "../extensions/types"
+import type { IShellStore } from "./ports"
+import { ActivityRail } from "./chrome/activity-rail"
+import { CommandPalette } from "./chrome/command-palette"
+import { HiddenSlot } from "./chrome/hidden-slot"
+import { LeftSidebarSlot } from "./chrome/left-sidebar-slot"
+import { MainWorkspace } from "./chrome/main-workspace"
+import { RightSheetSlot } from "./chrome/right-sheet-slot"
+import { RightSidebarSlot } from "./chrome/right-sidebar-slot"
 import {
   leftSidebarColumnHasContent,
   rightSidebarColumnHasContent,
-} from "./chrome/sidebar-column-visible.ts"
-import { StatusBar } from "./chrome/status-bar.tsx"
-import { TopBar } from "./chrome/top-bar.tsx"
+} from "./chrome/sidebar-column-visible"
+import { StatusBar } from "./chrome/status-bar"
+import { TopBar } from "./chrome/top-bar"
 import {
   ShellProvider,
   useActiveExtension,
   useShellState,
-} from "./shell-context.tsx"
+} from "./shell-context"
 
 /** Default expanded sidebar width (px); also used after toggle if expand() undershoots. */
 const SIDEBAR_DEFAULT_SIZE_PX = 256

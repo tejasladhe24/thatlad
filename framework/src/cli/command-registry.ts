@@ -1,9 +1,9 @@
-import { BuildCommand } from "./commands/build-command.ts"
-import { CreateCommand } from "./commands/create-command.ts"
-import { DevCommand } from "./commands/dev-command.ts"
-import { HelpCommand } from "./commands/help-command.ts"
-import { StartCommand } from "./commands/start-command.ts"
-import type { ICliCommand, ICliWriter } from "./ports.ts"
+import { BuildCommand } from "./commands/build-command"
+import { CreateCommand } from "./commands/create-command"
+import { DevCommand } from "./commands/dev-command"
+import { HelpCommand } from "./commands/help-command"
+import { StartCommand } from "./commands/start-command"
+import type { ICliCommand, ICliWriter } from "./ports"
 
 export class CommandRegistry {
   private readonly commands: Map<string, ICliCommand>

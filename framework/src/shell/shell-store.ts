@@ -1,5 +1,5 @@
-import { SHELL_HOME_VIEW } from "./builtins.ts"
-import type { IShellStore, ShellState } from "./ports.ts"
+import { SHELL_HOME_VIEW } from "./builtins"
+import type { IShellStore, ShellState } from "./ports"
 
 export interface ShellStoreOptions {
   initialActiveViewId?: string | null

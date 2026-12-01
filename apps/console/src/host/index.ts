@@ -3,4 +3,4 @@ export {
   useConsoleHost,
   type ConsoleHostProviderProps,
   type ConsoleHostValue,
-} from "./console-host.tsx"
+} from "./console-host"

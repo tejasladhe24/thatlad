@@ -1,4 +1,4 @@
-import type { ICliWriter } from "./ports.ts"
+import type { ICliWriter } from "./ports"
 
 export class StdCliWriter implements ICliWriter {
   info(message: string): void {
