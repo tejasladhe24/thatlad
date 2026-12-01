@@ -1,10 +1,21 @@
-import { AuthClient, type Organization, type Project } from "@thatlad/auth"
+import type { OrgRole } from "@thatlad/config"
+import {
+  AuthClient,
+  type Organization,
+  type OrganizationMember,
+  type Project,
+} from "@thatlad/auth"
 
 /** @deprecated Prefer `Organization` from `@thatlad/auth`. */
 export type OrganizationDto = Organization
 
 /** @deprecated Prefer `Project` from `@thatlad/auth`. */
 export type ProjectDto = Project
+
+/** @deprecated Prefer `OrganizationMember` from `@thatlad/auth`. */
+export type OrganizationMemberDto = OrganizationMember
+
+export type { OrganizationMember }
 
 export interface PlatformClientOptions {
   /** Relative or absolute platform API base (empty = same origin / Vite proxy). */
@@ -16,7 +27,7 @@ export interface PlatformClientOptions {
 }
 
 /**
- * Console-facing facade over `@thatlad/auth` for org / project surfaces.
+ * Console-facing facade over `@thatlad/auth` for org / project / member surfaces.
  */
 export class PlatformClient {
   private readonly auth: AuthClient
@@ -56,5 +67,33 @@ export class PlatformClient {
 
   setProjectModules(projectId: string, modules: string[]): Promise<ProjectDto> {
     return this.auth.setProjectModules(projectId, modules)
+  }
+
+  listMembers(
+    organizationId: string
+  ): Promise<{ items: OrganizationMember[] }> {
+    return this.auth.listMembers(organizationId)
+  }
+
+  inviteMember(
+    organizationId: string,
+    input: { consoleUserId: string; role: OrgRole }
+  ): Promise<OrganizationMember> {
+    return this.auth.inviteMember(organizationId, input)
+  }
+
+  updateMember(
+    organizationId: string,
+    memberId: string,
+    input: { role: OrgRole }
+  ): Promise<OrganizationMember> {
+    return this.auth.updateMember(organizationId, memberId, input)
+  }
+
+  removeMember(
+    organizationId: string,
+    memberId: string
+  ): Promise<{ ok: true }> {
+    return this.auth.removeMember(organizationId, memberId)
   }
 }

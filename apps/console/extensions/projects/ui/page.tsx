@@ -1,5 +1,12 @@
-import { useCallback, useEffect, useState } from "react"
+import { useForm } from "@tanstack/react-form"
+import { useCallback, useEffect, useState, type ReactElement } from "react"
+import { z } from "zod"
 
+import {
+  usePlatformClient,
+  type OrganizationDto,
+  type ProjectDto,
+} from "@thatlad/framework/client"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -15,23 +22,56 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@workspace/ui/components/empty"
-import { Field, FieldGroup, FieldLabel } from "@workspace/ui/components/field"
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
 
-import {
-  usePlatformClient,
-  type OrganizationDto,
-  type ProjectDto,
-} from "@thatlad/framework/client"
+const createProjectSchema = z.object({
+  organizationId: z.string().min(1, "Organization is required"),
+  name: z.string().trim().min(1, "Name is required"),
+})
 
-export default function ProjectsPage() {
+function formatFieldErrors(errors: unknown[]): string {
+  return errors
+    .map((error) => {
+      if (typeof error === "string") return error
+      if (
+        error &&
+        typeof error === "object" &&
+        "message" in error &&
+        typeof (error as { message: unknown }).message === "string"
+      ) {
+        return (error as { message: string }).message
+      }
+      return null
+    })
+    .filter((message): message is string => Boolean(message))
+    .join(", ")
+}
+
+function zodFieldErrors(
+  issues: { path: PropertyKey[]; message: string }[]
+): Record<string, string> {
+  const fields: Record<string, string> = {}
+  for (const issue of issues) {
+    const key = String(issue.path[0] ?? "")
+    if (key && !fields[key]) fields[key] = issue.message
+  }
+  return fields
+}
+
+const selectClassName =
+  "h-8 w-full min-w-0 rounded-none border border-input bg-transparent px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50"
+
+export default function ProjectsPage(): ReactElement {
   const platform = usePlatformClient()
   const [organizations, setOrganizations] = useState<OrganizationDto[]>([])
-  const [organizationId, setOrganizationId] = useState("")
   const [projects, setProjects] = useState<ProjectDto[]>([])
-  const [name, setName] = useState("")
   const [error, setError] = useState<string | null>(null)
-  const [busy, setBusy] = useState(false)
 
   const refreshProjects = useCallback(
     async (orgId: string) => {
@@ -45,6 +85,34 @@ export default function ProjectsPage() {
     [platform]
   )
 
+  const form = useForm({
+    defaultValues: {
+      organizationId: "",
+      name: "",
+    },
+    validators: {
+      onSubmit: ({ value }) => {
+        const result = createProjectSchema.safeParse(value)
+        if (result.success) return undefined
+        return { fields: zodFieldErrors(result.error.issues) }
+      },
+    },
+    onSubmit: async ({ value }) => {
+      setError(null)
+      try {
+        await platform.createProject({
+          organizationId: value.organizationId,
+          name: value.name.trim(),
+          modules: ["auth"],
+        })
+        form.setFieldValue("name", "")
+        await refreshProjects(value.organizationId)
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Create failed")
+      }
+    },
+  })
+
   useEffect(() => {
     let cancelled = false
     void (async () => {
@@ -52,7 +120,11 @@ export default function ProjectsPage() {
         const result = await platform.listOrganizations()
         if (cancelled) return
         setOrganizations(result.items)
-        setOrganizationId((current) => current || result.items[0]?.id || "")
+        const firstId = result.items[0]?.id || ""
+        if (firstId && !form.getFieldValue("organizationId")) {
+          form.setFieldValue("organizationId", firstId)
+          await refreshProjects(firstId)
+        }
       } catch (err) {
         if (!cancelled) {
           setError(err instanceof Error ? err.message : "Failed to load orgs")
@@ -62,32 +134,7 @@ export default function ProjectsPage() {
     return () => {
       cancelled = true
     }
-  }, [platform])
-
-  useEffect(() => {
-    void refreshProjects(organizationId).catch((err: unknown) => {
-      setError(err instanceof Error ? err.message : "Failed to load projects")
-    })
-  }, [organizationId, refreshProjects])
-
-  async function onCreate() {
-    if (!organizationId || !name.trim()) return
-    setBusy(true)
-    setError(null)
-    try {
-      await platform.createProject({
-        organizationId,
-        name: name.trim(),
-        modules: ["auth"],
-      })
-      setName("")
-      await refreshProjects(organizationId)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Create failed")
-    } finally {
-      setBusy(false)
-    }
-  }
+  }, [platform, form, refreshProjects])
 
   return (
     <div className="flex h-full min-h-full flex-col gap-4 bg-background p-6 text-foreground">
@@ -107,42 +154,103 @@ export default function ProjectsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="org">Organization</FieldLabel>
-              <select
-                id="org"
-                value={organizationId}
-                onChange={(event) => setOrganizationId(event.target.value)}
-                className="h-8 w-full min-w-0 rounded-none border border-input bg-transparent px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50"
-              >
-                {organizations.length === 0 ? (
-                  <option value="">Create an organization first</option>
-                ) : (
-                  organizations.map((org) => (
-                    <option key={org.id} value={org.id}>
-                      {org.name}
-                    </option>
-                  ))
-                )}
-              </select>
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="project-name">Project name</FieldLabel>
-              <Input
-                id="project-name"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                placeholder="model-router"
-              />
-            </Field>
-            <Button
-              disabled={busy || !organizationId}
-              onClick={() => void onCreate()}
+          <form
+            noValidate
+            className="space-y-3"
+            onSubmit={(event) => {
+              event.preventDefault()
+              event.stopPropagation()
+              void form.handleSubmit()
+            }}
+          >
+            <FieldGroup>
+              <form.Field name="organizationId">
+                {(field) => {
+                  const isInvalid =
+                    field.state.meta.isTouched && !field.state.meta.isValid
+                  return (
+                    <Field data-invalid={isInvalid || undefined}>
+                      <FieldLabel htmlFor="org">Organization</FieldLabel>
+                      <select
+                        id="org"
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(event) => {
+                          const next = event.target.value
+                          field.handleChange(next)
+                          void refreshProjects(next).catch((err: unknown) => {
+                            setError(
+                              err instanceof Error
+                                ? err.message
+                                : "Failed to load projects"
+                            )
+                          })
+                        }}
+                        className={selectClassName}
+                      >
+                        {organizations.length === 0 ? (
+                          <option value="">Create an organization first</option>
+                        ) : (
+                          organizations.map((org) => (
+                            <option key={org.id} value={org.id}>
+                              {org.name}
+                            </option>
+                          ))
+                        )}
+                      </select>
+                      {isInvalid ? (
+                        <FieldError>
+                          {formatFieldErrors(field.state.meta.errors)}
+                        </FieldError>
+                      ) : null}
+                    </Field>
+                  )
+                }}
+              </form.Field>
+              <form.Field name="name">
+                {(field) => {
+                  const isInvalid =
+                    field.state.meta.isTouched && !field.state.meta.isValid
+                  return (
+                    <Field data-invalid={isInvalid || undefined}>
+                      <FieldLabel htmlFor="project-name">
+                        Project name
+                      </FieldLabel>
+                      <Input
+                        id="project-name"
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(event) =>
+                          field.handleChange(event.target.value)
+                        }
+                        placeholder="model-router"
+                      />
+                      {isInvalid ? (
+                        <FieldError>
+                          {formatFieldErrors(field.state.meta.errors)}
+                        </FieldError>
+                      ) : null}
+                    </Field>
+                  )
+                }}
+              </form.Field>
+            </FieldGroup>
+            <form.Subscribe
+              selector={(state) => [
+                state.isSubmitting,
+                state.values.organizationId,
+              ]}
             >
-              Create project
-            </Button>
-          </FieldGroup>
+              {([isSubmitting, organizationId]) => (
+                <Button
+                  type="submit"
+                  disabled={Boolean(isSubmitting) || !organizationId}
+                >
+                  Create project
+                </Button>
+              )}
+            </form.Subscribe>
+          </form>
         </CardContent>
       </Card>
 

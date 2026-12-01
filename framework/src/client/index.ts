@@ -1,6 +1,8 @@
 export {
   PlatformClient,
   type OrganizationDto,
+  type OrganizationMember,
+  type OrganizationMemberDto,
   type ProjectDto,
 } from "./platform-client"
 export {
