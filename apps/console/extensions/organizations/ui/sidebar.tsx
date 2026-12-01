@@ -1,10 +1,7 @@
 import { Button } from "@workspace/ui/components/button"
 import { Separator } from "@workspace/ui/components/separator"
 
-import {
-  setOrganizationsView,
-  useOrganizationsView,
-} from "./view-store"
+import { setOrganizationsView, useOrganizationsView } from "./view-store"
 
 export default function OrganizationsSidebar(_props: { extensionId: string }) {
   const view = useOrganizationsView()

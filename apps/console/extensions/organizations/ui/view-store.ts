@@ -29,5 +29,9 @@ function subscribe(listener: () => void): () => void {
 }
 
 export function useOrganizationsView(): OrganizationsView {
-  return useSyncExternalStore(subscribe, getOrganizationsView, getOrganizationsView)
+  return useSyncExternalStore(
+    subscribe,
+    getOrganizationsView,
+    getOrganizationsView
+  )
 }
