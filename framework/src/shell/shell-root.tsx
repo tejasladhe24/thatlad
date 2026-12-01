@@ -7,12 +7,7 @@ import {
 } from "@workspace/ui/components/resizable"
 import { Toaster, toast } from "@workspace/ui/components/toast"
 import { TooltipProvider } from "@workspace/ui/components/tooltip"
-import {
-  useEffect,
-  useRef,
-  type ComponentType,
-  type ReactElement,
-} from "react"
+import { useEffect, useRef, type ComponentType, type ReactElement } from "react"
 
 import type { ExtensionRegistry } from "../extensions/types.ts"
 import type { IShellStore } from "./ports.ts"
@@ -152,9 +147,7 @@ function ShellChrome({
           className="min-h-0 min-w-0 flex-1"
           resizeTargetMinimumSize={{ coarse: 24, fine: 12 }}
           data-sidebar-expanded={sidebarExpanded ? "true" : "false"}
-          data-right-sidebar-expanded={
-            rightSidebarExpanded ? "true" : "false"
-          }
+          data-right-sidebar-expanded={rightSidebarExpanded ? "true" : "false"}
         >
           <ResizablePanel
             id="shell-sidebar"

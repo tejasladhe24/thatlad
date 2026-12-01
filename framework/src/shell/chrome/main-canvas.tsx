@@ -29,10 +29,7 @@ export function MainCanvas(): ReactElement {
           return (
             <div
               key={extension.id}
-              className={cn(
-                "h-full w-full overflow-auto",
-                !active && "hidden"
-              )}
+              className={cn("h-full w-full overflow-auto", !active && "hidden")}
               hidden={!active}
               aria-hidden={!active}
               data-active={active ? "true" : "false"}

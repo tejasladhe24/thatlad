@@ -103,7 +103,7 @@ export function ActivityRail(): ReactElement {
   return (
     <aside
       data-slot="activity-rail"
-      className="flex h-full min-h-0 w-12 shrink-0 flex-col items-center gap-1 overflow-y-auto overflow-x-hidden border-r border-border bg-sidebar p-2"
+      className="flex h-full min-h-0 w-12 shrink-0 flex-col items-center gap-1 overflow-x-hidden overflow-y-auto border-r border-border bg-sidebar p-2"
     >
       <div
         data-slot="activity-rail-primary"

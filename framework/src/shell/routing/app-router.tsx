@@ -10,7 +10,12 @@ import {
   redirect,
   type RouterHistory,
 } from "@tanstack/react-router"
-import { useEffect, useState, type ComponentType, type ReactElement } from "react"
+import {
+  useEffect,
+  useState,
+  type ComponentType,
+  type ReactElement,
+} from "react"
 
 import type { ExtensionRegistry } from "../../extensions/types.ts"
 import type { IShellStore } from "../ports.ts"

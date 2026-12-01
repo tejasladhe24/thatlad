@@ -176,10 +176,7 @@ export default function ModulesPage() {
               ))}
             </div>
 
-            <Button
-              disabled={busy || !projectId}
-              onClick={() => void onSave()}
-            >
+            <Button disabled={busy || !projectId} onClick={() => void onSave()}>
               Save modules
             </Button>
           </FieldGroup>

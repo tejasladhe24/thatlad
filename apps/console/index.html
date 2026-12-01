@@ -8,12 +8,12 @@
     <script>
       // Avoid theme flash before React mounts.
       try {
-        var t = localStorage.getItem("thatlad-theme");
+        var t = localStorage.getItem("thatlad-theme")
         if (t === "light" || t === "dark")
-          document.documentElement.classList.add(t);
-        else document.documentElement.classList.add("dark");
+          document.documentElement.classList.add(t)
+        else document.documentElement.classList.add("dark")
       } catch (_) {
-        document.documentElement.classList.add("dark");
+        document.documentElement.classList.add("dark")
       }
     </script>
     <style>
