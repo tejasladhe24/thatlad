@@ -27,6 +27,25 @@ export class DrizzleOrganizationDao implements IOrganizationDao {
     return rows.map(toOrganization)
   }
 
+  async listByConsoleUserId(
+    consoleUserId: string
+  ): Promise<OrganizationEntity[]> {
+    const rows = await this.db
+      .select({
+        id: organizations.id,
+        name: organizations.name,
+        slug: organizations.slug,
+        createdAt: organizations.createdAt,
+      })
+      .from(organizations)
+      .innerJoin(
+        organizationMembers,
+        eq(organizationMembers.organizationId, organizations.id)
+      )
+      .where(eq(organizationMembers.consoleUserId, consoleUserId))
+    return rows.map(toOrganization)
+  }
+
   async insert(organization: OrganizationEntity): Promise<void> {
     await this.db.insert(organizations).values({
       id: organization.id,

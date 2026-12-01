@@ -66,6 +66,12 @@ export class OrganizationService {
     return this.organizationDao.listAll()
   }
 
+  async listOrganizationsForUser(
+    consoleUserId: string
+  ): Promise<OrganizationEntity[]> {
+    return this.organizationDao.listByConsoleUserId(consoleUserId)
+  }
+
   async listMembers(
     organizationId: string
   ): Promise<OrganizationMemberEntity[] | null> {

@@ -23,11 +23,8 @@ import {
   type OrganizationDto,
 } from "@thatlad/framework/client"
 
-import { useConsoleHost } from "@/host"
-
 export default function OrganizationsPage() {
   const platform = usePlatformClient()
-  const { consoleUserId } = useConsoleHost()
   const [items, setItems] = useState<OrganizationDto[]>([])
   const [name, setName] = useState("")
   const [error, setError] = useState<string | null>(null)
@@ -51,7 +48,6 @@ export default function OrganizationsPage() {
     try {
       await platform.createOrganization({
         name: name.trim(),
-        ownerConsoleUserId: consoleUserId,
       })
       setName("")
       await refresh()

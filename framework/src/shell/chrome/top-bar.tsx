@@ -1,7 +1,7 @@
 import { SidebarIcon } from "@phosphor-icons/react"
 import { Button } from "@workspace/ui/components/button"
 import { Separator } from "@workspace/ui/components/separator"
-import type { ReactElement } from "react"
+import type { ReactElement, ReactNode } from "react"
 
 import {
   SHELL_EXTENSIONS_VIEW,
@@ -24,7 +24,7 @@ function activeViewLabel(
   return extensionName ?? "No extension"
 }
 
-export function TopBar(): ReactElement {
+export function TopBar({ endSlot }: { endSlot?: ReactNode }): ReactElement {
   const { store, title } = useShellContext()
   const { sidebarOpen, activeViewId } = useShellState()
   const active = useActiveExtension()
@@ -62,7 +62,9 @@ export function TopBar(): ReactElement {
         </div>
       </div>
 
-      <div data-slot="top-bar-end" className="flex items-center gap-1" />
+      <div data-slot="top-bar-end" className="flex items-center gap-1">
+        {endSlot}
+      </div>
     </header>
   )
 }

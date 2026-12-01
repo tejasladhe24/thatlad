@@ -1,6 +1,6 @@
 # 6 — Console session / auth gates
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
 **Depends on:** [5](./05-thatlad-auth-client.md)
 
@@ -23,9 +23,9 @@ Replace hardcoded `consoleUserId="user_console_demo"` with a real better-auth Pl
 
 ## Done when
 
-- [ ] No hardcoded demo console user in default boot path
-- [ ] Unauthenticated deep links redirect to login
-- [ ] Authenticated session supplies ConsoleUser id to API calls
+- [x] No hardcoded demo console user in default boot path
+- [x] Unauthenticated deep links redirect to login
+- [x] Authenticated session supplies ConsoleUser id to API calls
 
 ## Verify
 

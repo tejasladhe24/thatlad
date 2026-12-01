@@ -5,7 +5,10 @@ import {
 } from "node:http"
 import type { AddressInfo } from "node:net"
 
-import { createAuthModule } from "@thatlad/module-auth"
+import {
+  createAuthModule,
+  type IConsoleSessionResolver,
+} from "@thatlad/module-auth"
 import {
   createAppAuthDb,
   createConsoleDb,
@@ -25,6 +28,18 @@ export interface RunningGateway {
   port: number
   host: string
   close: () => Promise<void>
+}
+
+const DEFAULT_CONSOLE_ORIGIN = "http://127.0.0.1:5173"
+
+function requireEnv(name: string): string {
+  const value = process.env[name]?.trim()
+  if (!value) {
+    throw new Error(
+      `Missing ${name}. Copy .env.example to .env.local (or export the var).`
+    )
+  }
+  return value
 }
 
 function toWebRequest(req: IncomingMessage, body: Buffer): Request {
@@ -51,6 +66,23 @@ async function readBody(req: IncomingMessage): Promise<Buffer> {
   return Buffer.concat(chunks)
 }
 
+function corsHeaders(origin: string | null): Record<string, string> {
+  const allowed =
+    origin === "http://127.0.0.1:5173" ||
+    origin === "http://localhost:5173" ||
+    origin === DEFAULT_CONSOLE_ORIGIN
+      ? (origin ?? DEFAULT_CONSOLE_ORIGIN)
+      : DEFAULT_CONSOLE_ORIGIN
+
+  return {
+    "access-control-allow-origin": allowed,
+    "access-control-allow-credentials": "true",
+    "access-control-allow-methods": "GET,POST,PUT,DELETE,OPTIONS",
+    "access-control-allow-headers": "content-type,authorization,cookie",
+    vary: "Origin",
+  }
+}
+
 export class GatewayServer {
   async start(options: GatewayServerOptions = {}): Promise<RunningGateway> {
     const host = options.host ?? "127.0.0.1"
@@ -63,11 +95,31 @@ export class GatewayServer {
     const appAuthDb = createAppAuthDb(
       requireDatabaseUrl("APP_AUTH_DATABASE_URL")
     )
-    const auth = createAuthModule({ consoleDb, appAuthDb })
+    const betterAuthSecret = requireEnv("BETTER_AUTH_SECRET")
+    const betterAuthBaseURL =
+      process.env.BETTER_AUTH_URL?.trim() || DEFAULT_CONSOLE_ORIGIN
+
+    const auth = createAuthModule({
+      consoleDb,
+      appAuthDb,
+      betterAuthSecret,
+      betterAuthBaseURL,
+      trustedOrigins: [
+        betterAuthBaseURL,
+        "http://127.0.0.1:5173",
+        "http://localhost:5173",
+      ],
+    })
     const platformRouter = new PlatformRouter(auth.controller)
 
     const server = createServer((req, res) => {
-      void this.dispatch(req, res, platformRouter)
+      void this.dispatch(
+        req,
+        res,
+        platformRouter,
+        auth.sessionResolver,
+        auth.authHandler
+      )
     })
 
     await new Promise<void>((resolve, reject) => {
@@ -95,8 +147,14 @@ export class GatewayServer {
   private async dispatch(
     req: IncomingMessage,
     res: ServerResponse,
-    platformRouter: PlatformRouter
+    platformRouter: PlatformRouter,
+    sessionResolver: IConsoleSessionResolver,
+    authHandler: (request: Request) => Promise<Response>
   ): Promise<void> {
+    const origin =
+      typeof req.headers.origin === "string" ? req.headers.origin : null
+    const cors = corsHeaders(origin)
+
     try {
       const body = await readBody(req)
       const request = toWebRequest(req, body)
@@ -105,45 +163,95 @@ export class GatewayServer {
       if (pathname === "/api/health") {
         res.writeHead(200, {
           "content-type": "application/json",
-          "access-control-allow-origin": "*",
+          ...cors,
         })
         res.end(JSON.stringify({ ok: true }))
         return
       }
 
       if (req.method === "OPTIONS") {
-        res.writeHead(204, {
-          "access-control-allow-origin": "*",
-          "access-control-allow-methods": "GET,POST,PUT,DELETE,OPTIONS",
-          "access-control-allow-headers": "content-type,authorization",
-        })
+        res.writeHead(204, cors)
         res.end()
         return
       }
 
-      const response =
-        (await platformRouter.handle(request, pathname)) ??
-        Response.json({ error: "not_found" }, { status: 404 })
-
-      const responseHeaders: Record<string, string> = {
-        "access-control-allow-origin": "*",
+      if (pathname.startsWith("/api/auth")) {
+        const response = await authHandler(request)
+        await this.writeResponse(res, response, cors)
+        return
       }
-      response.headers.forEach((value, key) => {
-        responseHeaders[key] = value
-      })
 
-      res.writeHead(response.status, responseHeaders)
-      res.end(Buffer.from(await response.arrayBuffer()))
-    } catch (error) {
-      res.writeHead(500, {
+      if (pathname.startsWith("/api/platform")) {
+        const session = await sessionResolver.resolve(request)
+        if (!session) {
+          res.writeHead(401, {
+            "content-type": "application/json",
+            ...cors,
+          })
+          res.end(JSON.stringify({ error: "unauthorized" }))
+          return
+        }
+
+        const response =
+          (await platformRouter.handle(request, pathname, session)) ??
+          Response.json({ error: "not_found" }, { status: 404 })
+        await this.writeResponse(res, response, cors)
+        return
+      }
+
+      res.writeHead(404, {
         "content-type": "application/json",
-        "access-control-allow-origin": "*",
+        ...cors,
       })
-      res.end(
-        JSON.stringify({
-          error: error instanceof Error ? error.message : "internal_error",
+      res.end(JSON.stringify({ error: "not_found" }))
+    } catch (error) {
+      if (!res.headersSent) {
+        res.writeHead(500, {
+          "content-type": "application/json",
+          ...cors,
         })
-      )
+        res.end(
+          JSON.stringify({
+            error: error instanceof Error ? error.message : "internal_error",
+          })
+        )
+      } else {
+        res.end()
+      }
     }
+  }
+
+  private async writeResponse(
+    res: ServerResponse,
+    response: Response,
+    cors: Record<string, string>
+  ): Promise<void> {
+    const responseHeaders: Record<string, string | string[]> = { ...cors }
+    response.headers.forEach((value, key) => {
+      const lower = key.toLowerCase()
+      if (lower === "set-cookie") return
+      if (
+        lower === "access-control-allow-origin" ||
+        lower === "access-control-allow-credentials"
+      ) {
+        return
+      }
+      responseHeaders[key] = value
+    })
+
+    const setCookies =
+      typeof response.headers.getSetCookie === "function"
+        ? response.headers.getSetCookie()
+        : []
+    if (setCookies.length > 0) {
+      responseHeaders["set-cookie"] = setCookies
+    } else {
+      const single = response.headers.get("set-cookie")
+      if (single) responseHeaders["set-cookie"] = single
+    }
+
+    const body = Buffer.from(await response.arrayBuffer())
+    res.writeHead(response.status, responseHeaders)
+    res.end(body)
   }
 }

@@ -9,9 +9,9 @@ Drizzle schema and migrations for the platform auth databases:
 
 `PLATFORM_DATABASE_URL` points at the Compose default DB `thatlad` (extensions only). **Do not** use it for migrate.
 
-better-auth user/session tables are deferred to ticket **6**.
+Plane A better-auth tables (`user`, `session`, `account`, `verification`) live in `src/schema/console-auth.ts` on `thatlad_console`. Gateway needs `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` (see root `.env.example`).
 
-Runtime helpers (ticket **3**): `createConsoleDb` / `createAppAuthDb`, plus `loadPlatformEnv` / `requireDatabaseUrl` for gateway composition.
+Runtime helpers: `createConsoleDb` / `createAppAuthDb`, plus `loadPlatformEnv` / `requireDatabaseUrl` for gateway composition.
 
 ## Local migrate
 
@@ -31,6 +31,21 @@ docker exec -it thatlad-postgres psql -U thatlad -d thatlad_app_auth -c '\dt'
 ```
 
 `pnpm db:migrate` is idempotent — safe to re-run.
+
+## Local console users (Plane A)
+
+After migrate, seed demo ConsoleUsers:
+
+```bash
+pnpm db:seed
+```
+
+| Email                | Password      |
+| -------------------- | ------------- |
+| `admin@example.com`  | `password123` |
+| `member@example.com` | `password123` |
+
+Idempotent — existing emails are skipped.
 
 ## Regenerate after schema edits
 

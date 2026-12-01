@@ -1,10 +1,11 @@
 import { spawn } from "node:child_process"
 import path from "node:path"
 
-import type { ICliCommand, ICliWriter } from "../ports"
 import { ThatladConfigLoader } from "../../config/load-config"
 import { DEFAULT_GATEWAY_PORT } from "../../extensions/constants"
 import { GatewayServer } from "../../gateway/gateway-server"
+import type { ICliCommand, ICliWriter } from "../ports"
+import { withTsxLoaderEnv } from "../with-tsx-loader-env"
 
 export class StartCommand implements ICliCommand {
   readonly name = "start"
@@ -35,7 +36,11 @@ export class StartCommand implements ICliCommand {
     const preview = spawn(
       process.platform === "win32" ? "pnpm.cmd" : "pnpm",
       ["exec", "vite", "preview", "--host", "127.0.0.1", "--port", "4173"],
-      { cwd, stdio: "inherit" }
+      {
+        cwd,
+        stdio: "inherit",
+        env: withTsxLoaderEnv(process.env),
+      }
     )
 
     return await new Promise<number>((resolve) => {

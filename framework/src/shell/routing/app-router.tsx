@@ -15,6 +15,7 @@ import {
   useState,
   type ComponentType,
   type ReactElement,
+  type ReactNode,
 } from "react"
 
 import type { ExtensionRegistry } from "../../extensions/types"
@@ -31,6 +32,8 @@ export type CreateAppRouterOptions = {
   store?: IShellStore
   dashboard?: ComponentType
   dashboardSidebar?: ComponentType
+  /** Optional controls for the shell top-bar end slot. */
+  topBarEnd?: ReactNode
   /** Start at this pathname with in-memory history (tests / SSR). */
   initialPathname?: string
 }
@@ -77,6 +80,7 @@ export function createAppRouter(options: CreateAppRouterOptions) {
           store={store}
           dashboard={options.dashboard}
           dashboardSidebar={options.dashboardSidebar}
+          topBarEnd={options.topBarEnd}
         />
         <Outlet />
       </>

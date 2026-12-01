@@ -61,6 +61,8 @@ export interface AuthClientOptions {
   platformUrl: string
   /** Project API token for Plane B / runtime calls */
   projectToken?: string
-  /** Console session token for Plane A calls */
+  /** Console session token for Plane A calls (Bearer override) */
   consoleSessionToken?: string
+  /** Cookie header for Node smokes / non-browser callers */
+  cookie?: string
 }

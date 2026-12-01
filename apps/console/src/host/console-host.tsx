@@ -13,6 +13,7 @@ import {
 
 export interface ConsoleHostValue {
   consoleUserId: string
+  email?: string
 }
 
 const ConsoleHostContext = createContext<ConsoleHostValue | null>(null)
@@ -20,7 +21,9 @@ const ConsoleHostContext = createContext<ConsoleHostValue | null>(null)
 export interface ConsoleHostProviderProps {
   /** Relative or absolute platform API base (empty = same origin / Vite proxy). */
   platformBaseUrl?: string
+  /** Session-derived ConsoleUser id (better-auth user.id). */
   consoleUserId: string
+  email?: string
   children: ReactNode
 }
 
@@ -31,13 +34,17 @@ export interface ConsoleHostProviderProps {
 export function ConsoleHostProvider({
   platformBaseUrl = "",
   consoleUserId,
+  email,
   children,
 }: ConsoleHostProviderProps): ReactElement {
   const client = useMemo(
-    () => new PlatformClient(platformBaseUrl),
+    () => new PlatformClient({ baseUrl: platformBaseUrl }),
     [platformBaseUrl]
   )
-  const value = useMemo(() => ({ consoleUserId }), [consoleUserId])
+  const value = useMemo(
+    () => ({ consoleUserId, email }),
+    [consoleUserId, email]
+  )
 
   return (
     <ConsoleHostContext.Provider value={value}>
