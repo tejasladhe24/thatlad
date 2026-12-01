@@ -30,14 +30,13 @@ Clerk-like: platform hosts auth DBs (`consoleAuth` + `appAuth`). Project BYO Pos
 
 OCI image + adapters: **Cloudflare → AWS ECS → GCP Cloud Run** (Kubernetes optional later).
 
-## Phase 0 (current)
+## Phases
 
-- Workspace packages + coding standards (`AGENTS.md`, `.cursor/rules`)
-- `@thatlad/config`, auth/database/deployments clients
-- `@thatlad/platform-db` Drizzle schema sketch
-- `thatlad` CLI stubs (`create` / `dev` / `build` / `start`)
-- Layered module skeletons for auth, database, deployments
-- Local Postgres via Docker Compose
+**Phase 0 (done):** workspace packages, `AGENTS.md` / Cursor rules, `@thatlad/config` + client stubs, `@thatlad/platform-db` schema sketch, layered auth/database/deployments skeletons, Docker Compose Postgres, CLI foundation.
+
+**Phase 1 (done):** `@thatlad/framework` shell + extensions, console POC on the framework (Org/Project UI + memory gateway), TanStack Router URL sync, AgencyOS-inspired chrome.
+
+**Phase 2 (current):** platform Postgres persistence, console session (better-auth Plane A), Members + Workspace APIs/UI, BYO database module. Tracked in [`.project/tickets/`](./.project/tickets/README.md) — not Linear. Integration lands on **`dev`** via PRs ([git workflow](./.agents/skills/thatlad-git-workflow/SKILL.md)).
 
 ## Quick start
 

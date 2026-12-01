@@ -2,6 +2,10 @@
 
 Follow these rules for every change in this repository.
 
+## Required skills
+
+- [`.agents/skills/thatlad-git-workflow/SKILL.md`](.agents/skills/thatlad-git-workflow/SKILL.md) — commits / PRs; **`bun run ci` before every PR** (to `dev` or `main`); branch names `feat|fix|chore/<n>-slug`; default squash one-ticket PRs → `dev`; stack + rebase-merge when batching; squash `DEPLOYMENT dev->main: …` → `main`
+
 ## Product glossary (do not mix)
 
 ### Plane A — Console
@@ -90,6 +94,11 @@ Request flow is one direction. No upward imports.
 - OCI image + adapters: Cloudflare first → AWS ECS → GCP Cloud Run
 - Kubernetes is optional later, not the core abstraction
 
+## Work tracking
+
+- Tickets live in [`.project/tickets/`](./.project/tickets/README.md) only — never Linear for this repo (see `.cursor/rules/project-tickets.mdc`)
+- Integration lands on **`dev`** via pull requests; promote **`dev` → `main`** only with a deployment PR ([git workflow](.agents/skills/thatlad-git-workflow/SKILL.md))
+
 ## Anti-patterns
 
 - Business logic in Controllers
@@ -98,3 +107,4 @@ Request flow is one direction. No upward imports.
 - Rewriting the same helper instead of `utils/` / `constants/`
 - Using “tenant” as a product keyword for Plane B
 - Form fields via `useState` + manual submit handlers instead of `@tanstack/react-form` + Zod
+- Creating or updating Linear issues for thatlad work
