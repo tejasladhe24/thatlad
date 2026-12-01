@@ -1,6 +1,6 @@
 # 2 — Platform Postgres migrate
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 2  
 **Depends on:** [1](./01-project-tickets-and-docs-index.md)
 

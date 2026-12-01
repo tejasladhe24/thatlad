@@ -2,7 +2,7 @@
 
 **Status:** todo  
 **Phase:** 2  
-**Depends on:** [3](./03-auth-drizzle-daos.md)
+**Depends on:** [3](../done/03-auth-drizzle-daos.md)
 
 ## Goal
 

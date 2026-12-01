@@ -22,7 +22,7 @@ Agents must never promote tickets to `done/` themselves.
 
 ## Order (1 → 12) — Phase 2 next steps
 
-Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) already shipped. This batch starts Phase 2; there are no retrospective `done/` tickets for earlier phases.
+Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) already shipped. Phase 2 tickets **1**–**4** are in `done/`; remaining work starts at **5**.
 
 1. Project tickets + docs index
 2. Platform Postgres migrate (`@thatlad/platform-db`)
@@ -39,6 +39,6 @@ Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) alrea
 
 **Dependencies:** `1` → `2` → `3` → `4` → `5` → `6` → `7`. Tickets `8` / `9` may run in parallel after the shell (no DB hard-dep). `10` → `11` → `12` after `3`.
 
-**Open:** `in-progress/` — **1** (awaiting reconciliation to `done/`), **2** (platform Postgres migrate), **3** (auth Drizzle DAOs), **4** (gateway Members + Workspace routes). `todo/` — **5**–**12**
+**Done:** **1**–**4**. **Open:** `in-progress/` — empty. `todo/` — **5**–**12** (next: **5** `@thatlad/auth` client).
 
 **Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console.
