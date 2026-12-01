@@ -4,11 +4,7 @@ import { drizzle } from "drizzle-orm/postgres-js"
 import { migrate } from "drizzle-orm/postgres-js/migrator"
 import postgres from "postgres"
 
-import {
-  loadEnv,
-  packageRoot,
-  requireDatabaseUrl,
-} from "./load-env.ts"
+import { loadEnv, packageRoot, requireDatabaseUrl } from "./load-env.ts"
 
 async function migrateDatabase(
   label: string,

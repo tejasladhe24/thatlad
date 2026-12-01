@@ -2,10 +2,10 @@
 
 Drizzle schema and migrations for the platform auth databases:
 
-| Database | Env var | Contents |
-| -------- | ------- | -------- |
-| `thatlad_console` | `CONSOLE_DATABASE_URL` | Plane A + control-plane (orgs, members, projects, modules, connection refs, deployments) |
-| `thatlad_app_auth` | `APP_AUTH_DATABASE_URL` | Plane B domain (workspaces, memberships) |
+| Database           | Env var                 | Contents                                                                                 |
+| ------------------ | ----------------------- | ---------------------------------------------------------------------------------------- |
+| `thatlad_console`  | `CONSOLE_DATABASE_URL`  | Plane A + control-plane (orgs, members, projects, modules, connection refs, deployments) |
+| `thatlad_app_auth` | `APP_AUTH_DATABASE_URL` | Plane B domain (workspaces, memberships)                                                 |
 
 `PLATFORM_DATABASE_URL` points at the Compose default DB `thatlad` (extensions only). **Do not** use it for migrate.
 
@@ -45,9 +45,9 @@ Commit the new files under `drizzle/console/` and `drizzle/app-auth/`.
 
 ## Package scripts
 
-| Script | Purpose |
-| ------ | ------- |
-| `db:generate:console` | Generate SQL for `thatlad_console` |
+| Script                 | Purpose                             |
+| ---------------------- | ----------------------------------- |
+| `db:generate:console`  | Generate SQL for `thatlad_console`  |
 | `db:generate:app-auth` | Generate SQL for `thatlad_app_auth` |
-| `db:generate` | Both generates |
-| `db:migrate` | Apply both migration folders |
+| `db:generate`          | Both generates                      |
+| `db:migrate`           | Apply both migration folders        |
