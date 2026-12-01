@@ -1,6 +1,6 @@
 # 7 — Console Members UI + TanStack Form flows
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
 **Depends on:** [6](./06-console-session-auth-gates.md)
 
@@ -21,9 +21,9 @@ Ship Organization Members invite/list/roles UI and migrate org/project create fo
 
 ## Done when
 
-- [ ] Members CRUD visible and working for an Organization
-- [ ] Org/project create forms use TanStack Form + Zod (no useState field wiring for submitted fields)
-- [ ] Glossary: Member / OrgRole only (never User / WorkspaceRole on these screens)
+- [x] Members CRUD visible and working for an Organization
+- [x] Org/project create forms use TanStack Form + Zod (no useState field wiring for submitted fields)
+- [x] Glossary: Member / OrgRole only (never User / WorkspaceRole on these screens)
 
 ## Verify
 
