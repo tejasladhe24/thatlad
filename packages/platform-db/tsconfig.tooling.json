@@ -1,0 +1,10 @@
+{
+  "extends": "@tooling/typescript-config/node-app.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "types": ["node"],
+    "allowImportingTsExtensions": true
+  },
+  "include": ["drizzle.config.*.ts", "scripts/**/*.ts"]
+}

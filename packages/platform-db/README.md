@@ -1,0 +1,53 @@
+# `@thatlad/platform-db`
+
+Drizzle schema and migrations for the platform auth databases:
+
+| Database           | Env var                 | Contents                                                                                 |
+| ------------------ | ----------------------- | ---------------------------------------------------------------------------------------- |
+| `thatlad_console`  | `CONSOLE_DATABASE_URL`  | Plane A + control-plane (orgs, members, projects, modules, connection refs, deployments) |
+| `thatlad_app_auth` | `APP_AUTH_DATABASE_URL` | Plane B domain (workspaces, memberships)                                                 |
+
+`PLATFORM_DATABASE_URL` points at the Compose default DB `thatlad` (extensions only). **Do not** use it for migrate.
+
+better-auth user/session tables are deferred to ticket **6**.
+
+## Local migrate
+
+From the repo root:
+
+```bash
+pnpm db:up
+cp .env.example .env.local   # once
+pnpm db:migrate
+```
+
+Verify tables:
+
+```bash
+docker exec -it thatlad-postgres psql -U thatlad -d thatlad_console -c '\dt'
+docker exec -it thatlad-postgres psql -U thatlad -d thatlad_app_auth -c '\dt'
+```
+
+`pnpm db:migrate` is idempotent — safe to re-run.
+
+## Regenerate after schema edits
+
+Requires `CONSOLE_DATABASE_URL` / `APP_AUTH_DATABASE_URL` (from `.env.local` or the environment). No hardcoded URL fallbacks.
+
+Edit `src/schema/console.ts` and/or `src/schema/app-auth.ts`, then:
+
+```bash
+pnpm db:generate
+pnpm db:migrate
+```
+
+Commit the new files under `drizzle/console/` and `drizzle/app-auth/`.
+
+## Package scripts
+
+| Script                 | Purpose                             |
+| ---------------------- | ----------------------------------- |
+| `db:generate:console`  | Generate SQL for `thatlad_console`  |
+| `db:generate:app-auth` | Generate SQL for `thatlad_app_auth` |
+| `db:generate`          | Both generates                      |
+| `db:migrate`           | Apply both migration folders        |

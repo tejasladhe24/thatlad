@@ -1,14 +1,15 @@
 import { pgTable, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core"
 
 /**
- * Plane B sketch for `thatlad_app_auth`.
- * better-auth primary tables land in Phase 2; these domain tables stay explicit.
+ * Plane B domain tables for `thatlad_app_auth`.
+ * better-auth primary tables land in ticket 6; these domain tables stay explicit.
  */
 
 export const workspaces = pgTable(
   "workspaces",
   {
     id: text("id").primaryKey(),
+    /** Opaque Project id from `thatlad_console` — cross-DB, no FK by design. */
     projectId: text("project_id").notNull(),
     name: text("name").notNull(),
     slug: text("slug").notNull(),
