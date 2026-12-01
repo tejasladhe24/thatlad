@@ -12,10 +12,7 @@ import type {
 
 export interface IAuthClient {
   listOrganizations(): Promise<{ items: Organization[] }>
-  createOrganization(input: {
-    name: string
-    ownerConsoleUserId: string
-  }): Promise<Organization>
+  createOrganization(input: { name: string }): Promise<Organization>
   getOrganization(organizationId: string): Promise<Organization>
 
   listProjects(organizationId: string): Promise<{ items: Project[] }>
@@ -79,24 +76,23 @@ export class AuthClient implements IAuthClient {
   private readonly platformUrl: string
   private readonly projectToken: string | undefined
   private readonly consoleSessionToken: string | undefined
+  private readonly cookie: string | undefined
 
   constructor(options: AuthClientOptions) {
     this.platformUrl = options.platformUrl.replace(/\/$/, "")
     this.projectToken = options.projectToken
     this.consoleSessionToken = options.consoleSessionToken
+    this.cookie = options.cookie
   }
 
   listOrganizations(): Promise<{ items: Organization[] }> {
     return this.request("/api/platform/organizations")
   }
 
-  createOrganization(input: {
-    name: string
-    ownerConsoleUserId: string
-  }): Promise<Organization> {
+  createOrganization(input: { name: string }): Promise<Organization> {
     return this.request("/api/platform/organizations", {
       method: "POST",
-      body: JSON.stringify(input),
+      body: JSON.stringify({ name: input.name }),
     })
   }
 
@@ -267,6 +263,7 @@ export class AuthClient implements IAuthClient {
   private async request<T>(path: string, init?: RequestInit): Promise<T> {
     const response = await fetch(this.url(path), {
       ...init,
+      credentials: "include",
       headers: {
         ...this.authHeaders(),
         "content-type": "application/json",
@@ -283,6 +280,9 @@ export class AuthClient implements IAuthClient {
   protected authHeaders(): Record<string, string> {
     const headers: Record<string, string> = {
       accept: "application/json",
+    }
+    if (this.cookie) {
+      headers.cookie = this.cookie
     }
     if (this.consoleSessionToken) {
       headers.authorization = `Bearer ${this.consoleSessionToken}`

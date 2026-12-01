@@ -19,6 +19,17 @@ export class MemoryOrganizationDao implements IOrganizationDao {
     return [...this.organizations.values()]
   }
 
+  async listByConsoleUserId(
+    consoleUserId: string
+  ): Promise<OrganizationEntity[]> {
+    const orgIds = new Set(
+      this.members
+        .filter((member) => member.consoleUserId === consoleUserId)
+        .map((member) => member.organizationId)
+    )
+    return [...this.organizations.values()].filter((org) => orgIds.has(org.id))
+  }
+
   async insert(organization: OrganizationEntity): Promise<void> {
     this.organizations.set(organization.id, organization)
   }

@@ -1,6 +1,7 @@
 import { AuthClient } from "@thatlad/auth"
 
 import { GatewayServer } from "../src/gateway/gateway-server"
+import { signUpConsoleUser } from "./smoke-session"
 
 const base = "http://127.0.0.1:8788"
 
@@ -13,13 +14,19 @@ async function main() {
   const running = await gw.start({ port: 8788 })
   console.log("gateway up", running.port)
 
-  const client = new AuthClient({ platformUrl: base })
   const suffix = Date.now().toString(36)
+  const { cookie, userId } = await signUpConsoleUser(base, {
+    email: `auth-client-${suffix}@example.com`,
+    password: "SmokeTestPass1!",
+    name: "Auth Client Smoke",
+  })
+  console.log("signed up", userId)
+
+  const client = new AuthClient({ platformUrl: base, cookie })
 
   try {
     const org = await client.createOrganization({
       name: `ClientA-${suffix}`,
-      ownerConsoleUserId: "user_console_demo",
     })
     assert(typeof org.id === "string" && org.id.length > 0, "create org id")
     console.log("org", org.id)

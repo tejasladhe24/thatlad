@@ -10,7 +10,7 @@ import {
 
 /**
  * Plane A + control-plane tables for `thatlad_console`.
- * better-auth primary tables land in ticket 6 beside these.
+ * better-auth session tables live in `./console-auth`.
  */
 
 export const orgRoleEnum = pgEnum("org_role", ORG_ROLES)

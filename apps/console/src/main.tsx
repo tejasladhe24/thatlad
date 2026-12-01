@@ -5,6 +5,8 @@ import { registry } from "virtual:thatlad-registry"
 import "@workspace/ui/globals.css"
 import { AppRouter } from "@thatlad/framework/shell"
 
+import { SessionGate } from "@/auth/session-gate"
+import { SignOutButton } from "@/auth/sign-out-button"
 import { ConsoleHomeDashboard } from "@/components/home-dashboard"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ConsoleHostProvider } from "@/host"
@@ -17,13 +19,21 @@ if (!root) {
 createRoot(root).render(
   <StrictMode>
     <ThemeProvider defaultTheme="dark" storageKey="thatlad-theme">
-      <ConsoleHostProvider consoleUserId="user_console_demo">
-        <AppRouter
-          registry={registry}
-          title="thatlad"
-          dashboard={ConsoleHomeDashboard}
-        />
-      </ConsoleHostProvider>
+      <SessionGate>
+        {(session) => (
+          <ConsoleHostProvider
+            consoleUserId={session.userId}
+            email={session.email}
+          >
+            <AppRouter
+              registry={registry}
+              title="thatlad"
+              dashboard={ConsoleHomeDashboard}
+              topBarEnd={<SignOutButton />}
+            />
+          </ConsoleHostProvider>
+        )}
+      </SessionGate>
     </ThemeProvider>
   </StrictMode>
 )

@@ -26,6 +26,7 @@
   "dependencies": {
     "@thatlad/config": "workspace:*",
     "drizzle-orm": "^0.45.1",
+    "kysely": "^0.29.9",
     "postgres": "^4.2.0"
   },
   "devDependencies": {

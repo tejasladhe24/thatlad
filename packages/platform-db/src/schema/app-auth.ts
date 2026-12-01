@@ -2,7 +2,7 @@ import { pgTable, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core"
 
 /**
  * Plane B domain tables for `thatlad_app_auth`.
- * better-auth primary tables land in ticket 6; these domain tables stay explicit.
+ * Plane B better-auth tables are deferred; these domain tables stay explicit.
  */
 
 export const workspaces = pgTable(

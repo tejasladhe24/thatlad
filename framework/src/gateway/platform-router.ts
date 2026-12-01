@@ -1,4 +1,8 @@
-import type { AuthController, JsonResult } from "@thatlad/module-auth"
+import type {
+  AuthController,
+  ConsoleSession,
+  JsonResult,
+} from "@thatlad/module-auth"
 
 import {
   addMembershipBodySchema,
@@ -30,12 +34,21 @@ function badRequest(message: string): Response {
 export class PlatformRouter {
   constructor(private readonly authController: AuthController) {}
 
-  async handle(req: Request, pathname: string): Promise<Response | null> {
+  async handle(
+    req: Request,
+    pathname: string,
+    session: ConsoleSession
+  ): Promise<Response | null> {
     if (!pathname.startsWith("/api/platform")) return null
 
     const method = req.method.toUpperCase()
 
-    const orgResponse = await this.handleOrganizations(req, method, pathname)
+    const orgResponse = await this.handleOrganizations(
+      req,
+      method,
+      pathname,
+      session
+    )
     if (orgResponse) return orgResponse
 
     const projectResponse = await this.handleProjects(req, method, pathname)
@@ -50,22 +63,24 @@ export class PlatformRouter {
   private async handleOrganizations(
     req: Request,
     method: string,
-    pathname: string
+    pathname: string,
+    session: ConsoleSession
   ): Promise<Response | null> {
     if (method === "GET" && pathname === "/api/platform/organizations") {
-      return jsonResponse(await this.authController.listOrganizations())
+      return jsonResponse(
+        await this.authController.listOrganizations(session.userId)
+      )
     }
 
     if (method === "POST" && pathname === "/api/platform/organizations") {
       const body = await readJson(req)
       return jsonResponse(
-        await this.authController.createOrganization({
-          name: typeof body.name === "string" ? body.name : undefined,
-          ownerConsoleUserId:
-            typeof body.ownerConsoleUserId === "string"
-              ? body.ownerConsoleUserId
-              : undefined,
-        })
+        await this.authController.createOrganization(
+          {
+            name: typeof body.name === "string" ? body.name : undefined,
+          },
+          session.userId
+        )
       )
     }
 

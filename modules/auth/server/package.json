@@ -16,13 +16,17 @@
     "typecheck": "pnpm --filter @thatlad/config build:types && pnpm --filter @thatlad/platform-db build:types && pnpm run build:types"
   },
   "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.7.29",
     "@thatlad/config": "workspace:*",
     "@thatlad/platform-db": "workspace:*",
-    "drizzle-orm": "^0.45.1"
+    "better-auth": "^1.7.29",
+    "drizzle-orm": "^0.45.1",
+    "kysely": "^0.29.9"
   },
   "devDependencies": {
     "@tooling/typescript-config": "workspace:*",
     "@types/node": "^24",
+    "tsx": "^4.23.15",
     "typescript": "~6.0.2"
   }
 }

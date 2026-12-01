@@ -73,8 +73,8 @@ function serializeMembership(
 export class AuthController {
   constructor(private readonly authManager: AuthManager) {}
 
-  async listOrganizations(): Promise<JsonResult> {
-    const items = await this.authManager.listOrganizations()
+  async listOrganizations(consoleUserId: string): Promise<JsonResult> {
+    const items = await this.authManager.listOrganizationsForUser(consoleUserId)
     return {
       status: 200,
       body: {
@@ -88,20 +88,20 @@ export class AuthController {
     }
   }
 
-  async createOrganization(body: {
-    name?: string
-    ownerConsoleUserId?: string
-  }): Promise<JsonResult> {
-    if (!body.name || !body.ownerConsoleUserId) {
+  async createOrganization(
+    body: { name?: string },
+    consoleUserId: string
+  ): Promise<JsonResult> {
+    if (!body.name) {
       return {
         status: 400,
-        body: { error: "name and ownerConsoleUserId are required" },
+        body: { error: "name is required" },
       }
     }
 
     const organization = await this.authManager.createOrganization({
       name: body.name,
-      ownerConsoleUserId: body.ownerConsoleUserId,
+      ownerConsoleUserId: consoleUserId,
     })
 
     return {

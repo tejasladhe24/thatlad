@@ -7,7 +7,13 @@ import {
 } from "@workspace/ui/components/resizable"
 import { Toaster, toast } from "@workspace/ui/components/toast"
 import { TooltipProvider } from "@workspace/ui/components/tooltip"
-import { useEffect, useRef, type ComponentType, type ReactElement } from "react"
+import {
+  useEffect,
+  useRef,
+  type ComponentType,
+  type ReactElement,
+  type ReactNode,
+} from "react"
 
 import type { ExtensionRegistry } from "../extensions/types"
 import type { IShellStore } from "./ports"
@@ -47,6 +53,8 @@ export interface ShellRootProps {
   dashboard?: ComponentType
   /** App-owned Home sidebar. */
   dashboardSidebar?: ComponentType
+  /** Optional controls rendered in the top-bar end slot (e.g. sign out). */
+  topBarEnd?: ReactNode
 }
 
 export function ShellRoot({
@@ -55,6 +63,7 @@ export function ShellRoot({
   store,
   dashboard,
   dashboardSidebar,
+  topBarEnd,
 }: ShellRootProps): ReactElement {
   return (
     <ShellProvider registry={registry} title={title} store={store}>
@@ -63,6 +72,7 @@ export function ShellRoot({
           <ShellChrome
             dashboard={dashboard}
             dashboardSidebar={dashboardSidebar}
+            topBarEnd={topBarEnd}
           />
         </TooltipProvider>
       </Toaster>
@@ -73,9 +83,11 @@ export function ShellRoot({
 function ShellChrome({
   dashboard,
   dashboardSidebar,
+  topBarEnd,
 }: {
   dashboard?: ComponentType
   dashboardSidebar?: ComponentType
+  topBarEnd?: ReactNode
 }): ReactElement {
   const { sidebarOpen, rightSidebarOpen, activeViewId } = useShellState()
   const active = useActiveExtension()
@@ -139,7 +151,7 @@ function ShellChrome({
       data-slot="thatlad-shell"
       className="flex h-full max-h-dvh min-h-dvh w-full flex-col overflow-hidden bg-background text-foreground"
     >
-      <TopBar />
+      <TopBar endSlot={topBarEnd} />
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <ActivityRail />
         <ResizablePanelGroup

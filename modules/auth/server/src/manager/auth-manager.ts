@@ -51,6 +51,12 @@ export class AuthManager {
     return this.organizationService.listOrganizations()
   }
 
+  listOrganizationsForUser(
+    consoleUserId: string
+  ): Promise<OrganizationEntity[]> {
+    return this.organizationService.listOrganizationsForUser(consoleUserId)
+  }
+
   listMembers(
     organizationId: string
   ): Promise<OrganizationMemberEntity[] | null> {

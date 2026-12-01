@@ -8,6 +8,7 @@ import {
 } from "../../extensions/constants"
 import { GatewayServer } from "../../gateway/gateway-server"
 import type { ICliCommand, ICliWriter } from "../ports"
+import { withTsxLoaderEnv } from "../with-tsx-loader-env"
 
 export class DevCommand implements ICliCommand {
   readonly name = "dev"
@@ -42,7 +43,7 @@ export class DevCommand implements ICliCommand {
         cwd,
         stdio: "inherit",
         env: {
-          ...process.env,
+          ...withTsxLoaderEnv(process.env),
           THATLAD_PLATFORM_URL: `http://${running.host}:${running.port}`,
         },
       }
