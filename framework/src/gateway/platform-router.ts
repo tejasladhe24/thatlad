@@ -1,5 +1,15 @@
 import type { AuthController, JsonResult } from "@thatlad/module-auth"
 
+import {
+  addMembershipBodySchema,
+  createWorkspaceBodySchema,
+  inviteMemberBodySchema,
+  updateMemberRoleBodySchema,
+  updateMembershipRoleBodySchema,
+  updateWorkspaceBodySchema,
+  zodErrorMessage,
+} from "./platform-schemas"
+
 async function readJson(req: Request): Promise<Record<string, unknown>> {
   const text = await req.text()
   if (!text) return {}
@@ -10,8 +20,12 @@ function jsonResponse(result: JsonResult): Response {
   return Response.json(result.body, { status: result.status })
 }
 
+function badRequest(message: string): Response {
+  return Response.json({ error: message }, { status: 400 })
+}
+
 /**
- * Minimal Plane A HTTP routes for the console POC.
+ * Plane A + Plane B HTTP routes for the console / platform gateway.
  */
 export class PlatformRouter {
   constructor(private readonly authController: AuthController) {}
@@ -21,6 +35,23 @@ export class PlatformRouter {
 
     const method = req.method.toUpperCase()
 
+    const orgResponse = await this.handleOrganizations(req, method, pathname)
+    if (orgResponse) return orgResponse
+
+    const projectResponse = await this.handleProjects(req, method, pathname)
+    if (projectResponse) return projectResponse
+
+    const workspaceResponse = await this.handleWorkspaces(req, method, pathname)
+    if (workspaceResponse) return workspaceResponse
+
+    return Response.json({ error: "not_found" }, { status: 404 })
+  }
+
+  private async handleOrganizations(
+    req: Request,
+    method: string,
+    pathname: string
+  ): Promise<Response | null> {
     if (method === "GET" && pathname === "/api/platform/organizations") {
       return jsonResponse(await this.authController.listOrganizations())
     }
@@ -68,6 +99,51 @@ export class PlatformRouter {
       )
     }
 
+    const orgMembersMatch = pathname.match(
+      /^\/api\/platform\/organizations\/([^/]+)\/members$/
+    )
+    if (method === "GET" && orgMembersMatch) {
+      return jsonResponse(
+        await this.authController.listMembers(orgMembersMatch[1]!)
+      )
+    }
+    if (method === "POST" && orgMembersMatch) {
+      const body = await readJson(req)
+      const parsed = inviteMemberBodySchema.safeParse(body)
+      if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
+      return jsonResponse(
+        await this.authController.inviteMember(orgMembersMatch[1]!, parsed.data)
+      )
+    }
+
+    const orgMemberMatch = pathname.match(
+      /^\/api\/platform\/organizations\/([^/]+)\/members\/([^/]+)$/
+    )
+    if (method === "PUT" && orgMemberMatch) {
+      const body = await readJson(req)
+      const parsed = updateMemberRoleBodySchema.safeParse(body)
+      if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
+      return jsonResponse(
+        await this.authController.updateMemberRole(
+          orgMemberMatch[2]!,
+          parsed.data
+        )
+      )
+    }
+    if (method === "DELETE" && orgMemberMatch) {
+      return jsonResponse(
+        await this.authController.removeMember(orgMemberMatch[2]!)
+      )
+    }
+
+    return null
+  }
+
+  private async handleProjects(
+    req: Request,
+    method: string,
+    pathname: string
+  ): Promise<Response | null> {
     const projectModulesMatch = pathname.match(
       /^\/api\/platform\/projects\/([^/]+)\/modules$/
     )
@@ -84,6 +160,101 @@ export class PlatformRouter {
       )
     }
 
-    return Response.json({ error: "not_found" }, { status: 404 })
+    const projectWorkspacesMatch = pathname.match(
+      /^\/api\/platform\/projects\/([^/]+)\/workspaces$/
+    )
+    if (method === "GET" && projectWorkspacesMatch) {
+      return jsonResponse(
+        await this.authController.listWorkspaces(projectWorkspacesMatch[1]!)
+      )
+    }
+    if (method === "POST" && projectWorkspacesMatch) {
+      const body = await readJson(req)
+      const parsed = createWorkspaceBodySchema.safeParse(body)
+      if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
+      return jsonResponse(
+        await this.authController.createWorkspace({
+          projectId: projectWorkspacesMatch[1],
+          name: parsed.data.name,
+          adminUserId: parsed.data.adminUserId,
+          role: parsed.data.role,
+        })
+      )
+    }
+
+    return null
+  }
+
+  private async handleWorkspaces(
+    req: Request,
+    method: string,
+    pathname: string
+  ): Promise<Response | null> {
+    const workspaceMatch = pathname.match(
+      /^\/api\/platform\/workspaces\/([^/]+)$/
+    )
+    if (method === "GET" && workspaceMatch) {
+      return jsonResponse(
+        await this.authController.getWorkspace(workspaceMatch[1]!)
+      )
+    }
+    if (method === "PUT" && workspaceMatch) {
+      const body = await readJson(req)
+      const parsed = updateWorkspaceBodySchema.safeParse(body)
+      if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
+      return jsonResponse(
+        await this.authController.updateWorkspace(
+          workspaceMatch[1]!,
+          parsed.data
+        )
+      )
+    }
+    if (method === "DELETE" && workspaceMatch) {
+      return jsonResponse(
+        await this.authController.deleteWorkspace(workspaceMatch[1]!)
+      )
+    }
+
+    const membershipsMatch = pathname.match(
+      /^\/api\/platform\/workspaces\/([^/]+)\/memberships$/
+    )
+    if (method === "GET" && membershipsMatch) {
+      return jsonResponse(
+        await this.authController.listMemberships(membershipsMatch[1]!)
+      )
+    }
+    if (method === "POST" && membershipsMatch) {
+      const body = await readJson(req)
+      const parsed = addMembershipBodySchema.safeParse(body)
+      if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
+      return jsonResponse(
+        await this.authController.addMembership(
+          membershipsMatch[1]!,
+          parsed.data
+        )
+      )
+    }
+
+    const membershipMatch = pathname.match(
+      /^\/api\/platform\/workspaces\/([^/]+)\/memberships\/([^/]+)$/
+    )
+    if (method === "PUT" && membershipMatch) {
+      const body = await readJson(req)
+      const parsed = updateMembershipRoleBodySchema.safeParse(body)
+      if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
+      return jsonResponse(
+        await this.authController.updateMembershipRole(
+          membershipMatch[2]!,
+          parsed.data
+        )
+      )
+    }
+    if (method === "DELETE" && membershipMatch) {
+      return jsonResponse(
+        await this.authController.removeMembership(membershipMatch[2]!)
+      )
+    }
+
+    return null
   }
 }

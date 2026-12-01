@@ -28,3 +28,7 @@ export type V1ModuleId = (typeof V1_MODULE_IDS)[number]
 export const ORG_ROLES = ["owner", "admin", "developer"] as const
 
 export type OrgRole = (typeof ORG_ROLES)[number]
+
+export const WORKSPACE_ROLES = ["workspace_admin", "workspace_member"] as const
+
+export type WorkspaceRole = (typeof WORKSPACE_ROLES)[number]

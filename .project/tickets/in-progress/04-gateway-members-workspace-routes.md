@@ -1,6 +1,6 @@
 # 4 — Gateway Members + Workspace routes
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
 **Depends on:** [3](./03-auth-drizzle-daos.md)
 
@@ -21,9 +21,9 @@ Expose Members and Workspace APIs already present on AuthController through `fra
 
 ## Done when
 
-- [ ] HTTP routes for list/invite/update/remove Members (OrgRole)
-- [ ] HTTP routes for Workspace CRUD + WorkspaceRole as already modeled on AuthController
-- [ ] Glossary respected in path/DTO naming (Member vs User; Organization vs Workspace)
+- [x] HTTP routes for list/invite/update/remove Members (OrgRole)
+- [x] HTTP routes for Workspace CRUD + WorkspaceRole as already modeled on AuthController
+- [x] Glossary respected in path/DTO naming (Member vs User; Organization vs Workspace)
 
 ## Verify
 

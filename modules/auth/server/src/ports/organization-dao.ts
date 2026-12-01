@@ -1,3 +1,5 @@
+import type { OrgRole } from "@thatlad/config"
+
 import type {
   OrganizationEntity,
   OrganizationMemberEntity,
@@ -8,4 +10,12 @@ export interface IOrganizationDao {
   listAll(): Promise<OrganizationEntity[]>
   insert(organization: OrganizationEntity): Promise<void>
   addMember(member: OrganizationMemberEntity): Promise<void>
+  listMembers(organizationId: string): Promise<OrganizationMemberEntity[]>
+  findMemberById(memberId: string): Promise<OrganizationMemberEntity | null>
+  findMemberByOrgAndUser(
+    organizationId: string,
+    consoleUserId: string
+  ): Promise<OrganizationMemberEntity | null>
+  updateMemberRole(memberId: string, role: OrgRole): Promise<void>
+  removeMember(memberId: string): Promise<void>
 }
