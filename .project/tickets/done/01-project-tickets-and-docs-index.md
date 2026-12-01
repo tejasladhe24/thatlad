@@ -1,6 +1,6 @@
 # 1 — Project tickets and docs index
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 2  
 **Depends on:** —
 

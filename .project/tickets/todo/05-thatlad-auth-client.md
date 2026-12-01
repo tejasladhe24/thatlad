@@ -2,7 +2,7 @@
 
 **Status:** todo  
 **Phase:** 2  
-**Depends on:** [4](./04-gateway-members-workspace-routes.md)
+**Depends on:** [4](../done/04-gateway-members-workspace-routes.md)
 
 ## Goal
 

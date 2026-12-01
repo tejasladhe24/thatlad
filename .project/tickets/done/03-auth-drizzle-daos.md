@@ -1,6 +1,6 @@
 # 3 — Auth Drizzle DAOs
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 2  
 **Depends on:** [2](./02-platform-postgres-migrate.md)
 
