@@ -34,7 +34,7 @@ Shared TypeScript configs for thatlad.
 ## Import rules
 
 - Use `@/...` for in-package imports (never `../..`)
-- Never use `.js` suffixes in TypeScript import paths
+- Never use `.js`, `.ts`, or `.tsx` suffixes in TypeScript import/export paths (extensionless relative imports; `allowImportingTsExtensions` is off)
 - Workspace packages stay as `@thatlad/...` / `@workspace/...`
 
 ## Library packages (`packages/*`)

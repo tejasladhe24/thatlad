@@ -1,5 +1,5 @@
-import type { ConnectionRecord } from "../ports/connection-dao.ts"
-import type { ConnectionService } from "../service/connection-service.ts"
+import type { ConnectionRecord } from "../ports/connection-dao"
+import type { ConnectionService } from "../service/connection-service"
 
 export class DatabaseManager {
   constructor(private readonly connectionService: ConnectionService) {}

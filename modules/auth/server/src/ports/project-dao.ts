@@ -1,4 +1,4 @@
-import type { ProjectEntity } from "../domain/project.ts"
+import type { ProjectEntity } from "../domain/project"
 
 export interface IProjectDao {
   findById(id: string): Promise<ProjectEntity | null>

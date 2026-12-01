@@ -5,7 +5,7 @@ import {
   type ReactNode,
 } from "react"
 
-import type { PlatformClient } from "./platform-client.ts"
+import type { PlatformClient } from "./platform-client"
 
 const PlatformClientContext = createContext<PlatformClient | null>(null)
 

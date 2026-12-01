@@ -1,4 +1,4 @@
-export { AuthClient, type IAuthClient } from "./client.ts"
+export { AuthClient, type IAuthClient } from "./client"
 export type {
   AppUser,
   AuthClientOptions,
@@ -8,4 +8,4 @@ export type {
   ProjectRef,
   Workspace,
   WorkspaceMembership,
-} from "./types.ts"
+} from "./types"

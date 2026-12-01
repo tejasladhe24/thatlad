@@ -1,7 +1,7 @@
-import type { WorkspaceEntity } from "../domain/workspace.ts"
-import type { IWorkspaceDao } from "../ports/workspace-dao.ts"
-import { createId } from "../utils/id.ts"
-import { slugify } from "../utils/slugify.ts"
+import type { WorkspaceEntity } from "../domain/workspace"
+import type { IWorkspaceDao } from "../ports/workspace-dao"
+import { createId } from "../utils/id"
+import { slugify } from "../utils/slugify"
 
 export interface CreateWorkspaceInput {
   projectId: string

@@ -1,8 +1,8 @@
 import type {
   WorkspaceEntity,
   WorkspaceMembershipEntity,
-} from "../domain/workspace.ts"
-import type { IWorkspaceDao } from "../ports/workspace-dao.ts"
+} from "../domain/workspace"
+import type { IWorkspaceDao } from "../ports/workspace-dao"
 
 /** In-memory DAO for Phase 0 — replace with Drizzle DAO in Phase 2. */
 export class MemoryWorkspaceDao implements IWorkspaceDao {

@@ -70,8 +70,8 @@ Request flow is one direction. No upward imports.
 - **Forms:** `@tanstack/react-form` + Zod validators — do not drive submitted fields with `useState` + click/`onChange` handlers (see `.cursor/rules/tanstack-react-form.mdc`)
 - Extend configs from `@tooling/typescript-config` (`library`, `module-server`, `node-app`, `react-app`, `react-library`)
 - Apps (`apps/*`, `projects/*`) use `@/` via their own `tsconfig` `paths`
-- Library packages / modules / framework that export TypeScript **source** use relative imports with explicit `.ts` / `.tsx` extensions (Node ESM + Vite config loading cannot resolve `@/` or extensionless paths across packages)
-- Do not use `.js` suffixes in TypeScript source
+- Library packages / modules / framework that export TypeScript **source** use relative imports **without** `.ts` / `.tsx` / `.js` extensions (bundler `moduleResolution`; Vite/tsx resolve extensionless paths)
+- Do not put `.js`, `.ts`, or `.tsx` suffixes on TypeScript import/export paths
 
 ### Python
 

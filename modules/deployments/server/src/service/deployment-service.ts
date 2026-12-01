@@ -2,7 +2,7 @@ import type {
   IDeployAdapter,
   ReleaseRequest,
   ReleaseResult,
-} from "../ports/deploy-adapter.ts"
+} from "../ports/deploy-adapter"
 
 export class DeploymentService {
   constructor(private readonly adapter: IDeployAdapter) {}

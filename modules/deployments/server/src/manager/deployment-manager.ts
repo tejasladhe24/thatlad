@@ -1,5 +1,5 @@
-import type { ReleaseRequest, ReleaseResult } from "../ports/deploy-adapter.ts"
-import type { DeploymentService } from "../service/deployment-service.ts"
+import type { ReleaseRequest, ReleaseResult } from "../ports/deploy-adapter"
+import type { DeploymentService } from "../service/deployment-service"
 
 export class DeploymentManager {
   constructor(private readonly deploymentService: DeploymentService) {}

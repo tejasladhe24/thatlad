@@ -1,8 +1,8 @@
 import type {
   OrganizationEntity,
   OrganizationMemberEntity,
-} from "../domain/organization.ts"
-import type { IOrganizationDao } from "../ports/organization-dao.ts"
+} from "../domain/organization"
+import type { IOrganizationDao } from "../ports/organization-dao"
 
 /** In-memory DAO for Phase 0 — replace with Drizzle DAO in Phase 2. */
 export class MemoryOrganizationDao implements IOrganizationDao {

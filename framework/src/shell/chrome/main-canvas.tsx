@@ -1,7 +1,7 @@
 import { cn } from "@workspace/ui/lib/utils"
 import type { ReactElement } from "react"
 
-import { useShellState, useSortedExtensions } from "../shell-context.tsx"
+import { useShellState, useSortedExtensions } from "../shell-context"
 
 /** Main extension page slot — all pages stay mounted; inactive are parked hidden. */
 export function MainCanvas(): ReactElement {

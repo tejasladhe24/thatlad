@@ -27,5 +27,5 @@ TypeScript primary; Python and Rust modules use the same layer names and DI rule
 
 - Extend `@tooling/typescript-config/*` templates
 - Apps use `@/` via their own tsconfig `paths`
-- Packages/modules/framework that export TypeScript source use relative imports with `.ts`/`.tsx` extensions (Node ESM cannot resolve `@/` across packages)
-- No `.js` suffixes in TypeScript source
+- Packages/modules/framework that export TypeScript source use relative imports **without** `.ts`/`.tsx`/`.js` extensions
+- Never put `.js`, `.ts`, or `.tsx` on TypeScript import/export paths

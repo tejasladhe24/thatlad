@@ -1,13 +1,13 @@
 import type { RouterHistory } from "@tanstack/react-router"
 
-import { SHELL_HOME_VIEW } from "../builtins.ts"
-import type { IShellStore } from "../ports.ts"
+import { SHELL_HOME_VIEW } from "../builtins"
+import type { IShellStore } from "../ports"
 import {
   targetFromLocation,
   targetHref,
   targetsEqual,
   type RouteTarget,
-} from "./view-paths.ts"
+} from "./view-paths"
 
 /** Slice of TanStack history the controller needs (fakeable in tests). */
 export type RouteHistory = Pick<

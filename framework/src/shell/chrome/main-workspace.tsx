@@ -4,13 +4,13 @@ import {
   SHELL_EXTENSIONS_VIEW,
   SHELL_HOME_VIEW,
   SHELL_SETTINGS_VIEW,
-} from "../builtins.ts"
-import { useShellState } from "../shell-context.tsx"
-import { ExtensionManagerView } from "./extension-manager-view.tsx"
-import { HomeDashboard } from "./home-dashboard.tsx"
-import { KeepAlive } from "./keep-alive.tsx"
-import { MainCanvas } from "./main-canvas.tsx"
-import { SettingsView } from "./settings-view.tsx"
+} from "../builtins"
+import { useShellState } from "../shell-context"
+import { ExtensionManagerView } from "./extension-manager-view"
+import { HomeDashboard } from "./home-dashboard"
+import { KeepAlive } from "./keep-alive"
+import { MainCanvas } from "./main-canvas"
+import { SettingsView } from "./settings-view"
 
 export type MainWorkspaceProps = {
   dashboard?: ComponentType

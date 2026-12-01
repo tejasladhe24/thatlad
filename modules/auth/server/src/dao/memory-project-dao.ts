@@ -1,5 +1,5 @@
-import type { ProjectEntity } from "../domain/project.ts"
-import type { IProjectDao } from "../ports/project-dao.ts"
+import type { ProjectEntity } from "../domain/project"
+import type { IProjectDao } from "../ports/project-dao"
 
 export class MemoryProjectDao implements IProjectDao {
   private readonly projects = new Map<string, ProjectEntity>()

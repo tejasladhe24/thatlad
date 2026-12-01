@@ -1,8 +1,8 @@
 import { Badge } from "@workspace/ui/components/badge"
 import type { ReactElement } from "react"
 
-import { EXTENSION_VIEW_NAMES } from "../../extensions/view-names.ts"
-import { useSortedExtensions } from "../shell-context.tsx"
+import { EXTENSION_VIEW_NAMES } from "../../extensions/view-names"
+import { useSortedExtensions } from "../shell-context"
 
 export function ExtensionManagerView(): ReactElement {
   const extensions = useSortedExtensions()

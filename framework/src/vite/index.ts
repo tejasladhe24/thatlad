@@ -1,4 +1,1 @@
-export {
-  thatladPlugin,
-  type ThatladVitePluginOptions,
-} from "./thatlad-plugin.ts"
+export { thatladPlugin, type ThatladVitePluginOptions } from "./thatlad-plugin"

@@ -1,7 +1,7 @@
-import { CommandRegistry } from "./command-registry.ts"
-import { CLI_NAME } from "./constants.ts"
-import type { ICliWriter } from "./ports.ts"
-import { StdCliWriter } from "./writer.ts"
+import { CommandRegistry } from "./command-registry"
+import { CLI_NAME } from "./constants"
+import type { ICliWriter } from "./ports"
+import { StdCliWriter } from "./writer"
 
 export async function runCli(
   argv: string[],

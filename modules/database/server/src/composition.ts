@@ -1,7 +1,7 @@
-import { DatabaseController } from "./controller/database-controller.ts"
-import { MemoryConnectionDao } from "./dao/memory-connection-dao.ts"
-import { DatabaseManager } from "./manager/database-manager.ts"
-import { ConnectionService } from "./service/connection-service.ts"
+import { DatabaseController } from "./controller/database-controller"
+import { MemoryConnectionDao } from "./dao/memory-connection-dao"
+import { DatabaseManager } from "./manager/database-manager"
+import { ConnectionService } from "./service/connection-service"
 
 export function createDatabaseModule() {
   const connectionDao = new MemoryConnectionDao()

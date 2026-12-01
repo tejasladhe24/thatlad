@@ -7,12 +7,12 @@ import {
   SHELL_EXTENSIONS_VIEW,
   SHELL_HOME_VIEW,
   SHELL_SETTINGS_VIEW,
-} from "../builtins.ts"
+} from "../builtins"
 import {
   useActiveExtension,
   useShellContext,
   useShellState,
-} from "../shell-context.tsx"
+} from "../shell-context"
 
 function activeViewLabel(
   activeViewId: string | null,

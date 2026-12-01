@@ -1,7 +1,7 @@
 import type { ComponentType, ReactElement } from "react"
 
-import { SHELL_HOME_VIEW } from "../builtins.ts"
-import { useActiveExtension, useShellState } from "../shell-context.tsx"
+import { SHELL_HOME_VIEW } from "../builtins"
+import { useActiveExtension, useShellState } from "../shell-context"
 
 export type LeftSidebarSlotProps = {
   dashboardSidebar?: ComponentType

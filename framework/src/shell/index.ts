@@ -1,15 +1,15 @@
-export { mountShell, type MountShellOptions } from "./mount-shell.tsx"
-export { ShellApp, type ShellAppProps } from "./shell-app.tsx"
-export { ShellRoot, type ShellRootProps } from "./shell-root.tsx"
+export { mountShell, type MountShellOptions } from "./mount-shell"
+export { ShellApp, type ShellAppProps } from "./shell-app"
+export { ShellRoot, type ShellRootProps } from "./shell-root"
 export {
   ShellProvider,
   useShellContext,
   useShellState,
   useActiveExtension,
   useSortedExtensions,
-} from "./shell-context.tsx"
-export { ShellStore, type ShellStoreOptions } from "./shell-store.ts"
-export type { IShellStore, ShellState } from "./ports.ts"
+} from "./shell-context"
+export { ShellStore, type ShellStoreOptions } from "./shell-store"
+export type { IShellStore, ShellState } from "./ports"
 export {
   SHELL_BUILTIN_VIEWS,
   SHELL_HOME_VIEW,
@@ -17,7 +17,7 @@ export {
   SHELL_EXTENSIONS_VIEW,
   isShellBuiltinView,
   type ShellBuiltinView,
-} from "./builtins.ts"
+} from "./builtins"
 export {
   AppRouter,
   createAppRouter,
@@ -30,10 +30,10 @@ export {
   type AppRouterInstance,
   type NotFoundPageProps,
   type RouteTarget,
-} from "./routing/index.ts"
+} from "./routing"
 export type {
   ExtensionViewProps,
   ExtensionViewComponent,
   ExtensionRegistry,
   ShellExtensionEntry,
-} from "../extensions/types.ts"
+} from "../extensions/types"

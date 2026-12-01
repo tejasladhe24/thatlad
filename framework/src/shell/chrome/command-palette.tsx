@@ -12,12 +12,12 @@ import {
   SHELL_EXTENSIONS_VIEW,
   SHELL_HOME_VIEW,
   SHELL_SETTINGS_VIEW,
-} from "../builtins.ts"
+} from "../builtins"
 import {
   useShellContext,
   useShellState,
   useSortedExtensions,
-} from "../shell-context.tsx"
+} from "../shell-context"
 
 /** True when the event is ⌘K / Ctrl+K (case-insensitive). */
 export function isCommandPaletteHotkey(

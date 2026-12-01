@@ -1,7 +1,7 @@
-import type { ProjectEntity } from "../domain/project.ts"
-import type { IProjectDao } from "../ports/project-dao.ts"
-import { createId } from "../utils/id.ts"
-import { slugify } from "../utils/slugify.ts"
+import type { ProjectEntity } from "../domain/project"
+import type { IProjectDao } from "../ports/project-dao"
+import { createId } from "../utils/id"
+import { slugify } from "../utils/slugify"
 
 export interface CreateProjectInput {
   organizationId: string

@@ -7,8 +7,8 @@ import type { AddressInfo } from "node:net"
 
 import { createAuthModule } from "@thatlad/module-auth"
 
-import { DEFAULT_GATEWAY_PORT } from "../extensions/constants.ts"
-import { PlatformRouter } from "./platform-router.ts"
+import { DEFAULT_GATEWAY_PORT } from "../extensions/constants"
+import { PlatformRouter } from "./platform-router"
 
 export interface GatewayServerOptions {
   port?: number

@@ -1,6 +1,6 @@
 import type { ReactElement } from "react"
 
-import { useSortedExtensions } from "../shell-context.tsx"
+import { useSortedExtensions } from "../shell-context"
 
 export function SettingsView(): ReactElement {
   const settingsExtensions = useSortedExtensions().filter(

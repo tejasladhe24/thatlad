@@ -3,7 +3,7 @@ import {
   thatladConfigSchema,
   type ThatladConfig,
   type ThatladConfigInput,
-} from "./schema.ts"
+} from "./schema"
 
 export function parseThatladConfig(input: unknown): ThatladConfig {
   return thatladConfigSchema.parse(input)

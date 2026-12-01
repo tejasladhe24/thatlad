@@ -1,5 +1,5 @@
-import { CLI_HELP } from "../constants.ts"
-import type { ICliCommand, ICliWriter } from "../ports.ts"
+import { CLI_HELP } from "../constants"
+import type { ICliCommand, ICliWriter } from "../ports"
 
 export class HelpCommand implements ICliCommand {
   readonly name = "help"

@@ -1,9 +1,9 @@
 import { StrictMode, type ComponentType, type ReactElement } from "react"
 import { createRoot, type Root } from "react-dom/client"
 
-import type { ExtensionRegistry } from "../extensions/types.ts"
-import type { IShellStore } from "./ports.ts"
-import { AppRouter } from "./routing/app-router.tsx"
+import type { ExtensionRegistry } from "../extensions/types"
+import type { IShellStore } from "./ports"
+import { AppRouter } from "./routing/app-router"
 
 export interface MountShellOptions {
   registry: ExtensionRegistry

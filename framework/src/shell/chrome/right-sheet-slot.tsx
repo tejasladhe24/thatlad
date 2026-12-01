@@ -11,7 +11,7 @@ import {
   useShellContext,
   useShellState,
   useSortedExtensions,
-} from "../shell-context.tsx"
+} from "../shell-context"
 
 export function RightSheetSlot(): ReactElement | null {
   const { store } = useShellContext()

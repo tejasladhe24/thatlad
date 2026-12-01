@@ -1,13 +1,13 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 
-import { extensionMetaSchema } from "./meta-schema.ts"
-import type { ExtensionRecord } from "./types.ts"
+import { extensionMetaSchema } from "./meta-schema"
+import type { ExtensionRecord } from "./types"
 import {
   EXTENSION_VIEW_FILE_STEMS,
   EXTENSION_VIEW_NAMES,
   type ExtensionViewName,
-} from "./view-names.ts"
+} from "./view-names"
 
 function resolveExisting(base: string, candidates: string[]): string | null {
   for (const candidate of candidates) {

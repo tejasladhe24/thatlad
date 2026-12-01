@@ -3,7 +3,7 @@ import type {
   AuthClientOptions,
   Organization,
   Workspace,
-} from "./types.ts"
+} from "./types"
 
 export interface IAuthClient {
   getOrganization(organizationId: string): Promise<Organization>

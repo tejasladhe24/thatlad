@@ -1,7 +1,7 @@
 import type {
   OrganizationEntity,
   OrganizationMemberEntity,
-} from "../domain/organization.ts"
+} from "../domain/organization"
 
 export interface IOrganizationDao {
   findById(id: string): Promise<OrganizationEntity | null>

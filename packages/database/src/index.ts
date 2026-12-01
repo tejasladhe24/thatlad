@@ -1,2 +1,2 @@
-export { DatabaseClient, type IDatabaseClient } from "./client.ts"
-export type { DatabaseClientOptions, DatabaseConnectionRef } from "./types.ts"
+export { DatabaseClient, type IDatabaseClient } from "./client"
+export type { DatabaseClientOptions, DatabaseConnectionRef } from "./types"

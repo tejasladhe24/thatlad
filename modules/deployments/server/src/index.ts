@@ -1,2 +1,2 @@
-export { createDeploymentsModule } from "./composition.ts"
-export type { DeployAdapterId, IDeployAdapter } from "./ports/deploy-adapter.ts"
+export { createDeploymentsModule } from "./composition"
+export type { DeployAdapterId, IDeployAdapter } from "./ports/deploy-adapter"

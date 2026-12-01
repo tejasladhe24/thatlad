@@ -1,6 +1,6 @@
 import type { ReactElement } from "react"
 
-import { useActiveExtension } from "../shell-context.tsx"
+import { useActiveExtension } from "../shell-context"
 
 export function RightSidebarSlot(): ReactElement {
   const active = useActiveExtension()

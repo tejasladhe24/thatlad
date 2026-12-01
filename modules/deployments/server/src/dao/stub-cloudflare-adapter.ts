@@ -2,7 +2,7 @@ import type {
   IDeployAdapter,
   ReleaseRequest,
   ReleaseResult,
-} from "../ports/deploy-adapter.ts"
+} from "../ports/deploy-adapter"
 
 /** Cloudflare adapter stub — real OCI release in Phase 3. */
 export class StubCloudflareAdapter implements IDeployAdapter {

@@ -1,11 +1,11 @@
-import { AuthController } from "./controller/auth-controller.ts"
-import { MemoryOrganizationDao } from "./dao/memory-organization-dao.ts"
-import { MemoryProjectDao } from "./dao/memory-project-dao.ts"
-import { MemoryWorkspaceDao } from "./dao/memory-workspace-dao.ts"
-import { AuthManager } from "./manager/auth-manager.ts"
-import { OrganizationService } from "./service/organization-service.ts"
-import { ProjectService } from "./service/project-service.ts"
-import { WorkspaceService } from "./service/workspace-service.ts"
+import { AuthController } from "./controller/auth-controller"
+import { MemoryOrganizationDao } from "./dao/memory-organization-dao"
+import { MemoryProjectDao } from "./dao/memory-project-dao"
+import { MemoryWorkspaceDao } from "./dao/memory-workspace-dao"
+import { AuthManager } from "./manager/auth-manager"
+import { OrganizationService } from "./service/organization-service"
+import { ProjectService } from "./service/project-service"
+import { WorkspaceService } from "./service/workspace-service"
 
 export interface AuthModule {
   controller: AuthController
