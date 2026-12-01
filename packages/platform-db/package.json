@@ -17,7 +17,7 @@
   "scripts": {
     "build": "pnpm run build:types",
     "build:types": "tsc -b && node ../../tooling/typescript-config/rewrite-dts-aliases.mjs .",
-    "typecheck": "pnpm run build:types && tsc -p tsconfig.tooling.json --noEmit",
+    "typecheck": "pnpm run build:types && tsc -p tsconfig.tooling.json --noEmit && tsc -p scripts/tsconfig.json --noEmit",
     "db:generate:console": "drizzle-kit generate --config drizzle.config.console.ts",
     "db:generate:app-auth": "drizzle-kit generate --config drizzle.config.app-auth.ts",
     "db:generate": "pnpm run db:generate:console && pnpm run db:generate:app-auth",

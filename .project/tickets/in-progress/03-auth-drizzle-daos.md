@@ -1,6 +1,6 @@
 # 3 — Auth Drizzle DAOs
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
 **Depends on:** [2](./02-platform-postgres-migrate.md)
 
@@ -22,9 +22,9 @@ Replace in-memory Organization / Project / Workspace (and related) DAOs in `modu
 
 ## Done when
 
-- [ ] Memory* DAOs no longer used in default composition
-- [ ] Create org → restart gateway → org still listed
-- [ ] Layering + DI rules honored; files ≤ 500 lines
+- [x] Memory* DAOs no longer used in default composition
+- [x] Create org → restart gateway → org still listed
+- [x] Layering + DI rules honored; files ≤ 500 lines
 
 ## Verify
 
