@@ -1,12 +1,10 @@
-import { useTheme } from "@/components/theme-provider"
+import { useTheme, type Theme } from "@thatlad/framework/shell"
 import { useConsoleHost } from "@/host"
 import { Separator } from "@workspace/ui/components/separator"
 import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@workspace/ui/components/toggle-group"
-
-type Theme = "dark" | "light" | "system"
 
 const THEME_OPTIONS: { value: Theme; label: string }[] = [
   { value: "light", label: "Light" },

@@ -1,6 +1,12 @@
 export { mountShell, type MountShellOptions } from "./mount-shell"
 export { ShellRoot, type ShellRootProps } from "./shell-root"
 export {
+  ThemeProvider,
+  useTheme,
+  type Theme,
+  type ThemeProviderProps,
+} from "./theme"
+export {
   ShellProvider,
   useShellContext,
   useShellState,

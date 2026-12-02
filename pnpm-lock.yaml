@@ -227,6 +227,9 @@ importers:
       '@phosphor-icons/react':
         specifier: ^2.1.10
         version: 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@thatlad/framework':
+        specifier: workspace:*
+        version: link:../../framework
       '@workspace/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -361,6 +364,9 @@ importers:
       '@phosphor-icons/react':
         specifier: ^2.1.10
         version: 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@thatlad/framework':
+        specifier: workspace:*
+        version: link:../../framework
       '@workspace/ui':
         specifier: workspace:*
         version: link:../../packages/ui

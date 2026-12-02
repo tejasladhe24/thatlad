@@ -20,7 +20,7 @@ Work items live in status folders. **Do them in numeric order** (filename prefix
 
 Agents must never promote tickets to `done/` themselves.
 
-## Order (1 → 17) — Phase 2 next steps
+## Order (1 → 18) — Phase 2 next steps
 
 Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) already shipped. Phase 2 tickets **1**–**10** are in `done/`; remaining work starts at **11**.
 
@@ -41,9 +41,10 @@ Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) alrea
 15. Shell behavior contributions (commands / actions)
 16. Extension contribution cleanup (meta flags + api/handler)
 17. Feature-defined contribution points
+18. Framework ThemeProvider (shared app theming)
 
-**Dependencies:** `1` → `2` → `3` → `4` → `5` → `6` → `7`. Tickets `8` / `9` may run in parallel after the shell (no DB hard-dep). `10` → `11` → `12` after `3`. Extension model track: `13` → `14`; `15` / `16` after `13` (prefer after `14`); `17` after `14`. `13`–`17` may run in parallel with `11`/`12` (no DB hard-dep). Extensions stay in-app folders — not publishable packages.
+**Dependencies:** `1` → `2` → `3` → `4` → `5` → `6` → `7`. Tickets `8` / `9` may run in parallel after the shell (no DB hard-dep). `10` → `11` → `12` after `3`. Extension model track: `13` → `14`; `15` / `16` after `13` (prefer after `14`); `17` after `14`. `13`–`17` may run in parallel with `11`/`12` (no DB hard-dep). `18` has no hard deps (shell already exists). Extensions stay in-app folders — not publishable packages.
 
-**Done:** **1**–**10**. **Open:** `in-progress/` — **11**, **12**, **13**, **14**, **15**. `todo/` — **16**–**17** (contribution-module track from **13**).
+**Done:** **1**–**10**. **Open:** `in-progress/` — **11**, **12**, **13**, **14**, **15**, **18**. `todo/` — **16**–**17**.
 
 **Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console.
