@@ -14,6 +14,8 @@ export type {
   ExtensionRightSheetMeta,
 } from "./meta-schema"
 export type {
+  CommandRunContext,
+  ExtensionCommand,
   ExtensionRecord,
   ExtensionRegistry,
   ExtensionViewComponent,

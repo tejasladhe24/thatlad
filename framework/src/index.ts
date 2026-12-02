@@ -9,7 +9,9 @@ export type {
 export { GatewayServer } from "./gateway/gateway-server"
 export { defineExtension } from "./extensions"
 export type {
+  CommandRunContext,
   ContributeFn,
+  ExtensionCommand,
   ExtensionModule,
   ExtensionModuleMeta,
   ExtensionRegistry,
