@@ -4,6 +4,10 @@
  * publishable extension marketplace or package registry.
  */
 import {
+  isContributionPoint,
+  type ContributionPoint,
+} from "./contribution-point"
+import {
   extensionModuleMetaSchema,
   type ExtensionModuleMeta,
   type ExtensionModuleMetaInput,
@@ -14,12 +18,15 @@ import type { ExtensionViewName } from "./view-names"
 export type ContributeFn = {
   (kind: "command", command: ExtensionCommand): void
   (kind: ExtensionViewName, component: ExtensionViewComponent): void
+  <T>(point: ContributionPoint<T>, item: T): void
 }
 
 export interface ExtensionModule {
   meta: ExtensionModuleMeta
   views: Partial<Record<ExtensionViewName, ExtensionViewComponent>>
   commands: ExtensionCommand[]
+  /** Feature-defined points: point id → items registered by this module. */
+  contributions: Record<string, unknown[]>
 }
 
 /**
@@ -33,18 +40,25 @@ export function defineExtension(
   const meta = extensionModuleMetaSchema.parse(metaInput)
   const views: Partial<Record<ExtensionViewName, ExtensionViewComponent>> = {}
   const commands: ExtensionCommand[] = []
+  const contributions: Record<string, unknown[]> = {}
 
   function contribute(
-    kind: ExtensionViewName | "command",
-    payload: ExtensionViewComponent | ExtensionCommand
+    kindOrPoint: ExtensionViewName | "command" | ContributionPoint<unknown>,
+    payload: ExtensionViewComponent | ExtensionCommand | unknown
   ): void {
-    if (kind === "command") {
+    if (isContributionPoint(kindOrPoint)) {
+      const bucket = contributions[kindOrPoint.id] ?? []
+      bucket.push(payload)
+      contributions[kindOrPoint.id] = bucket
+      return
+    }
+    if (kindOrPoint === "command") {
       commands.push(payload as ExtensionCommand)
       return
     }
-    views[kind] = payload as ExtensionViewComponent
+    views[kindOrPoint] = payload as ExtensionViewComponent
   }
 
   register(contribute)
-  return { meta, views, commands }
+  return { meta, views, commands, contributions }
 }

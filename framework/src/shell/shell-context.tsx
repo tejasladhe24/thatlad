@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from "react"
 
+import type { ContributionPoint } from "../extensions/contribution-point"
 import type {
   ExtensionRegistry,
   ShellExtensionEntry,
@@ -83,4 +84,19 @@ export function useSortedExtensions(): ShellExtensionEntry[] {
       ),
     [registry.extensions]
   )
+}
+
+/**
+ * Items registered against a feature-defined contribution point.
+ * Returns an empty array when nothing (or no contributor extension) plugged in.
+ *
+ * @example
+ * const actions = useContributions(orgListActions)
+ */
+export function useContributions<T>(point: ContributionPoint<T>): T[] {
+  const { registry } = useShellContext()
+  return useMemo(() => {
+    const items = registry.contributions?.[point.id]
+    return (items ?? []) as T[]
+  }, [registry.contributions, point.id])
 }

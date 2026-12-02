@@ -7,10 +7,11 @@ export type {
   Project,
 } from "./client/platform-client"
 export { GatewayServer } from "./gateway/gateway-server"
-export { defineExtension } from "./extensions"
+export { defineExtension, defineContributionPoint } from "./extensions"
 export type {
   CommandRunContext,
   ContributeFn,
+  ContributionPoint,
   ExtensionCommand,
   ExtensionModule,
   ExtensionModuleMeta,

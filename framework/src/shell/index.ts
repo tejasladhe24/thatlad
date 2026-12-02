@@ -12,6 +12,7 @@ export {
   useShellState,
   useActiveExtension,
   useSortedExtensions,
+  useContributions,
 } from "./shell-context"
 export { ShellStore, type ShellStoreOptions } from "./shell-store"
 export type { IShellStore, ShellState } from "./ports"
