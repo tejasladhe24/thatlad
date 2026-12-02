@@ -20,7 +20,7 @@ Work items live in status folders. **Do them in numeric order** (filename prefix
 
 Agents must never promote tickets to `done/` themselves.
 
-## Order (1 → 23) — Phase 2 done; Phase 3 console IA/UI
+## Order (1 → 24) — Phase 2 done; Phase 3 console IA/UI
 
 Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) already shipped. Phase 2 tickets **1**–**18** are in `done/`. Phase 3 starts at **19** (console surfaces before real deploy).
 
@@ -54,9 +54,10 @@ Console primary surfaces and rail order: [../console-ia.md](../console-ia.md).
 21. Console Deployments UI
 22. Console Vault UI
 23. Console Storage UI
+24. Console org gate (create/select active Organization) + Organizations as team admin (Members / Roles / permission groups)
 
-**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
+**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20` so Projects/Modules/Database use active org). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
 
-**Done:** **1**–**18**. **Open:** `in-progress/` — **19**. `todo/` — **20**–**23**.
+**Done:** **1**–**18**. **Open:** `in-progress/` — **19**. `todo/` — **20**–**24**.
 
 **Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles.
