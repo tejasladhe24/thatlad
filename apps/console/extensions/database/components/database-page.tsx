@@ -6,7 +6,6 @@ import type { DatabaseConnectionRef } from "@thatlad/database"
 import {
   useDatabaseClient,
   usePlatformClient,
-  type Organization,
   type Project,
 } from "@thatlad/framework/client"
 import { Badge } from "@workspace/ui/components/badge"
@@ -33,6 +32,8 @@ import {
 import { Input } from "@workspace/ui/components/input"
 import { Textarea } from "@workspace/ui/components/textarea"
 
+import { useConsoleHost } from "@/host"
+
 import { formatFieldErrors, zodFieldErrors } from "../utils/form-utils"
 
 const registerConnectionSchema = z.object({
@@ -46,8 +47,7 @@ const selectClassName =
 export default function DatabasePage(): ReactElement {
   const platform = usePlatformClient()
   const database = useDatabaseClient()
-  const [organizations, setOrganizations] = useState<Organization[]>([])
-  const [organizationId, setOrganizationId] = useState("")
+  const { organizationId } = useConsoleHost()
   const [projects, setProjects] = useState<Project[]>([])
   const [projectId, setProjectId] = useState("")
   const [connections, setConnections] = useState<DatabaseConnectionRef[]>([])
@@ -68,30 +68,6 @@ export default function DatabasePage(): ReactElement {
   useEffect(() => {
     let cancelled = false
     void (async () => {
-      try {
-        const result = await platform.listOrganizations()
-        if (cancelled) return
-        setOrganizations(result.items)
-        setOrganizationId((current) => current || result.items[0]?.id || "")
-      } catch (err) {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load")
-        }
-      }
-    })()
-    return () => {
-      cancelled = true
-    }
-  }, [platform])
-
-  useEffect(() => {
-    let cancelled = false
-    void (async () => {
-      if (!organizationId) {
-        setProjects([])
-        setProjectId("")
-        return
-      }
       try {
         const result = await platform.listProjects(organizationId)
         if (cancelled) return
@@ -175,30 +151,11 @@ export default function DatabasePage(): ReactElement {
         <CardHeader>
           <CardTitle>Project</CardTitle>
           <CardDescription>
-            Connections are scoped to one Project under an Organization.
+            Connections are scoped to one Project under the active Organization.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="db-org">Organization</FieldLabel>
-              <select
-                id="db-org"
-                value={organizationId}
-                onChange={(event) => setOrganizationId(event.target.value)}
-                className={selectClassName}
-              >
-                {organizations.length === 0 ? (
-                  <option value="">Create an organization first</option>
-                ) : (
-                  organizations.map((org) => (
-                    <option key={org.id} value={org.id}>
-                      {org.name}
-                    </option>
-                  ))
-                )}
-              </select>
-            </Field>
             <Field>
               <FieldLabel htmlFor="db-project">Project</FieldLabel>
               <select

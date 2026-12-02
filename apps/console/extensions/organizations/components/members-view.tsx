@@ -5,7 +5,6 @@ import { z } from "zod"
 import { ORG_ROLES, type OrgRole } from "@thatlad/config"
 import {
   usePlatformClient,
-  type Organization,
   type OrganizationMember,
 } from "@thatlad/framework/client"
 import { Badge } from "@workspace/ui/components/badge"
@@ -45,51 +44,22 @@ const selectClassName =
 
 export function MembersView(): ReactElement {
   const platform = usePlatformClient()
-  const { consoleUserId: sessionConsoleUserId } = useConsoleHost()
-  const [organizations, setOrganizations] = useState<Organization[]>([])
-  const [organizationId, setOrganizationId] = useState("")
+  const { consoleUserId: sessionConsoleUserId, organizationId } =
+    useConsoleHost()
   const [members, setMembers] = useState<OrganizationMember[]>([])
   const [error, setError] = useState<string | null>(null)
   const [busyMemberId, setBusyMemberId] = useState<string | null>(null)
 
-  const refreshMembers = useCallback(
-    async (orgId: string) => {
-      if (!orgId) {
-        setMembers([])
-        return
-      }
-      const result = await platform.listMembers(orgId)
-      setMembers(result.items)
-    },
-    [platform]
-  )
+  const refreshMembers = useCallback(async () => {
+    const result = await platform.listMembers(organizationId)
+    setMembers(result.items)
+  }, [organizationId, platform])
 
   useEffect(() => {
-    let cancelled = false
-    void (async () => {
-      try {
-        const result = await platform.listOrganizations()
-        if (cancelled) return
-        setOrganizations(result.items)
-        setOrganizationId((current) => current || result.items[0]?.id || "")
-      } catch (err) {
-        if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : "Failed to load organizations"
-          )
-        }
-      }
-    })()
-    return () => {
-      cancelled = true
-    }
-  }, [platform])
-
-  useEffect(() => {
-    void refreshMembers(organizationId).catch((err: unknown) => {
+    void refreshMembers().catch((err: unknown) => {
       setError(err instanceof Error ? err.message : "Failed to load members")
     })
-  }, [organizationId, refreshMembers])
+  }, [refreshMembers])
 
   const form = useForm({
     defaultValues: {
@@ -104,7 +74,6 @@ export function MembersView(): ReactElement {
       },
     },
     onSubmit: async ({ value }) => {
-      if (!organizationId) return
       setError(null)
       try {
         await platform.inviteMember(organizationId, {
@@ -112,7 +81,7 @@ export function MembersView(): ReactElement {
           role: value.role,
         })
         form.reset()
-        await refreshMembers(organizationId)
+        await refreshMembers()
       } catch (err) {
         setError(err instanceof Error ? err.message : "Invite failed")
       }
@@ -128,7 +97,7 @@ export function MembersView(): ReactElement {
     setError(null)
     try {
       await platform.updateMember(organizationId, member.id, { role })
-      await refreshMembers(organizationId)
+      await refreshMembers()
     } catch (err) {
       setError(err instanceof Error ? err.message : "Update role failed")
     } finally {
@@ -145,7 +114,7 @@ export function MembersView(): ReactElement {
     setError(null)
     try {
       await platform.removeMember(organizationId, member.id)
-      await refreshMembers(organizationId)
+      await refreshMembers()
     } catch (err) {
       setError(err instanceof Error ? err.message : "Remove failed")
     } finally {
@@ -159,29 +128,9 @@ export function MembersView(): ReactElement {
         <h1 className="text-2xl font-semibold tracking-tight">Members</h1>
         <p className="text-sm text-muted-foreground">
           Plane A — invite console collaborators, set OrgRole, or remove a
-          Member from an Organization.
+          Member from the active Organization.
         </p>
       </div>
-
-      <Field>
-        <FieldLabel htmlFor="members-org">Organization</FieldLabel>
-        <select
-          id="members-org"
-          value={organizationId}
-          onChange={(event) => setOrganizationId(event.target.value)}
-          className={selectClassName}
-        >
-          {organizations.length === 0 ? (
-            <option value="">Create an organization first</option>
-          ) : (
-            organizations.map((org) => (
-              <option key={org.id} value={org.id}>
-                {org.name}
-              </option>
-            ))
-          )}
-        </select>
-      </Field>
 
       <Card>
         <CardHeader>
@@ -277,10 +226,7 @@ export function MembersView(): ReactElement {
 
             <form.Subscribe selector={(state) => state.isSubmitting}>
               {(isSubmitting) => (
-                <Button
-                  type="submit"
-                  disabled={isSubmitting || !organizationId}
-                >
+                <Button type="submit" disabled={isSubmitting}>
                   Invite member
                 </Button>
               )}

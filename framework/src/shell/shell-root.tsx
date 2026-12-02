@@ -53,6 +53,8 @@ export interface ShellRootProps {
   dashboard?: ComponentType
   /** App-owned Home sidebar. */
   dashboardSidebar?: ComponentType
+  /** Optional controls rendered beside the title in the top-bar center. */
+  topBarCenter?: ReactNode
   /** Optional controls rendered in the top-bar end slot (e.g. sign out). */
   topBarEnd?: ReactNode
 }
@@ -63,6 +65,7 @@ export function ShellRoot({
   store,
   dashboard,
   dashboardSidebar,
+  topBarCenter,
   topBarEnd,
 }: ShellRootProps): ReactElement {
   return (
@@ -72,6 +75,7 @@ export function ShellRoot({
           <ShellChrome
             dashboard={dashboard}
             dashboardSidebar={dashboardSidebar}
+            topBarCenter={topBarCenter}
             topBarEnd={topBarEnd}
           />
         </TooltipProvider>
@@ -83,10 +87,12 @@ export function ShellRoot({
 function ShellChrome({
   dashboard,
   dashboardSidebar,
+  topBarCenter,
   topBarEnd,
 }: {
   dashboard?: ComponentType
   dashboardSidebar?: ComponentType
+  topBarCenter?: ReactNode
   topBarEnd?: ReactNode
 }): ReactElement {
   const { sidebarOpen, rightSidebarOpen, activeViewId } = useShellState()
@@ -151,7 +157,7 @@ function ShellChrome({
       data-slot="thatlad-shell"
       className="flex h-full max-h-dvh min-h-dvh w-full flex-col overflow-hidden bg-background text-foreground"
     >
-      <TopBar endSlot={topBarEnd} />
+      <TopBar centerSlot={topBarCenter} endSlot={topBarEnd} />
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <ActivityRail />
         <ResizablePanelGroup

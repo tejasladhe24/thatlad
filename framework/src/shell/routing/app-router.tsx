@@ -32,6 +32,8 @@ export type CreateAppRouterOptions = {
   store?: IShellStore
   dashboard?: ComponentType
   dashboardSidebar?: ComponentType
+  /** Optional controls beside the title in the top-bar center. */
+  topBarCenter?: ReactNode
   /** Optional controls for the shell top-bar end slot. */
   topBarEnd?: ReactNode
   /** Start at this pathname with in-memory history (tests / SSR). */
@@ -80,6 +82,7 @@ export function createAppRouter(options: CreateAppRouterOptions) {
           store={store}
           dashboard={options.dashboard}
           dashboardSidebar={options.dashboardSidebar}
+          topBarCenter={options.topBarCenter}
           topBarEnd={options.topBarEnd}
         />
         <Outlet />
