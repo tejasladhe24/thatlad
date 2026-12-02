@@ -4,6 +4,8 @@
  *
  * Contribution contract: `module.ts` that default-exports
  * `defineExtension(meta, (contribute) => { … })`.
+ * Platform HTTP APIs live under modules (e.g. modules/auth/server) via gateway
+ * composition — not per-extension api/handler files.
  */
 import { existsSync, readdirSync } from "node:fs"
 import path from "node:path"
@@ -48,10 +50,6 @@ export class ExtensionScanner {
         id: entry.name,
         rootDir,
         modulePath,
-        apiHandlerPath: resolveExisting(rootDir, [
-          "api/handler.ts",
-          "api/handler.js",
-        ]),
       })
     }
 
