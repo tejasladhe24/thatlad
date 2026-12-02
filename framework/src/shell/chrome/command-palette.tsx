@@ -29,8 +29,10 @@ export function isCommandPaletteHotkey(
 export function CommandPalette(): ReactElement {
   const { store } = useShellContext()
   const { commandPaletteOpen } = useShellState()
-  const pages = useSortedExtensions().filter(
-    (extension) => extension.views.page
+  const extensions = useSortedExtensions()
+  const pages = extensions.filter((extension) => extension.views.page)
+  const rightSheets = extensions.filter(
+    (extension) => extension.views["right-sheet"]
   )
 
   useEffect(() => {
@@ -45,6 +47,11 @@ export function CommandPalette(): ReactElement {
 
   function go(id: string) {
     store.setActiveViewId(id)
+    store.setCommandPaletteOpen(false)
+  }
+
+  function openSheet(id: string) {
+    store.openRightSheet(id)
     store.setCommandPaletteOpen(false)
   }
 
@@ -86,6 +93,23 @@ export function CommandPalette(): ReactElement {
                 {extension.name}
               </CommandItem>
             ))}
+          </CommandGroup>
+        ) : null}
+        {rightSheets.length > 0 ? (
+          <CommandGroup heading="Right sheets">
+            {rightSheets.map((extension) => {
+              const label =
+                extension.rightSheetMeta?.label ?? extension.name
+              return (
+                <CommandItem
+                  key={extension.id}
+                  value={`${label} ${extension.id}`}
+                  onSelect={() => openSheet(extension.id)}
+                >
+                  {label}
+                </CommandItem>
+              )
+            })}
           </CommandGroup>
         ) : null}
       </CommandList>

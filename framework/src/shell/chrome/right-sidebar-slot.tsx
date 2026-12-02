@@ -1,3 +1,4 @@
+/** Docked column for `views["right-sidebar"]` — not the overlay right sheet. */
 import type { ReactElement } from "react"
 
 import { useActiveExtension } from "../shell-context"
