@@ -10,7 +10,6 @@ export interface ExtensionRecord {
   rootDir: string
   /** Contribution entry (`module.ts` / `defineExtension`). */
   modulePath: string
-  apiHandlerPath: string | null
 }
 
 export interface ExtensionViewProps {

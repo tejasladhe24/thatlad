@@ -1,6 +1,6 @@
 # 16 — Extension contribution cleanup (meta flags + api/handler)
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
 **Depends on:** [13](./13-extension-contribution-modules.md); prefer with or right after [14](./14-migrate-console-extensions-contribute-api.md)
 
