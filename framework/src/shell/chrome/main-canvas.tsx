@@ -19,7 +19,9 @@ export function MainCanvas(): ReactElement {
       {pages.length === 0 ? (
         <div className="p-6 text-sm text-muted-foreground">
           Select an extension with a page contribution, or register one via{" "}
-          <code className="text-foreground">contribute(&quot;page&quot;, …)</code>{" "}
+          <code className="text-foreground">
+            contribute(&quot;page&quot;, …)
+          </code>{" "}
           in <code className="text-foreground">module.ts</code>.
         </div>
       ) : (
