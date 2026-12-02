@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState, type ReactElement } from "react"
 import { z } from "zod"
 
 import { usePlatformClient, type Organization } from "@thatlad/framework/client"
+import { useContributions, useShellContext } from "@thatlad/framework/shell"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -26,6 +27,7 @@ import {
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
 
+import { orgListActions } from "../contribution-points"
 import { formatFieldErrors, zodFieldErrors } from "../utils/form-utils"
 
 const createOrgSchema = z.object({
@@ -34,6 +36,8 @@ const createOrgSchema = z.object({
 
 export function OrganizationsList(): ReactElement {
   const platform = usePlatformClient()
+  const { store } = useShellContext()
+  const listActions = useContributions(orgListActions)
   const [items, setItems] = useState<Organization[]>([])
   const [error, setError] = useState<string | null>(null)
 
@@ -71,12 +75,39 @@ export function OrganizationsList(): ReactElement {
 
   return (
     <div className="flex h-full min-h-full flex-col gap-4 bg-background p-6 text-foreground">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Organizations</h1>
-        <p className="text-sm text-muted-foreground">
-          Plane A — console Organizations your clients join (like a Vercel
-          team).
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Organizations
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Plane A — console Organizations your clients join (like a Vercel
+            team).
+          </p>
+        </div>
+        {listActions.length > 0 ? (
+          <div className="flex flex-wrap items-center gap-2">
+            {listActions.map((action) => (
+              <Button
+                key={action.id}
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  void Promise.resolve(
+                    action.run({
+                      navigate: (viewId) => store.setActiveViewId(viewId),
+                      openRightSheet: (extensionId) =>
+                        store.openRightSheet(extensionId),
+                    })
+                  )
+                }}
+              >
+                {action.label}
+              </Button>
+            ))}
+          </div>
+        ) : null}
       </div>
 
       <Card>

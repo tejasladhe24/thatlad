@@ -45,4 +45,9 @@ export interface ShellExtensionEntry {
 
 export interface ExtensionRegistry {
   extensions: ShellExtensionEntry[]
+  /**
+   * Aggregated feature-defined contribution points (point id → items).
+   * Built by merging each extension module's `contributions` map.
+   */
+  contributions: Record<string, unknown[]>
 }

@@ -7,6 +7,12 @@ export {
   type ContributeFn,
   type ExtensionModule,
 } from "./define-extension"
+export {
+  defineContributionPoint,
+  isContributionPoint,
+  mergeContributionMaps,
+  type ContributionPoint,
+} from "./contribution-point"
 export { EXTENSION_VIEW_NAMES, type ExtensionViewName } from "./view-names"
 export type {
   ExtensionModuleMeta,

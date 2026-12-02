@@ -1,6 +1,6 @@
 /**
  * Vite plugin that materializes `virtual:thatlad-registry` from in-app
- * extension folders. Extensions are app-local feature directories — thatlad
+ * extension folders. Extensions are app-local feature folders — thatlad
  * is not a publishable extension marketplace.
  *
  * Loads each extension's `module.ts` (`defineExtension` meta + contribute).
@@ -44,12 +44,14 @@ export function thatladPlugin(options: ThatladVitePluginOptions = {}): Plugin {
       const records = scanner.scan(extensionsDir)
       const imports: string[] = []
       const entries: string[] = []
+      const contribRefs: string[] = []
 
       records.forEach((record, index) => {
         const varName = `mod_${index}`
         imports.push(
           `import ${varName} from "${toImportPath(record.modulePath)}";`
         )
+        contribRefs.push(`${varName}.contributions`)
 
         entries.push(`{
           id: ${varName}.meta.id ?? ${JSON.stringify(record.id)},
@@ -67,10 +69,23 @@ export function thatladPlugin(options: ThatladVitePluginOptions = {}): Plugin {
       return `
 ${imports.join("\n")}
 
+function mergeContributionMaps(maps) {
+  const out = {};
+  for (const map of maps) {
+    if (!map) continue;
+    for (const [key, items] of Object.entries(map)) {
+      if (!items?.length) continue;
+      out[key] = out[key] ? out[key].concat(items) : items.slice();
+    }
+  }
+  return out;
+}
+
 export const registry = {
   extensions: [
     ${entries.join(",\n    ")}
   ],
+  contributions: mergeContributionMaps([${contribRefs.join(", ")}]),
 };
 `
     },

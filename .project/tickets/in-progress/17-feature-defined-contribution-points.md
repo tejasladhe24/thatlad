@@ -1,6 +1,6 @@
 # 17 — Feature-defined contribution points
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
 **Depends on:** [13](./13-extension-contribution-modules.md), [14](./14-migrate-console-extensions-contribute-api.md)
 
@@ -21,9 +21,9 @@ Allow an extension (not only the framework shell) to define contribution points 
 
 ## Done when
 
-- [ ] A non-shell extension defines a contribution point
-- [ ] A second extension contributes to it and UI reflects the contribution
-- [ ] Pattern is documented briefly for app authors
+- [x] A non-shell extension defines a contribution point
+- [x] A second extension contributes to it and UI reflects the contribution
+- [x] Pattern is documented briefly for app authors
 
 ## Verify
 
