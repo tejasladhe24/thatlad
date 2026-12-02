@@ -8,6 +8,7 @@ export interface ConnectionRecord {
 }
 
 export interface IConnectionDao {
+  findById(id: string): Promise<ConnectionRecord | null>
   listByProjectId(projectId: string): Promise<ConnectionRecord[]>
   insert(record: ConnectionRecord): Promise<void>
 }

@@ -18,7 +18,8 @@
     { "path": "../packages/config" },
     { "path": "../packages/platform-db" },
     { "path": "../packages/auth" },
-    { "path": "../modules/auth/server" }
+    { "path": "../modules/auth/server" },
+    { "path": "../modules/database/server" }
   ],
   "include": ["src"]
 }

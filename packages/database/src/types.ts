@@ -10,5 +10,17 @@ export interface DatabaseConnectionRef {
 
 export interface DatabaseClientOptions {
   platformUrl: string
-  projectToken: string
+  /** Project API token for Plane B / runtime calls */
+  projectToken?: string
+  /** Console session token for Plane A calls (Bearer override) */
+  consoleSessionToken?: string
+  /** Cookie header for Node smokes / non-browser callers */
+  cookie?: string
+}
+
+export interface RegisterConnectionInput {
+  projectId: string
+  label: string
+  connectionRef: string
+  engine?: "postgres"
 }

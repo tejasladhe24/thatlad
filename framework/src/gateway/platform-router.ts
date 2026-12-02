@@ -3,11 +3,13 @@ import type {
   ConsoleSession,
   JsonResult,
 } from "@thatlad/module-auth"
+import type { DatabaseController } from "@thatlad/module-database"
 
 import {
   addMembershipBodySchema,
   createWorkspaceBodySchema,
   inviteMemberBodySchema,
+  registerConnectionBodySchema,
   updateMemberRoleBodySchema,
   updateMembershipRoleBodySchema,
   updateWorkspaceBodySchema,
@@ -32,7 +34,10 @@ function badRequest(message: string): Response {
  * Plane A + Plane B HTTP routes for the console / platform gateway.
  */
 export class PlatformRouter {
-  constructor(private readonly authController: AuthController) {}
+  constructor(
+    private readonly authController: AuthController,
+    private readonly databaseController: DatabaseController
+  ) {}
 
   async handle(
     req: Request,
@@ -56,6 +61,9 @@ export class PlatformRouter {
 
     const workspaceResponse = await this.handleWorkspaces(req, method, pathname)
     if (workspaceResponse) return workspaceResponse
+
+    const connectionResponse = await this.handleConnections(method, pathname)
+    if (connectionResponse) return connectionResponse
 
     return Response.json({ error: "not_found" }, { status: 404 })
   }
@@ -194,6 +202,46 @@ export class PlatformRouter {
           adminUserId: parsed.data.adminUserId,
           role: parsed.data.role,
         })
+      )
+    }
+
+    const projectConnectionsMatch = pathname.match(
+      /^\/api\/platform\/projects\/([^/]+)\/connections$/
+    )
+    if (method === "GET" && projectConnectionsMatch) {
+      return jsonResponse(
+        await this.databaseController.listConnections(
+          projectConnectionsMatch[1]!
+        )
+      )
+    }
+    if (method === "POST" && projectConnectionsMatch) {
+      const body = await readJson(req)
+      const parsed = registerConnectionBodySchema.safeParse(body)
+      if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
+      return jsonResponse(
+        await this.databaseController.registerConnection({
+          projectId: projectConnectionsMatch[1]!,
+          label: parsed.data.label,
+          connectionRef: parsed.data.connectionRef,
+          engine: parsed.data.engine,
+        })
+      )
+    }
+
+    return null
+  }
+
+  private async handleConnections(
+    method: string,
+    pathname: string
+  ): Promise<Response | null> {
+    const connectionMatch = pathname.match(
+      /^\/api\/platform\/connections\/([^/]+)$/
+    )
+    if (method === "GET" && connectionMatch) {
+      return jsonResponse(
+        await this.databaseController.getConnection(connectionMatch[1]!)
       )
     }
 
