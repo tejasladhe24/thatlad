@@ -1,6 +1,6 @@
 # 10 — Database module on gateway
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
 **Depends on:** [3](../done/03-auth-drizzle-daos.md)
 
@@ -22,9 +22,9 @@ Mount the database module on the gateway, persist project connection refs (opaqu
 
 ## Done when
 
-- [ ] Database module routes reachable on local gateway
-- [ ] Connection refs persist across restart
-- [ ] `@thatlad/database` client works for register/list against gateway
+- [x] Database module routes reachable on local gateway
+- [x] Connection refs persist across restart
+- [x] `@thatlad/database` client works for register/list against gateway
 
 ## Verify
 

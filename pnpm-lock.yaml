@@ -422,9 +422,15 @@ importers:
       '@thatlad/config':
         specifier: workspace:*
         version: link:../packages/config
+      '@thatlad/database':
+        specifier: workspace:*
+        version: link:../packages/database
       '@thatlad/module-auth':
         specifier: workspace:*
         version: link:../modules/auth/server
+      '@thatlad/module-database':
+        specifier: workspace:*
+        version: link:../modules/database/server
       '@thatlad/platform-db':
         specifier: workspace:*
         version: link:../packages/platform-db
@@ -501,6 +507,13 @@ importers:
         version: 6.0.3
 
   modules/database/server:
+    dependencies:
+      '@thatlad/platform-db':
+        specifier: workspace:*
+        version: link:../../../packages/platform-db
+      drizzle-orm:
+        specifier: ^0.45.1
+        version: 0.45.4(kysely@0.29.9)(postgres@4.2.0)
     devDependencies:
       '@tooling/typescript-config':
         specifier: workspace:*

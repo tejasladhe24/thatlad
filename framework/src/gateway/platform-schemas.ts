@@ -32,6 +32,12 @@ export const updateMembershipRoleBodySchema = z.object({
   role: workspaceRoleSchema,
 })
 
+export const registerConnectionBodySchema = z.object({
+  label: z.string().trim().min(1),
+  connectionRef: z.string().trim().min(1),
+  engine: z.literal("postgres").optional(),
+})
+
 export function zodErrorMessage(error: z.ZodError): string {
   return error.issues.map((issue) => issue.message).join("; ") || "invalid body"
 }

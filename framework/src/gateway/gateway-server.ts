@@ -9,6 +9,7 @@ import {
   createAuthModule,
   type IConsoleSessionResolver,
 } from "@thatlad/module-auth"
+import { createDatabaseModule } from "@thatlad/module-database"
 import {
   createAppAuthDb,
   createConsoleDb,
@@ -110,7 +111,11 @@ export class GatewayServer {
         "http://localhost:5173",
       ],
     })
-    const platformRouter = new PlatformRouter(auth.controller)
+    const database = createDatabaseModule({ consoleDb })
+    const platformRouter = new PlatformRouter(
+      auth.controller,
+      database.controller
+    )
 
     const server = createServer((req, res) => {
       void this.dispatch(
