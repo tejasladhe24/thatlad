@@ -48,14 +48,29 @@ Requires **Node 24.14.1** (see [`.nvmrc`](./.nvmrc)) and **pnpm 12** (`packageMa
 nvm use
 corepack enable
 pnpm install
-docker compose up -d
 cp .env.example .env.local   # once
-pnpm db:migrate
+pnpm stack:up                # Postgres + Redis + MinIO, then migrate
 pnpm thatlad help
 pnpm typecheck
 ```
 
-Migrate applies platform schema to `thatlad_console` / `thatlad_app_auth` (see [`packages/platform-db/README.md`](./packages/platform-db/README.md)). Copy [`.env.example`](./.env.example) to `.env.local` for `CONSOLE_DATABASE_URL` and `APP_AUTH_DATABASE_URL`.
+`pnpm stack:up` starts Compose services (waits for healthchecks) and applies platform migrations to `thatlad_console` / `thatlad_app_auth` (see [`packages/platform-db/README.md`](./packages/platform-db/README.md)). Needs `.env.local` with `CONSOLE_DATABASE_URL` and `APP_AUTH_DATABASE_URL`.
+
+### Local stack
+
+| Service  | Port(s)    | Notes                                           |
+| -------- | ---------- | ----------------------------------------------- |
+| Postgres | `5432`     | pgvector; DBs created by `infra/postgres`       |
+| Redis    | `6379`     | cache / queues                                  |
+| MinIO    | `9000` API | S3-compatible; default bucket `thatlad`         |
+| MinIO UI | `9001`     | console; user/password `thatlad` / `thatladdev` |
+
+```bash
+pnpm stack:down      # stop containers
+pnpm stack:migrate   # re-run migrations only
+pnpm stack:generate  # drizzle generate after schema edits
+pnpm stack:seed      # demo console users
+```
 
 ## Coding standards
 

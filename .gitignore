@@ -15,8 +15,9 @@ dist-ssr
 .env*
 !.env.example
 
-# turbo
-.turbo
+# turbo (keep remote-cache link committed)
+.turbo/*
+!.turbo/config.json
 
 # Editor directories and files
 .vscode/*
