@@ -63,9 +63,22 @@ Expand local Docker Compose beyond Postgres into a **base platform stack** that 
 - [x] `.env.example` + README document URLs/ports for all stack services
 - [x] `bun run ci` green
 
+## Coverage (what landed)
+
+| Area | Implementation |
+| ---- | -------------- |
+| Postgres | Existing `pgvector/pgvector:pg16` + `infra/postgres/init`; health via `pg_isready` |
+| Redis | `redis:7-alpine` on `6379`; volume `thatlad_redis_data`; `REDIS_URL` in `.env.example` |
+| Object storage | `rustfs/rustfs:latest` (MinIO Hub/Quay images are not public); API `9000`, console `9001`; credentials `thatlad` / `thatladdev` |
+| Bucket bootstrap | One-shot `rustfs-init` (`amazon/aws-cli`) creates/lists `s3://thatlad` after RustFS is healthy |
+| Healthgates | RustFS: `GET /health/ready` + console `/rustfs/console/health` via `curl` (image has no `bash`) |
+| Scripts | `scripts/stack-up.sh` → `compose up -d --wait` then `stack:migrate`; `package.json` `stack:*` only (no `db:*`) |
+| Docs | Root README Local stack ports table; `packages/platform-db/README.md` + `.env.example` `S3_*` / `REDIS_URL` |
+
 ## Verify
 
-- `pnpm stack:down && docker volume rm …` (or compose down -v) then `pnpm stack:up` → migrate applies; `psql` / drizzle shows console + app-auth tables
-- Redis: `redis-cli -h 127.0.0.1 ping` → `PONG`
-- RustFS: API port reachable; create/list bucket with documented credentials (AWS CLI)
-- `rg 'db:(up|down|migrate|generate|seed)' package.json README.md .env.example` → no stale script names
+- [x] `pnpm stack:up` → Compose healthy; migrate applies (`CONSOLE_DATABASE_URL` / `APP_AUTH_DATABASE_URL` from `.env.local`)
+- [x] Redis: `docker exec thatlad-redis redis-cli ping` → `PONG`
+- [x] RustFS: `aws --endpoint-url http://rustfs:9000 s3 ls` lists `thatlad`; host `curl` `/health/ready` → `ready: true`
+- [x] No stale `db:*` script names in `package.json` / README / `.env.example`
+- [x] `bun run ci` green
