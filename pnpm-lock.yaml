@@ -291,6 +291,9 @@ importers:
       '@thatlad/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@thatlad/database':
+        specifier: workspace:*
+        version: link:../../packages/database
       '@thatlad/framework':
         specifier: workspace:*
         version: link:../../framework

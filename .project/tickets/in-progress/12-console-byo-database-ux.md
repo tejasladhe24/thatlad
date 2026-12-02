@@ -1,6 +1,6 @@
 # 12 — Console BYO-database UX
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
 **Depends on:** [11](./11-vault-stub-connection-secrets.md)
 
