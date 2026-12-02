@@ -14,15 +14,15 @@ import { Field, FieldGroup, FieldLabel } from "@workspace/ui/components/field"
 
 import {
   usePlatformClient,
-  type OrganizationDto,
-  type ProjectDto,
+  type Organization,
+  type Project,
 } from "@thatlad/framework/client"
 
 export default function ModulesPage() {
   const platform = usePlatformClient()
-  const [organizations, setOrganizations] = useState<OrganizationDto[]>([])
+  const [organizations, setOrganizations] = useState<Organization[]>([])
   const [organizationId, setOrganizationId] = useState("")
-  const [projects, setProjects] = useState<ProjectDto[]>([])
+  const [projects, setProjects] = useState<Project[]>([])
   const [projectId, setProjectId] = useState("")
   const [selected, setSelected] = useState<string[]>([])
   const [error, setError] = useState<string | null>(null)

@@ -59,14 +59,23 @@ const INDEX_HTML = `<!doctype html>
 </html>
 `
 
-const SAMPLE_META = `{
-  "name": "Hello",
-  "description": "Sample extension",
-  "order": 10
-}
+const SAMPLE_MODULE = `import { defineExtension } from "@thatlad/framework/extensions"
+
+import HelloPage from "./components/hello-page"
+
+export default defineExtension(
+  {
+    name: "Hello",
+    description: "Sample extension",
+    order: 10,
+  },
+  (contribute) => {
+    contribute("page", HelloPage)
+  }
+)
 `
 
-const SAMPLE_PAGE = `export default function Page() {
+const SAMPLE_PAGE = `export default function HelloPage() {
   return (
     <div className="flex flex-col gap-2">
       <h1 className="text-lg font-medium">Hello extension</h1>
@@ -94,7 +103,7 @@ export class CreateCommand implements ICliCommand {
     const name = path.basename(root)
 
     await mkdir(path.join(root, "src"), { recursive: true })
-    await mkdir(path.join(root, "extensions", "hello", "ui"), {
+    await mkdir(path.join(root, "extensions", "hello", "components"), {
       recursive: true,
     })
 
@@ -105,11 +114,11 @@ export class CreateCommand implements ICliCommand {
     await writeFile(path.join(root, "vite.config.ts"), VITE_CONFIG)
     await writeFile(path.join(root, "src", "main.tsx"), render(MAIN_TSX))
     await writeFile(
-      path.join(root, "extensions", "hello", "meta.json"),
-      SAMPLE_META
+      path.join(root, "extensions", "hello", "module.ts"),
+      SAMPLE_MODULE
     )
     await writeFile(
-      path.join(root, "extensions", "hello", "ui", "page.tsx"),
+      path.join(root, "extensions", "hello", "components", "hello-page.tsx"),
       SAMPLE_PAGE
     )
 

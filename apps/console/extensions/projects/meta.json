@@ -1,7 +1,0 @@
-{
-  "name": "Projects",
-  "description": "Create Projects under an Organization",
-  "order": 20,
-  "icon": "Folder",
-  "activitySection": "primary"
-}

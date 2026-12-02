@@ -1,13 +1,14 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs"
+/**
+ * Discovers in-app extension folders under `extensionsDir`.
+ * Each folder is a first-party feature of the host app — not a marketplace package.
+ *
+ * Contribution contract: `module.ts` that default-exports
+ * `defineExtension(meta, (contribute) => { … })`.
+ */
+import { existsSync, readdirSync } from "node:fs"
 import path from "node:path"
 
-import { extensionMetaSchema } from "./meta-schema"
 import type { ExtensionRecord } from "./types"
-import {
-  EXTENSION_VIEW_FILE_STEMS,
-  EXTENSION_VIEW_NAMES,
-  type ExtensionViewName,
-} from "./view-names"
 
 function resolveExisting(base: string, candidates: string[]): string | null {
   for (const candidate of candidates) {
@@ -17,16 +18,12 @@ function resolveExisting(base: string, candidates: string[]): string | null {
   return null
 }
 
-function resolveViewPath(
-  rootDir: string,
-  view: ExtensionViewName
-): string | null {
-  const stem = EXTENSION_VIEW_FILE_STEMS[view]
+function resolveModulePath(rootDir: string): string | null {
   return resolveExisting(rootDir, [
-    `ui/${stem}.tsx`,
-    `ui/${stem}.ts`,
-    `ui/${stem}.jsx`,
-    `ui/${stem}.js`,
+    "module.ts",
+    "module.tsx",
+    "module.js",
+    "module.jsx",
   ])
 }
 
@@ -44,24 +41,13 @@ export class ExtensionScanner {
       if (!entry.isDirectory() || entry.name.startsWith(".")) continue
 
       const rootDir = path.join(absoluteDir, entry.name)
-      const metaPath = path.join(rootDir, "meta.json")
-      if (!existsSync(metaPath)) continue
-
-      const raw: unknown = JSON.parse(readFileSync(metaPath, "utf8"))
-      const meta = extensionMetaSchema.parse(raw)
-      const id = meta.id ?? entry.name
-
-      const viewPaths: Partial<Record<ExtensionViewName, string>> = {}
-      for (const view of EXTENSION_VIEW_NAMES) {
-        const resolved = resolveViewPath(rootDir, view)
-        if (resolved) viewPaths[view] = resolved
-      }
+      const modulePath = resolveModulePath(rootDir)
+      if (!modulePath) continue
 
       records.push({
-        id,
+        id: entry.name,
         rootDir,
-        meta: { ...meta, id },
-        viewPaths,
+        modulePath,
         apiHandlerPath: resolveExisting(rootDir, [
           "api/handler.ts",
           "api/handler.js",
@@ -69,10 +55,6 @@ export class ExtensionScanner {
       })
     }
 
-    return records.sort(
-      (a, b) =>
-        (a.meta.order ?? 100) - (b.meta.order ?? 100) ||
-        a.id.localeCompare(b.id)
-    )
+    return records.sort((a, b) => a.id.localeCompare(b.id))
   }
 }

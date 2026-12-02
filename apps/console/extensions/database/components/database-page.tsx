@@ -6,8 +6,8 @@ import type { DatabaseConnectionRef } from "@thatlad/database"
 import {
   useDatabaseClient,
   usePlatformClient,
-  type OrganizationDto,
-  type ProjectDto,
+  type Organization,
+  type Project,
 } from "@thatlad/framework/client"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
@@ -33,7 +33,7 @@ import {
 import { Input } from "@workspace/ui/components/input"
 import { Textarea } from "@workspace/ui/components/textarea"
 
-import { formatFieldErrors, zodFieldErrors } from "./form-utils"
+import { formatFieldErrors, zodFieldErrors } from "../utils/form-utils"
 
 const registerConnectionSchema = z.object({
   label: z.string().trim().min(1, "Label is required"),
@@ -46,9 +46,9 @@ const selectClassName =
 export default function DatabasePage(): ReactElement {
   const platform = usePlatformClient()
   const database = useDatabaseClient()
-  const [organizations, setOrganizations] = useState<OrganizationDto[]>([])
+  const [organizations, setOrganizations] = useState<Organization[]>([])
   const [organizationId, setOrganizationId] = useState("")
-  const [projects, setProjects] = useState<ProjectDto[]>([])
+  const [projects, setProjects] = useState<Project[]>([])
   const [projectId, setProjectId] = useState("")
   const [connections, setConnections] = useState<DatabaseConnectionRef[]>([])
   const [error, setError] = useState<string | null>(null)

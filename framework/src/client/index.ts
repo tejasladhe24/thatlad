@@ -1,9 +1,8 @@
 export {
   PlatformClient,
-  type OrganizationDto,
+  type Organization,
   type OrganizationMember,
-  type OrganizationMemberDto,
-  type ProjectDto,
+  type Project,
 } from "./platform-client"
 export {
   PlatformClientProvider,

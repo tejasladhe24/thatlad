@@ -5,7 +5,7 @@ import { z } from "zod"
 import { ORG_ROLES, type OrgRole } from "@thatlad/config"
 import {
   usePlatformClient,
-  type OrganizationDto,
+  type Organization,
   type OrganizationMember,
 } from "@thatlad/framework/client"
 import { Badge } from "@workspace/ui/components/badge"
@@ -33,7 +33,7 @@ import { Input } from "@workspace/ui/components/input"
 
 import { useConsoleHost } from "@/host"
 
-import { formatFieldErrors, zodFieldErrors } from "./form-utils"
+import { formatFieldErrors, zodFieldErrors } from "../utils/form-utils"
 
 const inviteSchema = z.object({
   consoleUserId: z.string().trim().min(1, "ConsoleUser id is required"),
@@ -46,7 +46,7 @@ const selectClassName =
 export function MembersView(): ReactElement {
   const platform = usePlatformClient()
   const { consoleUserId: sessionConsoleUserId } = useConsoleHost()
-  const [organizations, setOrganizations] = useState<OrganizationDto[]>([])
+  const [organizations, setOrganizations] = useState<Organization[]>([])
   const [organizationId, setOrganizationId] = useState("")
   const [members, setMembers] = useState<OrganizationMember[]>([])
   const [error, setError] = useState<string | null>(null)

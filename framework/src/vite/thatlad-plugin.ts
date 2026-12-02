@@ -1,3 +1,10 @@
+/**
+ * Vite plugin that materializes `virtual:thatlad-registry` from in-app
+ * extension folders. Extensions are app-local feature directories — thatlad
+ * is not a publishable extension marketplace.
+ *
+ * Loads each extension's `module.ts` (`defineExtension` meta + contribute).
+ */
 import path from "node:path"
 import type { Plugin } from "vite"
 
@@ -7,7 +14,6 @@ import {
   VIRTUAL_REGISTRY_ID,
 } from "../extensions/constants"
 import { ExtensionScanner } from "../extensions/scan-extensions"
-import { EXTENSION_VIEW_NAMES } from "../extensions/view-names"
 
 export interface ThatladVitePluginOptions {
   rootDir?: string
@@ -40,25 +46,20 @@ export function thatladPlugin(options: ThatladVitePluginOptions = {}): Plugin {
       const entries: string[] = []
 
       records.forEach((record, index) => {
-        const viewEntries: string[] = []
-
-        for (const view of EXTENSION_VIEW_NAMES) {
-          const viewPath = record.viewPaths[view]
-          if (!viewPath) continue
-          const varName = `view_${index}_${view.replace(/-/g, "_")}`
-          imports.push(`import ${varName} from "${toImportPath(viewPath)}";`)
-          viewEntries.push(`${JSON.stringify(view)}: ${varName}`)
-        }
+        const varName = `mod_${index}`
+        imports.push(
+          `import ${varName} from "${toImportPath(record.modulePath)}";`
+        )
 
         entries.push(`{
-          id: ${JSON.stringify(record.id)},
-          name: ${JSON.stringify(record.meta.name)},
-          description: ${JSON.stringify(record.meta.description)},
-          order: ${record.meta.order ?? 100},
-          icon: ${JSON.stringify(record.meta.icon)},
-          activitySection: ${JSON.stringify(record.meta.activitySection)},
-          rightSheetMeta: ${JSON.stringify(record.meta.rightSheet)},
-          views: { ${viewEntries.join(", ")} },
+          id: ${varName}.meta.id ?? ${JSON.stringify(record.id)},
+          name: ${varName}.meta.name,
+          description: ${varName}.meta.description,
+          order: ${varName}.meta.order ?? 100,
+          icon: ${varName}.meta.icon,
+          activitySection: ${varName}.meta.activitySection,
+          rightSheetMeta: ${varName}.meta.rightSheet,
+          views: ${varName}.views,
         }`)
       })
 
