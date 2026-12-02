@@ -36,7 +36,9 @@ OCI image + adapters: **Cloudflare → AWS ECS → GCP Cloud Run** (Kubernetes o
 
 **Phase 1 (done):** `@thatlad/framework` shell + extensions, console POC on the framework (Org/Project UI + memory gateway), TanStack Router URL sync, AgencyOS-inspired chrome.
 
-**Phase 2 (current):** platform Postgres persistence, console session (better-auth Plane A), Members + Workspace APIs/UI, BYO database module. Tracked in [`.project/tickets/`](./.project/tickets/README.md) — not Linear. Integration lands on **`dev`** via PRs ([git workflow](./.agents/skills/thatlad-git-workflow/SKILL.md)).
+**Phase 2 (done):** platform Postgres persistence, console session (better-auth Plane A), Members + Workspace APIs/UI, BYO database + vault stub, contribution-module extension model.
+
+**Phase 3 (current):** console IA/UI for Projects, Deployments, Vault, Storage (Vercel-like control-plane surfaces) **before** real Cloudflare adapter / `thatlad build`. Tracked in [`.project/tickets/`](./.project/tickets/README.md) — not Linear. Integration lands on **`dev`** via PRs ([git workflow](./.agents/skills/thatlad-git-workflow/SKILL.md)).
 
 ## Quick start
 

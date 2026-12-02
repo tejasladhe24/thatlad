@@ -20,9 +20,11 @@ Work items live in status folders. **Do them in numeric order** (filename prefix
 
 Agents must never promote tickets to `done/` themselves.
 
-## Order (1 → 18) — Phase 2
+## Order (1 → 23) — Phase 2 done; Phase 3 console IA/UI
 
-Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) already shipped. Phase 2 tickets **1**–**18** are in `done/`.
+Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) already shipped. Phase 2 tickets **1**–**18** are in `done/`. Phase 3 starts at **19** (console surfaces before real deploy).
+
+### Phase 2 (done) — 1 → 18
 
 1. Project tickets + docs index
 2. Platform Postgres migrate (`@thatlad/platform-db`)
@@ -43,8 +45,16 @@ Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) alrea
 17. Feature-defined contribution points
 18. Framework ThemeProvider (shared app theming)
 
-**Dependencies:** `1` → `2` → `3` → `4` → `5` → `6` → `7`. Tickets `8` / `9` may run in parallel after the shell (no DB hard-dep). `10` → `11` → `12` after `3`. Extension model track: `13` → `14`; `15` / `16` after `13` (prefer after `14`); `17` after `14`. `13`–`17` may run in parallel with `11`/`12` (no DB hard-dep). `18` has no hard deps (shell already exists). Extensions stay in-app folders — not publishable packages.
+### Phase 3 (open) — console IA/UI → then real deploy
 
-**Done:** **1**–**18**. **Open:** `in-progress/` — empty. `todo/` — empty.
+19. Console Phase 3 IA / primary navigation (Projects, Deployments, Vault, Storage)
+20. Console Projects overview UI
+21. Console Deployments UI
+22. Console Vault UI
+23. Console Storage UI
 
-**Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console.
+**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
+
+**Done:** **1**–**18**. **Open:** `in-progress/` — empty. `todo/` — **19**–**23**.
+
+**Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles.
