@@ -8,7 +8,7 @@ export default defineExtension(
   {
     name: "Projects",
     description: "Create Projects under an Organization",
-    order: 20,
+    order: 10,
     icon: "Folder",
     activitySection: "primary",
   },

@@ -1,6 +1,6 @@
 # 19 — Console Phase 3 IA / primary navigation
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 3  
 **Depends on:** Phase 2 complete (tickets 1–18)
 
@@ -27,10 +27,14 @@ Reference intent (not a pixel clone): org-scoped left nav with those four as fir
 
 ## Done when
 
-- [ ] Written IA map in ticket notes or a short `.project/` / README pointer (console primary surfaces)
-- [ ] Activity rail / extension set reflects Projects + Deployments + Vault + Storage as primary (stubs OK)
-- [ ] Glossary preserved; no “tenant” wording
-- [ ] Root README phases updated (Phase 2 done, Phase 3 started)
+- [x] Written IA map in ticket notes or a short `.project/` / README pointer (console primary surfaces)
+- [x] Activity rail / extension set reflects Projects + Deployments + Vault + Storage as primary (stubs OK)
+- [x] Glossary preserved; no “tenant” wording
+- [x] Root README phases updated (Phase 2 done, Phase 3 started)
+
+## Notes
+
+IA map: [`.project/console-ia.md`](../../console-ia.md). Primary rail order: Projects → Deployments → Vault → Storage → Organizations → Modules → Database.
 
 ## Verify
 

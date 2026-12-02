@@ -8,7 +8,7 @@ export default defineExtension(
   {
     name: "Database",
     description: "Register BYO business database connections for a Project",
-    order: 40,
+    order: 70,
     icon: "Database",
     activitySection: "primary",
     rightSheet: {
