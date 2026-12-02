@@ -13,22 +13,23 @@ See tickets [19](./tickets/in-progress/19-console-phase3-ia-nav.md)–[23](./tic
 
 ## Extension map
 
-| Extension id    | Label         | order | section   | Role                                                                                   |
-| --------------- | ------------- | ----: | --------- | -------------------------------------------------------------------------------------- |
-| `projects`      | Projects      |    10 | primary   | Org-scoped Project directory (UI in ticket 20)                                         |
-| `deployments`   | Deployments   |    20 | primary   | Deploy list surface (UI in ticket 21; stub until then)                                 |
-| `vault`         | Vault         |    30 | primary   | Secrets/config handles — never plaintext after save (UI in ticket 22; stub until then) |
-| `storage`       | Storage       |    40 | primary   | Storage directory (UI in ticket 23; stub until then)                                   |
-| `organizations` | Organizations |    50 | primary   | Organizations + **Members** sub-view (not a separate rail icon)                        |
-| `modules`       | Modules       |    60 | primary   | Enable platform modules on a Project                                                   |
-| `database`      | Database      |    70 | primary   | BYO business-database connection registration                                          |
-| `preferences`   | Preferences   |    90 | secondary | Settings contribution only (no rail `page`)                                            |
+| Extension id    | Label         | order | section   | Role                                                                                       |
+| --------------- | ------------- | ----: | --------- | ------------------------------------------------------------------------------------------ |
+| `projects`      | Projects      |    10 | primary   | Org-scoped Project directory (UI in ticket 20)                                             |
+| `deployments`   | Deployments   |    20 | primary   | Deploy list surface (UI in ticket 21; stub until then)                                     |
+| `vault`         | Vault         |    30 | primary   | Secrets/config handles — never plaintext after save (UI in ticket 22; stub until then)     |
+| `storage`       | Storage       |    40 | primary   | Storage directory (UI in ticket 23; stub until then)                                       |
+| `organizations` | Organizations |    50 | primary   | Team admin for **active** Organization (Members / OrgRoles); create/select is session gate |
+| `modules`       | Modules       |    60 | primary   | Enable platform modules on a Project                                                       |
+| `database`      | Database      |    70 | primary   | BYO business-database connection registration                                              |
+| `preferences`   | Preferences   |    90 | secondary | Settings contribution only (no rail `page`)                                                |
 
 Built-ins (not extensions): **Home** (top primary); **Extensions** + **Settings** (secondary).
 
 ## Placement notes
 
-- **Members** live inside Organizations (sidebar toggle / in-page view).
+- **Active Organization** is chosen in the session gate (create/select) and switched from the top-bar combobox; console surfaces use that `organizationId` only.
+- **Members** live in the Organizations extension for the active org (create/list orgs is not the extension home).
 - **Vault** vs **Database:** Vault holds opaque secret/config handles; Database is BYO connection registration UI that may _reference_ vault refs — not a synonym for Vault.
 - **Preferences** stays under Settings; it does not compete with the primary product path.
 - Deployments / Vault / Storage stubs are rail homes only until tickets 21–23 ship full UIs. Do not imply live cloud deploys, resolved secrets, or durable object storage.

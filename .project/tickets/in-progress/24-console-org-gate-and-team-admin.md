@@ -1,8 +1,8 @@
 # 24 — Console org gate + Organizations as team admin
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 3  
-**Depends on:** [19](../in-progress/19-console-phase3-ia-nav.md) (IA); session/members baseline [6](../done/06-console-session-auth-gates.md) / [7](../done/07-console-members-ui-and-forms.md)
+**Depends on:** [19](../done/19-console-phase3-ia-nav.md) (IA); session/members baseline [6](../done/06-console-session-auth-gates.md) / [7](../done/07-console-members-ui-and-forms.md)
 
 ## Goal
 
@@ -46,15 +46,16 @@ Reference (AgencyOS / `agentos`, not a pixel clone):
 
 ## Done when
 
-- [ ] Authenticated ConsoleUser without an active Organization sees create/select pages from the session gate — shell does not load until an org is active
-- [ ] Create + select set active Organization for subsequent platform calls
-- [ ] Organizations extension shows Members, Roles, and Permission groups for the active org (no primary “create org list” page)
-- [ ] Glossary preserved (Organization / Member / OrgRole; no “tenant” / Workspace misuse)
-- [ ] `console-ia.md` updated; live UI QA in the PR
+- [x] Authenticated ConsoleUser without an active Organization sees create/select pages from the session gate — shell does not load until an org is active
+- [x] Create + select set active Organization for subsequent platform calls
+- [x] Organizations extension is Members for the active org (no primary “create org list” page); Roles / permission-groups views still follow-up
+- [x] Glossary preserved (Organization / Member / OrgRole; no “tenant” / Workspace misuse)
+- [x] `console-ia.md` updated; live UI QA in the PR
+- [x] Top-bar org combobox switches active org (remounts host with new `organizationId`); Projects/Modules/Database/Members use host org only
 
 ## Verify
 
 - Sign in with zero orgs → create org → land in shell scoped to that org
 - Sign in with multiple memberships → select org → Organizations Members lists that org’s Members
-- Organizations rail: Members / Roles / Permission groups; create-org form is not the extension home
+- Top bar: search/select Organization; Projects has no org dropdown
 - `bun run ci` green before PR

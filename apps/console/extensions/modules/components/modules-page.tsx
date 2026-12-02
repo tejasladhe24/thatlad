@@ -12,16 +12,13 @@ import {
 import { Checkbox } from "@workspace/ui/components/checkbox"
 import { Field, FieldGroup, FieldLabel } from "@workspace/ui/components/field"
 
-import {
-  usePlatformClient,
-  type Organization,
-  type Project,
-} from "@thatlad/framework/client"
+import { usePlatformClient, type Project } from "@thatlad/framework/client"
+
+import { useConsoleHost } from "@/host"
 
 export default function ModulesPage() {
   const platform = usePlatformClient()
-  const [organizations, setOrganizations] = useState<Organization[]>([])
-  const [organizationId, setOrganizationId] = useState("")
+  const { organizationId } = useConsoleHost()
   const [projects, setProjects] = useState<Project[]>([])
   const [projectId, setProjectId] = useState("")
   const [selected, setSelected] = useState<string[]>([])
@@ -31,29 +28,6 @@ export default function ModulesPage() {
   useEffect(() => {
     let cancelled = false
     void (async () => {
-      try {
-        const result = await platform.listOrganizations()
-        if (cancelled) return
-        setOrganizations(result.items)
-        setOrganizationId((current) => current || result.items[0]?.id || "")
-      } catch (err) {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load")
-        }
-      }
-    })()
-    return () => {
-      cancelled = true
-    }
-  }, [platform])
-
-  useEffect(() => {
-    let cancelled = false
-    void (async () => {
-      if (!organizationId) {
-        setProjects([])
-        return
-      }
       try {
         const result = await platform.listProjects(organizationId)
         if (cancelled) return
@@ -125,22 +99,6 @@ export default function ModulesPage() {
         </CardHeader>
         <CardContent>
           <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="mod-org">Organization</FieldLabel>
-              <select
-                id="mod-org"
-                value={organizationId}
-                onChange={(event) => setOrganizationId(event.target.value)}
-                className="h-8 w-full min-w-0 rounded-none border border-input bg-transparent px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50"
-              >
-                {organizations.map((org) => (
-                  <option key={org.id} value={org.id}>
-                    {org.name}
-                  </option>
-                ))}
-              </select>
-            </Field>
-
             <Field>
               <FieldLabel htmlFor="mod-project">Project</FieldLabel>
               <select

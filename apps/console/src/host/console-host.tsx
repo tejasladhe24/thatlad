@@ -11,11 +11,16 @@ import {
   DatabaseClientProvider,
   PlatformClient,
   PlatformClientProvider,
+  type Organization,
 } from "@thatlad/framework/client"
 
 export interface ConsoleHostValue {
   consoleUserId: string
   email?: string
+  organizationId: string
+  organizations: Organization[]
+  selectOrganization: (organizationId: string) => void
+  openOrganizationPicker: () => void
 }
 
 const ConsoleHostContext = createContext<ConsoleHostValue | null>(null)
@@ -26,6 +31,10 @@ export interface ConsoleHostProviderProps {
   /** Session-derived ConsoleUser id (better-auth user.id). */
   consoleUserId: string
   email?: string
+  organizationId: string
+  organizations: Organization[]
+  selectOrganization: (organizationId: string) => void
+  openOrganizationPicker: () => void
   children: ReactNode
 }
 
@@ -38,6 +47,10 @@ export function ConsoleHostProvider({
   platformBaseUrl = "",
   consoleUserId,
   email,
+  organizationId,
+  organizations,
+  selectOrganization,
+  openOrganizationPicker,
   children,
 }: ConsoleHostProviderProps): ReactElement {
   const client = useMemo(
@@ -49,8 +62,22 @@ export function ConsoleHostProvider({
     [platformBaseUrl]
   )
   const value = useMemo(
-    () => ({ consoleUserId, email }),
-    [consoleUserId, email]
+    () => ({
+      consoleUserId,
+      email,
+      organizationId,
+      organizations,
+      selectOrganization,
+      openOrganizationPicker,
+    }),
+    [
+      consoleUserId,
+      email,
+      organizationId,
+      organizations,
+      selectOrganization,
+      openOrganizationPicker,
+    ]
   )
 
   return (

@@ -6,7 +6,7 @@ import OrganizationsSidebar from "./components/organizations-sidebar"
 export default defineExtension(
   {
     name: "Organizations",
-    description: "Create and browse console Organizations",
+    description: "Members and OrgRoles for the active Organization",
     order: 50,
     icon: "Cube",
     activitySection: "primary",

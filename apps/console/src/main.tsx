@@ -5,6 +5,7 @@ import { registry } from "virtual:thatlad-registry"
 import "@workspace/ui/globals.css"
 import { AppRouter, ThemeProvider } from "@thatlad/framework/shell"
 
+import { OrganizationSwitcher } from "@/auth/organization-switcher"
 import { SessionGate } from "@/auth/session-gate"
 import { SignOutButton } from "@/auth/sign-out-button"
 import { ConsoleHomeDashboard } from "@/components/home-dashboard"
@@ -21,13 +22,19 @@ createRoot(root).render(
       <SessionGate>
         {(session) => (
           <ConsoleHostProvider
+            key={session.organizationId}
             consoleUserId={session.userId}
             email={session.email}
+            organizationId={session.organizationId}
+            organizations={session.organizations}
+            selectOrganization={session.selectOrganization}
+            openOrganizationPicker={session.openOrganizationPicker}
           >
             <AppRouter
               registry={registry}
               title="thatlad"
               dashboard={ConsoleHomeDashboard}
+              topBarCenter={<OrganizationSwitcher />}
               topBarEnd={<SignOutButton />}
             />
           </ConsoleHostProvider>
