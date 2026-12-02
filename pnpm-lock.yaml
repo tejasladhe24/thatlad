@@ -431,6 +431,9 @@ importers:
       '@thatlad/module-database':
         specifier: workspace:*
         version: link:../modules/database/server
+      '@thatlad/module-vault':
+        specifier: workspace:*
+        version: link:../modules/vault/server
       '@thatlad/platform-db':
         specifier: workspace:*
         version: link:../packages/platform-db
@@ -526,6 +529,18 @@ importers:
         version: 6.0.3
 
   modules/deployments/server:
+    devDependencies:
+      '@tooling/typescript-config':
+        specifier: workspace:*
+        version: link:../../../tooling/typescript-config
+      '@types/node':
+        specifier: ^24
+        version: 24.19.2
+      typescript:
+        specifier: ~6.0.2
+        version: 6.0.3
+
+  modules/vault/server:
     devDependencies:
       '@tooling/typescript-config':
         specifier: workspace:*

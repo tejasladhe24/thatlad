@@ -3,4 +3,5 @@ export type {
   DatabaseClientOptions,
   DatabaseConnectionRef,
   RegisterConnectionInput,
+  ResolvedConnectionUrl,
 } from "./types"

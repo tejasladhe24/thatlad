@@ -32,7 +32,7 @@
   "types": "./dist/index.d.ts",
   "scripts": {
     "build": "pnpm run build:types",
-    "build:types": "pnpm --filter @thatlad/config build:types && pnpm --filter @thatlad/platform-db build:types && pnpm --filter @thatlad/module-auth build:types && pnpm --filter @thatlad/module-database build:types && pnpm --filter @thatlad/auth build:types && pnpm --filter @thatlad/database build:types && tsc -b && node ../tooling/typescript-config/rewrite-dts-aliases.mjs .",
+    "build:types": "pnpm --filter @thatlad/config build:types && pnpm --filter @thatlad/platform-db build:types && pnpm --filter @thatlad/module-auth build:types && pnpm --filter @thatlad/module-database build:types && pnpm --filter @thatlad/module-vault typecheck && pnpm --filter @thatlad/auth build:types && pnpm --filter @thatlad/database build:types && tsc -b && node ../tooling/typescript-config/rewrite-dts-aliases.mjs .",
     "typecheck": "pnpm run build:types",
     "thatlad": "node ./bin/thatlad.js"
   },
@@ -43,6 +43,7 @@
     "@thatlad/database": "workspace:*",
     "@thatlad/module-auth": "workspace:*",
     "@thatlad/module-database": "workspace:*",
+    "@thatlad/module-vault": "workspace:*",
     "@thatlad/platform-db": "workspace:*",
     "tsx": "^4.21.0",
     "zod": "^4.6.7"

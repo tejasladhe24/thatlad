@@ -20,4 +20,8 @@ export class DatabaseManager {
   ): Promise<ConnectionRecord> {
     return this.connectionService.register(input)
   }
+
+  resolveConnectionUrl(id: string): Promise<string | null> {
+    return this.connectionService.resolveConnectionUrl(id)
+  }
 }

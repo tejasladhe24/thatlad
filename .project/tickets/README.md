@@ -39,6 +39,6 @@ Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) alrea
 
 **Dependencies:** `1` → `2` → `3` → `4` → `5` → `6` → `7`. Tickets `8` / `9` may run in parallel after the shell (no DB hard-dep). `10` → `11` → `12` after `3`.
 
-**Done:** **1**–**10**. **Open:** `in-progress/` — empty. `todo/` — **11**–**12** (next: **11** vault stub for connection secrets).
+**Done:** **1**–**10**. **Open:** `in-progress/` — **11**. `todo/` — **12** (next after 11: console BYO-database UX).
 
 **Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console.

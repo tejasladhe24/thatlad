@@ -223,7 +223,7 @@ export class PlatformRouter {
         await this.databaseController.registerConnection({
           projectId: projectConnectionsMatch[1]!,
           label: parsed.data.label,
-          connectionRef: parsed.data.connectionRef,
+          connectionUrl: parsed.data.connectionUrl,
           engine: parsed.data.engine,
         })
       )
@@ -236,6 +236,17 @@ export class PlatformRouter {
     method: string,
     pathname: string
   ): Promise<Response | null> {
+    const connectionSecretMatch = pathname.match(
+      /^\/api\/platform\/connections\/([^/]+)\/secret$/
+    )
+    if (method === "GET" && connectionSecretMatch) {
+      return jsonResponse(
+        await this.databaseController.resolveConnectionUrl(
+          connectionSecretMatch[1]!
+        )
+      )
+    }
+
     const connectionMatch = pathname.match(
       /^\/api\/platform\/connections\/([^/]+)$/
     )
