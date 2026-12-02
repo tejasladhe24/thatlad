@@ -11,11 +11,13 @@ function assert(condition: boolean, message: string): asserts condition {
 }
 
 async function main() {
+  const suffix = Date.now().toString(36)
+  process.env.VAULT_STUB_PATH = `.thatlad/vault-stub-smoke-${suffix}.json`
+
   const gw = new GatewayServer()
   let running = await gw.start({ port: 8789 })
   console.log("gateway up", running.port)
 
-  const suffix = Date.now().toString(36)
   const { cookie } = await signUpConsoleUser(base, {
     email: `db-client-${suffix}@example.com`,
     password: "SmokeTestPass1!",
@@ -44,31 +46,43 @@ async function main() {
     )
     console.log("project", project.id)
 
-    const opaqueRef = `vault_ref_${suffix}`
+    const connectionUrl = `postgresql://user:pass@localhost:5432/app_${suffix}`
     const registered = await database.registerConnection({
       projectId: project.id,
       label: `primary-${suffix}`,
-      connectionRef: opaqueRef,
+      connectionUrl,
       engine: "postgres",
     })
     assert(
       typeof registered.id === "string" && registered.id.length > 0,
       "register connection id"
     )
-    assert(registered.connectionRef === opaqueRef, "opaque ref preserved")
+    assert(
+      registered.connectionRef.startsWith("vault_"),
+      "opaque vault ref prefix"
+    )
     assert(!registered.connectionRef.includes("://"), "no plaintext url")
-    console.log("connection", registered.id)
+    console.log("connection", registered.id, registered.connectionRef)
 
     const listed = await database.listConnections(project.id)
     assert(
       listed.items.some((item) => item.id === registered.id),
       "list includes registered"
     )
+    assert(
+      listed.items.every((item) => !item.connectionRef.includes("://")),
+      "list has no plaintext urls"
+    )
     console.log("connections", listed.items.length)
 
     const fetched = await database.getConnection(registered.id)
     assert(fetched.id === registered.id, "get connection id")
+    assert(!fetched.connectionRef.includes("://"), "get has no plaintext url")
     console.log("get ok")
+
+    const resolved = await database.resolveConnectionUrl(registered.id)
+    assert(resolved.connectionUrl === connectionUrl, "resolve returns url")
+    console.log("resolve ok")
 
     await running.close()
     console.log("gateway restarted")
@@ -78,9 +92,16 @@ async function main() {
     const persisted = await afterRestart.listConnections(project.id)
     assert(
       persisted.items.some(
-        (item) => item.id === registered.id && item.connectionRef === opaqueRef
+        (item) =>
+          item.id === registered.id &&
+          item.connectionRef === registered.connectionRef
       ),
       "connection persists across restart"
+    )
+    const resolvedAfter = await afterRestart.resolveConnectionUrl(registered.id)
+    assert(
+      resolvedAfter.connectionUrl === connectionUrl,
+      "vault stub survives restart"
     )
     console.log("persisted", persisted.items.length)
 

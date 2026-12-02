@@ -6,7 +6,9 @@ import {
   type ReactNode,
 } from "react"
 
+import { DatabaseClient } from "@thatlad/database"
 import {
+  DatabaseClientProvider,
   PlatformClient,
   PlatformClientProvider,
 } from "@thatlad/framework/client"
@@ -29,7 +31,8 @@ export interface ConsoleHostProviderProps {
 
 /**
  * Console composition root for in-process extensions.
- * Wires PlatformClient + Plane A console identity — extensions use hooks, not app `src/` imports.
+ * Wires PlatformClient + DatabaseClient + Plane A console identity —
+ * extensions use hooks, not app `src/` imports.
  */
 export function ConsoleHostProvider({
   platformBaseUrl = "",
@@ -41,6 +44,10 @@ export function ConsoleHostProvider({
     () => new PlatformClient({ baseUrl: platformBaseUrl }),
     [platformBaseUrl]
   )
+  const databaseClient = useMemo(
+    () => new DatabaseClient({ platformUrl: platformBaseUrl }),
+    [platformBaseUrl]
+  )
   const value = useMemo(
     () => ({ consoleUserId, email }),
     [consoleUserId, email]
@@ -49,7 +56,9 @@ export function ConsoleHostProvider({
   return (
     <ConsoleHostContext.Provider value={value}>
       <PlatformClientProvider client={client}>
-        {children}
+        <DatabaseClientProvider client={databaseClient}>
+          {children}
+        </DatabaseClientProvider>
       </PlatformClientProvider>
     </ConsoleHostContext.Provider>
   )

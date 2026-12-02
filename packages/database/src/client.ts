@@ -2,6 +2,7 @@ import type {
   DatabaseClientOptions,
   DatabaseConnectionRef,
   RegisterConnectionInput,
+  ResolvedConnectionUrl,
 } from "./types"
 
 export interface IDatabaseClient {
@@ -12,6 +13,7 @@ export interface IDatabaseClient {
     input: RegisterConnectionInput
   ): Promise<DatabaseConnectionRef>
   getConnection(connectionId: string): Promise<DatabaseConnectionRef>
+  resolveConnectionUrl(connectionId: string): Promise<ResolvedConnectionUrl>
 }
 
 /** Typed HTTP client for BYO database connection management (not a query driver). */
@@ -43,7 +45,7 @@ export class DatabaseClient implements IDatabaseClient {
         method: "POST",
         body: JSON.stringify({
           label: input.label,
-          connectionRef: input.connectionRef,
+          connectionUrl: input.connectionUrl,
           engine: input.engine,
         }),
       }
@@ -52,6 +54,10 @@ export class DatabaseClient implements IDatabaseClient {
 
   getConnection(connectionId: string): Promise<DatabaseConnectionRef> {
     return this.request(`/api/platform/connections/${connectionId}`)
+  }
+
+  resolveConnectionUrl(connectionId: string): Promise<ResolvedConnectionUrl> {
+    return this.request(`/api/platform/connections/${connectionId}/secret`)
   }
 
   private async request<T>(path: string, init?: RequestInit): Promise<T> {

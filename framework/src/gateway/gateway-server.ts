@@ -10,6 +10,7 @@ import {
   type IConsoleSessionResolver,
 } from "@thatlad/module-auth"
 import { createDatabaseModule } from "@thatlad/module-database"
+import { createVaultModule } from "@thatlad/module-vault"
 import {
   createAppAuthDb,
   createConsoleDb,
@@ -111,7 +112,14 @@ export class GatewayServer {
         "http://localhost:5173",
       ],
     })
-    const database = createDatabaseModule({ consoleDb })
+    const vault = createVaultModule({
+      storePath:
+        process.env.VAULT_STUB_PATH?.trim() || ".thatlad/vault-stub.json",
+    })
+    const database = createDatabaseModule({
+      consoleDb,
+      secretVault: vault.secretVault,
+    })
     const platformRouter = new PlatformRouter(
       auth.controller,
       database.controller

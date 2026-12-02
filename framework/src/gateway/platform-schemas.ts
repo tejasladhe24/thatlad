@@ -34,7 +34,7 @@ export const updateMembershipRoleBodySchema = z.object({
 
 export const registerConnectionBodySchema = z.object({
   label: z.string().trim().min(1),
-  connectionRef: z.string().trim().min(1),
+  connectionUrl: z.string().trim().min(1),
   engine: z.literal("postgres").optional(),
 })
 

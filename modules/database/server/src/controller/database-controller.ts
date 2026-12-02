@@ -48,10 +48,10 @@ export class DatabaseController {
   async registerConnection(input: {
     projectId: string
     label?: string
-    connectionRef?: string
+    connectionUrl?: string
     engine?: "postgres"
   }): Promise<JsonResult> {
-    if (!input.label?.trim() || !input.connectionRef?.trim()) {
+    if (!input.label?.trim() || !input.connectionUrl?.trim()) {
       return {
         status: 400,
         body: { error: DATABASE_ERROR_CODES.INVALID_INPUT },
@@ -61,13 +61,28 @@ export class DatabaseController {
     const item = await this.databaseManager.registerConnection({
       projectId: input.projectId,
       label: input.label.trim(),
-      connectionRef: input.connectionRef.trim(),
+      connectionUrl: input.connectionUrl.trim(),
       engine: input.engine,
     })
 
     return {
       status: 201,
       body: serializeConnection(item),
+    }
+  }
+
+  async resolveConnectionUrl(connectionId: string): Promise<JsonResult> {
+    const connectionUrl =
+      await this.databaseManager.resolveConnectionUrl(connectionId)
+    if (connectionUrl === null) {
+      return {
+        status: 404,
+        body: { error: DATABASE_ERROR_CODES.CONNECTION_NOT_FOUND },
+      }
+    }
+    return {
+      status: 200,
+      body: { connectionUrl },
     }
   }
 }

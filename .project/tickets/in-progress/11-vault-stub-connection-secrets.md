@@ -1,6 +1,6 @@
 # 11 — Vault stub for connection secrets
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
 **Depends on:** [10](../done/10-database-module-gateway.md)
 

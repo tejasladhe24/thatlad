@@ -13,6 +13,8 @@ Plane A better-auth tables (`user`, `session`, `account`, `verification`) live i
 
 Runtime helpers: `createConsoleDb` / `createAppAuthDb`, plus `loadPlatformEnv` / `requireDatabaseUrl` for gateway composition.
 
+`connection_refs.connection_ref` is an **opaque vault handle** — never a plaintext database URL. Locally, `@thatlad/module-vault` stores secrets in a JSON file (`VAULT_STUB_PATH`, default `.thatlad/vault-stub.json`). See `modules/vault/server/README.md`.
+
 ## Local migrate
 
 From the repo root:

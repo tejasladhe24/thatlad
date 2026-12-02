@@ -1,0 +1,12 @@
+{
+  "extends": "@tooling/typescript-config/module-server.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
+}

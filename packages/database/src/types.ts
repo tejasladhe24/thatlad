@@ -21,6 +21,11 @@ export interface DatabaseClientOptions {
 export interface RegisterConnectionInput {
   projectId: string
   label: string
-  connectionRef: string
+  /** One-time plaintext URL — vaulted server-side; never echoed on list/get */
+  connectionUrl: string
   engine?: "postgres"
+}
+
+export interface ResolvedConnectionUrl {
+  connectionUrl: string
 }
