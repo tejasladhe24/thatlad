@@ -8,17 +8,18 @@ import {
   type ExtensionModuleMeta,
   type ExtensionModuleMetaInput,
 } from "./meta-schema"
-import type { ExtensionViewComponent } from "./types"
+import type { ExtensionCommand, ExtensionViewComponent } from "./types"
 import type { ExtensionViewName } from "./view-names"
 
-export type ContributeFn = (
-  kind: ExtensionViewName,
-  component: ExtensionViewComponent
-) => void
+export type ContributeFn = {
+  (kind: "command", command: ExtensionCommand): void
+  (kind: ExtensionViewName, component: ExtensionViewComponent): void
+}
 
 export interface ExtensionModule {
   meta: ExtensionModuleMeta
   views: Partial<Record<ExtensionViewName, ExtensionViewComponent>>
+  commands: ExtensionCommand[]
 }
 
 /**
@@ -31,11 +32,19 @@ export function defineExtension(
 ): ExtensionModule {
   const meta = extensionModuleMetaSchema.parse(metaInput)
   const views: Partial<Record<ExtensionViewName, ExtensionViewComponent>> = {}
+  const commands: ExtensionCommand[] = []
 
-  const contribute: ContributeFn = (kind, component) => {
-    views[kind] = component
+  function contribute(
+    kind: ExtensionViewName | "command",
+    payload: ExtensionViewComponent | ExtensionCommand
+  ): void {
+    if (kind === "command") {
+      commands.push(payload as ExtensionCommand)
+      return
+    }
+    views[kind] = payload as ExtensionViewComponent
   }
 
   register(contribute)
-  return { meta, views }
+  return { meta, views, commands }
 }

@@ -31,6 +31,8 @@ export {
   type RouteTarget,
 } from "./routing"
 export type {
+  CommandRunContext,
+  ExtensionCommand,
   ExtensionViewProps,
   ExtensionViewComponent,
   ExtensionRegistry,

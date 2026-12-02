@@ -8,6 +8,10 @@ import {
   CommandList,
 } from "@workspace/ui/components/command"
 
+import type {
+  CommandRunContext,
+  ExtensionCommand,
+} from "../../extensions/types"
 import {
   SHELL_EXTENSIONS_VIEW,
   SHELL_HOME_VIEW,
@@ -34,6 +38,7 @@ export function CommandPalette(): ReactElement {
   const rightSheets = extensions.filter(
     (extension) => extension.views["right-sheet"]
   )
+  const commands = extensions.flatMap((extension) => extension.commands ?? [])
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -53,6 +58,16 @@ export function CommandPalette(): ReactElement {
   function openSheet(id: string) {
     store.openRightSheet(id)
     store.setCommandPaletteOpen(false)
+  }
+
+  function runCommand(command: ExtensionCommand) {
+    const ctx: CommandRunContext = {
+      navigate: (viewId) => store.setActiveViewId(viewId),
+      openRightSheet: (extensionId) => store.openRightSheet(extensionId),
+    }
+    void Promise.resolve(command.run(ctx)).finally(() => {
+      store.setCommandPaletteOpen(false)
+    })
   }
 
   return (
@@ -109,6 +124,19 @@ export function CommandPalette(): ReactElement {
                 </CommandItem>
               )
             })}
+          </CommandGroup>
+        ) : null}
+        {commands.length > 0 ? (
+          <CommandGroup heading="Commands">
+            {commands.map((command) => (
+              <CommandItem
+                key={command.id}
+                value={`${command.label} ${command.id}`}
+                onSelect={() => runCommand(command)}
+              >
+                {command.label}
+              </CommandItem>
+            ))}
           </CommandGroup>
         ) : null}
       </CommandList>

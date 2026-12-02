@@ -60,6 +60,7 @@ export function thatladPlugin(options: ThatladVitePluginOptions = {}): Plugin {
           activitySection: ${varName}.meta.activitySection,
           rightSheetMeta: ${varName}.meta.rightSheet,
           views: ${varName}.views,
+          commands: ${varName}.commands ?? [],
         }`)
       })
 

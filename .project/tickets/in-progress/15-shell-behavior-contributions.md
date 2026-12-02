@@ -1,6 +1,6 @@
 # 15 — Shell behavior contributions (commands / actions)
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
 **Depends on:** [13](./13-extension-contribution-modules.md); prefer after [14](./14-migrate-console-extensions-contribute-api.md)
 
@@ -23,9 +23,9 @@ Add contribution kinds for behavior (not only chrome UI regions) — at least co
 
 ## Done when
 
-- [ ] Extensions can register commands via the contribute API
-- [ ] Command palette lists/runs at least one extension-contributed command
-- [ ] No new file-path convention required for commands
+- [x] Extensions can register commands via the contribute API
+- [x] Command palette lists/runs at least one extension-contributed command
+- [x] No new file-path convention required for commands
 
 ## Verify
 

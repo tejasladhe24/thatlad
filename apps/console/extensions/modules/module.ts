@@ -23,5 +23,10 @@ export default defineExtension(
     contribute("sidebar", ModulesSidebar)
     contribute("right-sheet", ModulesRightSheet)
     contribute("status", ModulesStatus)
+    contribute("command", {
+      id: "modules.open-help",
+      label: "Open module help",
+      run: (ctx) => ctx.openRightSheet("modules"),
+    })
   }
 )

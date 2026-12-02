@@ -19,6 +19,19 @@ export interface ExtensionViewProps {
 
 export type ExtensionViewComponent = ComponentType<ExtensionViewProps>
 
+/** Host capabilities passed to command handlers when they run. */
+export interface CommandRunContext {
+  navigate: (viewId: string) => void
+  openRightSheet: (extensionId: string) => void
+}
+
+/** Behavior contribution: palette / menus collect these from extensions. */
+export interface ExtensionCommand {
+  id: string
+  label: string
+  run: (ctx: CommandRunContext) => void | Promise<void>
+}
+
 export interface ShellExtensionEntry {
   id: string
   name: string
@@ -28,6 +41,7 @@ export interface ShellExtensionEntry {
   activitySection: "primary" | "secondary"
   rightSheetMeta?: ExtensionRightSheetMeta
   views: Partial<Record<ExtensionViewName, ExtensionViewComponent>>
+  commands: ExtensionCommand[]
 }
 
 export interface ExtensionRegistry {
