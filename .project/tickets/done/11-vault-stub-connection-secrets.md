@@ -1,8 +1,8 @@
 # 11 — Vault stub for connection secrets
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 2  
-**Depends on:** [10](../done/10-database-module-gateway.md)
+**Depends on:** [10](./10-database-module-gateway.md)
 
 ## Goal
 
@@ -22,9 +22,9 @@ Provide a minimal vault port so the database module stores opaque `connectionRef
 
 ## Done when
 
-- [ ] Registering a connection stores only an opaque ref in platform DB
-- [ ] Resolving a connection for runtime goes through vault port
-- [ ] SOLID / DI: no `new Vault()` inside Services
+- [x] Registering a connection stores only an opaque ref in platform DB
+- [x] Resolving a connection for runtime goes through vault port
+- [x] SOLID / DI: no `new Vault()` inside Services
 
 ## Verify
 
