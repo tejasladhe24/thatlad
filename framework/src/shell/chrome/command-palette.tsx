@@ -98,8 +98,7 @@ export function CommandPalette(): ReactElement {
         {rightSheets.length > 0 ? (
           <CommandGroup heading="Right sheets">
             {rightSheets.map((extension) => {
-              const label =
-                extension.rightSheetMeta?.label ?? extension.name
+              const label = extension.rightSheetMeta?.label ?? extension.name
               return (
                 <CommandItem
                   key={extension.id}
