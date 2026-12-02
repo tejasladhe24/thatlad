@@ -1,8 +1,8 @@
 # 10 — Database module on gateway
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 2  
-**Depends on:** [3](../done/03-auth-drizzle-daos.md)
+**Depends on:** [3](./03-auth-drizzle-daos.md)
 
 ## Goal
 

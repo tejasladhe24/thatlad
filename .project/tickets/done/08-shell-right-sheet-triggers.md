@@ -1,8 +1,8 @@
 # 8 — Shell right-sheet triggers
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 2  
-**Depends on:** Phase 1 shell (no DB hard-dep); prefer after [1](../done/01-project-tickets-and-docs-index.md)
+**Depends on:** Phase 1 shell (no DB hard-dep); prefer after [1](./01-project-tickets-and-docs-index.md)
 
 ## Goal
 
@@ -21,9 +21,9 @@ Add chrome and/or command-palette entry points that call `store.openRightSheet(i
 
 ## Done when
 
-- [ ] At least one path opens the modules (or any registered) right sheet from UI
-- [ ] Sheet closes via existing store/dismiss behavior
-- [ ] Docs or comment clarifies right-sheet vs right-sidebar
+- [x] At least one path opens the modules (or any registered) right sheet from UI
+- [x] Sheet closes via existing store/dismiss behavior
+- [x] Docs or comment clarifies right-sheet vs right-sidebar
 
 ## Verify
 

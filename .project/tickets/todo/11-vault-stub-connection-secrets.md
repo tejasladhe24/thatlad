@@ -2,7 +2,7 @@
 
 **Status:** todo  
 **Phase:** 2  
-**Depends on:** [10](./10-database-module-gateway.md)
+**Depends on:** [10](../done/10-database-module-gateway.md)
 
 ## Goal
 
