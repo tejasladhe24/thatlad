@@ -58,12 +58,12 @@ pnpm typecheck
 
 ### Local stack
 
-| Service  | Port(s)    | Notes                                           |
-| -------- | ---------- | ----------------------------------------------- |
-| Postgres | `5432`     | pgvector; DBs created by `infra/postgres`       |
-| Redis    | `6379`     | cache / queues                                  |
-| RustFS   | `9000` API | S3-compatible (`rustfs/rustfs`); bucket `thatlad` |
-| RustFS UI | `9001`    | console; access/secret `thatlad` / `thatladdev` |
+| Service   | Port(s)    | Notes                                             |
+| --------- | ---------- | ------------------------------------------------- |
+| Postgres  | `5432`     | pgvector; DBs created by `infra/postgres`         |
+| Redis     | `6379`     | cache / queues                                    |
+| RustFS    | `9000` API | S3-compatible (`rustfs/rustfs`); bucket `thatlad` |
+| RustFS UI | `9001`     | console; access/secret `thatlad` / `thatladdev`   |
 
 ```bash
 pnpm stack:down      # stop containers

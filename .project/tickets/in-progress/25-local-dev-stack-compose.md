@@ -65,15 +65,15 @@ Expand local Docker Compose beyond Postgres into a **base platform stack** that 
 
 ## Coverage (what landed)
 
-| Area | Implementation |
-| ---- | -------------- |
-| Postgres | Existing `pgvector/pgvector:pg16` + `infra/postgres/init`; health via `pg_isready` |
-| Redis | `redis:7-alpine` on `6379`; volume `thatlad_redis_data`; `REDIS_URL` in `.env.example` |
-| Object storage | `rustfs/rustfs:latest` (MinIO Hub/Quay images are not public); API `9000`, console `9001`; credentials `thatlad` / `thatladdev` |
-| Bucket bootstrap | One-shot `rustfs-init` (`amazon/aws-cli`) creates/lists `s3://thatlad` after RustFS is healthy |
-| Healthgates | RustFS: `GET /health/ready` + console `/rustfs/console/health` via `curl` (image has no `bash`) |
-| Scripts | `scripts/stack-up.sh` → `compose up -d --wait` then `stack:migrate`; `package.json` `stack:*` only (no `db:*`) |
-| Docs | Root README Local stack ports table; `packages/platform-db/README.md` + `.env.example` `S3_*` / `REDIS_URL` |
+| Area             | Implementation                                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Postgres         | Existing `pgvector/pgvector:pg16` + `infra/postgres/init`; health via `pg_isready`                                              |
+| Redis            | `redis:7-alpine` on `6379`; volume `thatlad_redis_data`; `REDIS_URL` in `.env.example`                                          |
+| Object storage   | `rustfs/rustfs:latest` (MinIO Hub/Quay images are not public); API `9000`, console `9001`; credentials `thatlad` / `thatladdev` |
+| Bucket bootstrap | One-shot `rustfs-init` (`amazon/aws-cli`) creates/lists `s3://thatlad` after RustFS is healthy                                  |
+| Healthgates      | RustFS: `GET /health/ready` + console `/rustfs/console/health` via `curl` (image has no `bash`)                                 |
+| Scripts          | `scripts/stack-up.sh` → `compose up -d --wait` then `stack:migrate`; `package.json` `stack:*` only (no `db:*`)                  |
+| Docs             | Root README Local stack ports table; `packages/platform-db/README.md` + `.env.example` `S3_*` / `REDIS_URL`                     |
 
 ## Verify
 
