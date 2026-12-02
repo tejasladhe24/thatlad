@@ -17,6 +17,7 @@
     "@phosphor-icons/react": "^2.1.10",
     "@tanstack/react-form": "^1.33.6",
     "@thatlad/config": "workspace:*",
+    "@thatlad/database": "workspace:*",
     "@thatlad/framework": "workspace:*",
     "@workspace/ui": "workspace:*",
     "better-auth": "^1.7.29",

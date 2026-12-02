@@ -1,0 +1,12 @@
+{
+  "name": "Database",
+  "description": "Register BYO business database connections for a Project",
+  "order": 40,
+  "icon": "Database",
+  "activitySection": "primary",
+  "rightSheet": {
+    "label": "Connection help",
+    "description": "How BYO connection refs stay opaque after save",
+    "icon": "Database"
+  }
+}

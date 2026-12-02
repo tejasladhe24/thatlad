@@ -10,3 +10,8 @@ export {
   usePlatformClient,
   type PlatformClientProviderProps,
 } from "./platform-client-context"
+export {
+  DatabaseClientProvider,
+  useDatabaseClient,
+  type DatabaseClientProviderProps,
+} from "./database-client-context"

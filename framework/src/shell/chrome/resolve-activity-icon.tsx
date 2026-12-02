@@ -1,5 +1,6 @@
 import {
   CubeIcon,
+  DatabaseIcon,
   FolderIcon,
   SquaresFourIcon,
   type Icon,
@@ -8,6 +9,7 @@ import type { ReactElement } from "react"
 
 const ICON_MAP: Record<string, Icon> = {
   Cube: CubeIcon,
+  Database: DatabaseIcon,
   Folder: FolderIcon,
   SquaresFour: SquaresFourIcon,
 }
