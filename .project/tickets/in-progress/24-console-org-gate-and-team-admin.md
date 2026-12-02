@@ -2,60 +2,64 @@
 
 **Status:** in-progress  
 **Phase:** 3  
-**Depends on:** [19](../done/19-console-phase3-ia-nav.md) (IA); session/members baseline [6](../done/06-console-session-auth-gates.md) / [7](../done/07-console-members-ui-and-forms.md)
+**Depends on:** [19](../done/19-console-phase3-ia-nav.md) (IA); session/members baseline [6](../done/06-console-session-auth-gates.md) / [7](../done/07-console-members-ui-and-forms.md)  
+**PR:** https://github.com/tejasladhe24/thatlad/pull/27
 
 ## Goal
 
-Stop treating Organizations as a “create + list every org” extension. After ConsoleUser sign-in, **create or select an active Organization** in the session gate (before the shell). The Organizations rail surface becomes **team admin for the active org**: Members, OrgRoles, and permission groups.
+Stop treating Organizations as a “create + list every org” extension. After ConsoleUser sign-in, resolve an **active Organization** for the host; the Organizations rail becomes **team admin for that org** (Members first). Top bar switches orgs; select/create gate is for first-time / explicit create via `+`.
 
-Reference (AgencyOS / `agentos`, not a pixel clone):
+## Coverage (shipped in PR #27)
 
-- Auth gate → session; org create / switch updates **active `orgId`** on the session (`createOrganization` / `switchOrganization` in `packages/core/src/shell/lib/auth/auth-api.ts`)
-- Account / org admin UI: memberships + switch/create (`account-organization-section.tsx`), **Members** (`account-members-section.tsx`), fixed org roles (`155`), **permission groups** (`157` / `account-permission-groups-section.tsx`)
-- Prefer every authenticated user ending with an active Organization (AgencyOS `150` default-org / invite path) rather than an empty shell with per-page org dropdowns
+### Session / org gate
 
-## Scope
+- [x] After auth: if no remembered active org and memberships exist → **Select Organization** (search + list); if zero orgs → **Create Organization** (TanStack Form + Zod)
+- [x] Active `organizationId` passed through `SessionGate` → `ConsoleHostProvider` (not better-auth session / not organization plugin)
+- [x] Persist active org in **localStorage** keyed by ConsoleUser (`thatlad.console.activeOrganizationId:<userId>`); restore on login; clear on sign-out
+- [x] Sole membership auto-resolves when no stored id; create/select sets active and enters shell
+- [x] `openOrganizationPicker()` from top-bar `+` re-opens select/create without logout; Cancel returns to shell; Back from create returns to select
 
-1. **Session / org gate** ([`apps/console/src/auth/session-gate.tsx`](../../../apps/console/src/auth/session-gate.tsx) and siblings under `apps/console/src/auth/`):
-   - After session is present, if no active Organization → full-page **select existing membership** or **create Organization** (TanStack Form + Zod)
-   - Persist active Organization on the session (or host context + gateway) so the shell and platform calls share one org — not per-page `<select>` defaults
-   - Creating an org makes the creator an owner/admin Member and sets it active; selecting switches active org
-   - Optional chrome affordance later to switch org without leaving the shell (can reuse the same APIs); gate pages are the minimum
+### Top bar / chrome
 
-2. **Gateway / auth wiring** (as needed for active org):
-   - Switch-active-org (and ensure create returns/sets active org) analogous to AgencyOS `POST /orgs` + `POST /orgs/switch`
-   - Session or host payload exposes `organizationId` (+ role) to `ConsoleHostProvider` / PlatformClient
+- [x] Center: `thatlad > orgName` (3-col grid; true screen center)
+- [x] Org name opens popover: `InputGroup` search + `+`, list `max-height: 200px`; selecting remounts host (`key={organizationId}`)
+- [x] Shell `topBarCenter` slot threaded through `AppRouter` / `ShellRoot` / `TopBar`
 
-3. **Organizations extension** (`apps/console/extensions/organizations/`):
-   - Remove “All organizations” create/list as the primary page
-   - Default surface: **Members** for the **active** Organization (invite / OrgRole / remove — keep glossary)
-   - Add **Roles** view: document/edit assignment of fixed OrgRoles (`owner` | `admin` | `developer` today; do not invent Plane B WorkspaceRole here)
-   - Add **Permission groups** view: org-scoped named groups assignable to Members (schema + APIs if missing; UI can start CRUD/stubbed catalog and resolve later — mirror AgencyOS 157 intent, keep Plane A naming)
-   - Sidebar: Members / Roles / Permission groups (not “All organizations”)
+### Organizations extension
 
-4. **Downstream cleanup (minimal):**
-   - Projects / Modules / Database / Members stop inventing a local org picker when host already has active org (use active org; keep picker only if multi-org switch is not yet in chrome)
-   - Update [`.project/console-ia.md`](../../console-ia.md): Organizations = team admin for active org; create/select lives in session gate
+- [x] Primary page is **Members** for the active org (invite / OrgRole / remove); no “All organizations” create/list home
+- [x] Sidebar copy points at active org + top-bar switch
+- [ ] **Roles** dedicated view (beyond Members role dropdown) — follow-up
+- [ ] **Permission groups** schema / APIs / UI — follow-up
 
-## Out of scope
+### Downstream
 
-- Pixel-clone AgencyOS account settings chrome
-- Full AgencyOS SSO / invite-email / default-org-from-email-domain (document follow-ups; optional thin default-org-on-first-login if cheap)
+- [x] Projects / Modules / Database / Members use `useConsoleHost().organizationId` only (no per-page org `<select>`)
+- [x] Projects contributes `page` only (no sidebar)
+- [x] [`.project/console-ia.md`](../../console-ia.md) updated for active-org + gate placement
+- [x] Tailwind `@source` paths in `packages/ui` fixed so framework utilities scan correctly
+
+## Out of scope (unchanged)
+
+- better-auth **organization** plugin / `activeOrganizationId` on session token (Plane A orgs stay first-party domain + localStorage for now)
+- Pixel-clone AgencyOS account settings
+- Full SSO / invite-email / default-org-from-email-domain
 - Plane B Workspace / User / WorkspaceRole UI
 - Real Cloudflare deploy / tickets 21–23 feature UIs
 
 ## Done when
 
-- [x] Authenticated ConsoleUser without an active Organization sees create/select pages from the session gate — shell does not load until an org is active
-- [x] Create + select set active Organization for subsequent platform calls
-- [x] Organizations extension is Members for the active org (no primary “create org list” page); Roles / permission-groups views still follow-up
-- [x] Glossary preserved (Organization / Member / OrgRole; no “tenant” / Workspace misuse)
-- [x] `console-ia.md` updated; live UI QA in the PR
-- [x] Top-bar org combobox switches active org (remounts host with new `organizationId`); Projects/Modules/Database/Members use host org only
+- [x] Shell does not load without an active Organization (create/select or restored storage)
+- [x] Create + select + top-bar switch set active Organization for host/platform-scoped UI
+- [x] Organizations extension is Members for the active org (no primary create/list page)
+- [x] Glossary preserved; `console-ia.md` updated
+- [x] Top-bar switcher + Projects/Modules/Database/Members org-scoped
+- [ ] Roles + permission-groups surfaces (explicit follow-up; not blocking gate/host work)
 
 ## Verify
 
-- Sign in with zero orgs → create org → land in shell scoped to that org
-- Sign in with multiple memberships → select org → Organizations Members lists that org’s Members
-- Top bar: search/select Organization; Projects has no org dropdown
-- `bun run ci` green before PR
+- Sign in with remembered org → shell opens without picker
+- Sign in with zero orgs → create → shell scoped to that org
+- Top bar: search/select; `+` → select/create; Cancel → shell; Back from create → select
+- Projects/Modules/Database/Members: no org dropdown; data for active org only
+- `bun run ci` green (PR #27)
