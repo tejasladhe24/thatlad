@@ -1,6 +1,6 @@
 # 9 — Settings contributions
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
 **Depends on:** Phase 1 shell (no DB hard-dep); prefer after [1](../done/01-project-tickets-and-docs-index.md)
 
@@ -21,9 +21,9 @@ Ship the first `ui/settings.tsx` contribution(s) into the shell SettingsView hos
 
 ## Done when
 
-- [ ] Opening Settings shows at least one contributed panel
-- [ ] Contrib follows shell contribution conventions (meta + file path)
-- [ ] `pnpm typecheck` green
+- [x] Opening Settings shows at least one contributed panel
+- [x] Contrib follows shell contribution conventions (meta + file path)
+- [x] `pnpm typecheck` green
 
 ## Verify
 

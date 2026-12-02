@@ -1,0 +1,15 @@
+{
+  "name": "Preferences",
+  "description": "Appearance and account preferences",
+  "order": 90,
+  "activitySection": "secondary",
+  "contributions": {
+    "page": false,
+    "sidebar": false,
+    "rightSidebar": false,
+    "rightSheet": false,
+    "settings": true,
+    "topbar": false,
+    "status": false
+  }
+}
