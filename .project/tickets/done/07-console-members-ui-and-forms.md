@@ -1,6 +1,6 @@
 # 7 — Console Members UI + TanStack Form flows
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 2  
 **Depends on:** [6](./06-console-session-auth-gates.md)
 

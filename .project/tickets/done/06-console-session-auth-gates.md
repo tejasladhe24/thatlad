@@ -1,6 +1,6 @@
 # 6 — Console session / auth gates
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 2  
 **Depends on:** [5](./05-thatlad-auth-client.md)
 
