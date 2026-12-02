@@ -1,6 +1,6 @@
 # 13 — Extension contribution modules (drop file-path slots)
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 2  
 **Depends on:** Phase 1 shell; can run in parallel with [11](./11-vault-stub-connection-secrets.md) / [12](./12-console-byo-database-ux.md)
 
@@ -21,14 +21,14 @@ Replace file-path contribution discovery (`ui/page.tsx`, `ui/sidebar.tsx`, …) 
 - Runtime plugin install / marketplace
 - Inversify / Theia DI container
 - Migrating every console extension (see [14](./14-migrate-console-extensions-contribute-api.md))
-- New behavior contribs (commands) — see [15](../todo/15-shell-behavior-contributions.md)
+- New behavior contribs (commands) — see [15](./15-shell-behavior-contributions.md)
 
 ## Done when
 
-- [ ] Framework accepts an explicit module entry as the contribution contract
-- [ ] File presence under `ui/<slot>.*` is no longer required for a contribution to load
-- [ ] Shell hosts still render page / sidebar / settings / etc. from the registry
-- [ ] Docs/comments state in-app folders only (no publish model)
+- [x] Framework accepts an explicit module entry as the contribution contract
+- [x] File presence under `ui/<slot>.*` is no longer required for a contribution to load
+- [x] Shell hosts still render page / sidebar / settings / etc. from the registry
+- [x] Docs/comments state in-app folders only (no publish model)
 
 ## Verify
 

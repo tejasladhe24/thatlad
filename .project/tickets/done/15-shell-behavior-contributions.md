@@ -1,6 +1,6 @@
 # 15 — Shell behavior contributions (commands / actions)
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 2  
 **Depends on:** [13](./13-extension-contribution-modules.md); prefer after [14](./14-migrate-console-extensions-contribute-api.md)
 

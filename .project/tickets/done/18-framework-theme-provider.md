@@ -1,6 +1,6 @@
 # 18 — Framework ThemeProvider (shared app theming)
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 2  
 **Depends on:** none (shell already ships; can run anytime)
 
@@ -34,10 +34,10 @@ Behavior is shared: light / dark / system, `localStorage`, `prefers-color-scheme
 
 ## Done when
 
-- [ ] Single framework-owned `ThemeProvider` + `useTheme`
-- [ ] Console / portfolio / blog import from framework; no app-local `theme-provider.tsx`
-- [ ] Preferences (or equivalent) still toggles theme via `useTheme`
-- [ ] Apps can still set `defaultTheme` and `storageKey`
+- [x] Single framework-owned `ThemeProvider` + `useTheme`
+- [x] Console / portfolio / blog import from framework; no app-local `theme-provider.tsx`
+- [x] Preferences (or equivalent) still toggles theme via `useTheme`
+- [x] Apps can still set `defaultTheme` and `storageKey`
 
 ## Verify
 

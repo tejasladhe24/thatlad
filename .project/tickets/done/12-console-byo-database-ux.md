@@ -1,6 +1,6 @@
 # 12 — Console BYO-database UX
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 2  
 **Depends on:** [11](./11-vault-stub-connection-secrets.md)
 
@@ -22,9 +22,9 @@ Project-scoped BYO database register/list UI in the console (opaque vault refs; 
 
 ## Done when
 
-- [ ] From a Project, user can register and list BYO DB connections
-- [ ] Post-save UI does not echo plaintext connection strings
-- [ ] Glossary: Project-scoped; no “tenant” wording
+- [x] From a Project, user can register and list BYO DB connections
+- [x] Post-save UI does not echo plaintext connection strings
+- [x] Glossary: Project-scoped; no “tenant” wording
 
 ## Verify
 

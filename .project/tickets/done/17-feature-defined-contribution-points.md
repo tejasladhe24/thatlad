@@ -1,6 +1,6 @@
 # 17 — Feature-defined contribution points
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 2  
 **Depends on:** [13](./13-extension-contribution-modules.md), [14](./14-migrate-console-extensions-contribute-api.md)
 
