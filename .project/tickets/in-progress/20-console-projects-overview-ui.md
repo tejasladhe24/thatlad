@@ -1,6 +1,6 @@
 # 20 — Console Projects overview UI
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 3  
 **Depends on:** [19](./19-console-phase3-ia-nav.md)
 
