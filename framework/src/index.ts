@@ -7,7 +7,7 @@ export type {
   Project,
 } from "./client/platform-client"
 export { GatewayServer } from "./gateway/gateway-server"
-export { defineExtension, ExtensionScanner } from "./extensions"
+export { defineExtension } from "./extensions"
 export type {
   ContributeFn,
   ExtensionModule,
