@@ -21,7 +21,7 @@ From the repo root:
 
 ```bash
 cp .env.example .env.local   # once
-pnpm stack:up                # Compose (Postgres/Redis/MinIO) + migrate
+pnpm stack:up                # Compose (Postgres/Redis/RustFS) + migrate
 ```
 
 Or migrate only (stack already up):

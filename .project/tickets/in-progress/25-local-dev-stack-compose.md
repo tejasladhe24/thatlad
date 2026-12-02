@@ -13,9 +13,9 @@ Expand local Docker Compose beyond Postgres into a **base platform stack** that 
 1. **Compose services** (local-only; document ports + credentials in `.env.example` / README):
    - Keep existing **Postgres** (`pgvector`) + init scripts under `infra/postgres/`
    - Add **Redis** (cache / queues / short-lived session helpers for future modules)
-   - Add **MinIO** (or equivalent S3-compatible store) for `modules/storage`, `modules/drives`, and console Storage UI dogfood
+   - Add **RustFS** (`rustfs/rustfs`, S3-compatible MinIO drop-in) for `modules/storage`, `modules/drives`, and console Storage UI dogfood
    - Named volumes + healthchecks for every service `stack:up` waits on
-   - Optional: wire a default MinIO bucket via init/entrypoint if cheap
+   - Wire a default RustFS bucket via init container (`rustfs-init`)
 
 2. **Root scripts** in [`package.json`](../../../package.json) — rename surface from DB-only to full stack:
 
@@ -35,8 +35,8 @@ Expand local Docker Compose beyond Postgres into a **base platform stack** that 
    - Document that migrate needs `.env.local` (or exported) `CONSOLE_DATABASE_URL` / `APP_AUTH_DATABASE_URL`
 
 4. **Env / docs:**
-   - `.env.example`: Redis URL, MinIO endpoint / access key / secret / bucket placeholders
-   - Short “Local stack” section in root README (ports table: Postgres, Redis, MinIO API + console)
+   - `.env.example`: Redis URL, S3/RustFS endpoint / access key / secret / bucket placeholders
+   - Short “Local stack” section in root README (ports table: Postgres, Redis, RustFS API + console)
 
 ## Out of scope
 
@@ -52,12 +52,12 @@ Expand local Docker Compose beyond Postgres into a **base platform stack** that 
 | ------------------------------------------------ | ---------------------------------------------------------- |
 | auth / database / platform-db / deployments data | Postgres (existing)                                        |
 | future cache, rate limits, workflow/job backends | Redis                                                      |
-| storage / drives / console Storage               | MinIO (S3 API)                                             |
+| storage / drives / console Storage               | RustFS (S3 API)                                            |
 | vault                                            | Keep file stub for now (**11**); no new container required |
 
 ## Done when
 
-- [x] `docker compose` defines Postgres + Redis + MinIO with healthchecks and volumes
+- [x] `docker compose` defines Postgres + Redis + RustFS with healthchecks and volumes
 - [x] Root scripts are `stack:up|down|migrate|generate|seed` (no `db:*` remaining in `package.json`)
 - [x] `pnpm stack:up` brings containers up, waits for Postgres healthy, applies platform migrations successfully against a fresh volume (or documents reset steps)
 - [x] `.env.example` + README document URLs/ports for all stack services
@@ -67,5 +67,5 @@ Expand local Docker Compose beyond Postgres into a **base platform stack** that 
 
 - `pnpm stack:down && docker volume rm …` (or compose down -v) then `pnpm stack:up` → migrate applies; `psql` / drizzle shows console + app-auth tables
 - Redis: `redis-cli -h 127.0.0.1 ping` → `PONG`
-- MinIO: API port reachable; create/list bucket with documented credentials (mc or AWS CLI)
+- RustFS: API port reachable; create/list bucket with documented credentials (AWS CLI)
 - `rg 'db:(up|down|migrate|generate|seed)' package.json README.md .env.example` → no stale script names

@@ -55,9 +55,9 @@ Console primary surfaces and rail order: [../console-ia.md](../console-ia.md).
 22. Console Vault UI
 23. Console Storage UI
 24. Console org gate (create/select active Organization) + Organizations as team admin (Members / Roles / permission groups)
-25. Local dev stack — Compose Redis + MinIO; rename `db:*` → `stack:*`; `stack:up` migrates
+25. Local dev stack — Compose Redis + RustFS (S3); rename `db:*` → `stack:*`; `stack:up` migrates
 
-**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20` so Projects/Modules/Database use active org). **`25`** after **`2`** (parallel with console UI; prefer before Storage UI dogfood against real MinIO). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
+**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20` so Projects/Modules/Database use active org). **`25`** after **`2`** (parallel with console UI; prefer before Storage UI dogfood against RustFS/S3). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
 
 **Done:** **1**–**20**. **Open:** `in-progress/` — **24**, **25**. `todo/` — **21**–**23**.
 

@@ -49,7 +49,7 @@ nvm use
 corepack enable
 pnpm install
 cp .env.example .env.local   # once
-pnpm stack:up                # Postgres + Redis + MinIO, then migrate
+pnpm stack:up                # Postgres + Redis + RustFS, then migrate
 pnpm thatlad help
 pnpm typecheck
 ```
@@ -62,8 +62,8 @@ pnpm typecheck
 | -------- | ---------- | ----------------------------------------------- |
 | Postgres | `5432`     | pgvector; DBs created by `infra/postgres`       |
 | Redis    | `6379`     | cache / queues                                  |
-| MinIO    | `9000` API | S3-compatible; default bucket `thatlad`         |
-| MinIO UI | `9001`     | console; user/password `thatlad` / `thatladdev` |
+| RustFS   | `9000` API | S3-compatible (`rustfs/rustfs`); bucket `thatlad` |
+| RustFS UI | `9001`    | console; access/secret `thatlad` / `thatladdev` |
 
 ```bash
 pnpm stack:down      # stop containers
