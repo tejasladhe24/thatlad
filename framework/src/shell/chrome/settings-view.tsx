@@ -22,8 +22,11 @@ export function SettingsView(): ReactElement {
 
         {settingsExtensions.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            No extension has contributed{" "}
-            <code className="text-foreground">ui/settings.tsx</code> yet.
+            No extension has contributed settings yet. Register one with{" "}
+            <code className="text-foreground">
+              contribute(&quot;settings&quot;, …)
+            </code>{" "}
+            in <code className="text-foreground">module.ts</code>.
           </p>
         ) : (
           <ul className="flex flex-col gap-6">

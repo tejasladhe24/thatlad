@@ -2,10 +2,7 @@ import { useForm } from "@tanstack/react-form"
 import { useCallback, useEffect, useState, type ReactElement } from "react"
 import { z } from "zod"
 
-import {
-  usePlatformClient,
-  type OrganizationDto,
-} from "@thatlad/framework/client"
+import { usePlatformClient, type Organization } from "@thatlad/framework/client"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -29,7 +26,7 @@ import {
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
 
-import { formatFieldErrors, zodFieldErrors } from "./form-utils"
+import { formatFieldErrors, zodFieldErrors } from "../utils/form-utils"
 
 const createOrgSchema = z.object({
   name: z.string().trim().min(1, "Name is required"),
@@ -37,7 +34,7 @@ const createOrgSchema = z.object({
 
 export function OrganizationsList(): ReactElement {
   const platform = usePlatformClient()
-  const [items, setItems] = useState<OrganizationDto[]>([])
+  const [items, setItems] = useState<Organization[]>([])
   const [error, setError] = useState<string | null>(null)
 
   const refresh = useCallback(async () => {

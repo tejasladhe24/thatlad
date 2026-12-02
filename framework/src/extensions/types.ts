@@ -1,6 +1,6 @@
 import type { ComponentType } from "react"
 
-import type { ExtensionMeta, ExtensionRightSheetMeta } from "./meta-schema"
+import type { ExtensionRightSheetMeta } from "./meta-schema"
 import type { ExtensionViewName } from "./view-names"
 
 export type { ExtensionViewName } from "./view-names"
@@ -8,8 +8,8 @@ export type { ExtensionViewName } from "./view-names"
 export interface ExtensionRecord {
   id: string
   rootDir: string
-  meta: ExtensionMeta
-  viewPaths: Partial<Record<ExtensionViewName, string>>
+  /** Contribution entry (`module.ts` / `defineExtension`). */
+  modulePath: string
   apiHandlerPath: string | null
 }
 
@@ -18,10 +18,6 @@ export interface ExtensionViewProps {
 }
 
 export type ExtensionViewComponent = ComponentType<ExtensionViewProps>
-
-/** @deprecated Prefer ExtensionViewComponent — kept for older imports. */
-export type ExtensionPageComponent = ExtensionViewComponent
-export type ExtensionPageProps = ExtensionViewProps
 
 export interface ShellExtensionEntry {
   id: string

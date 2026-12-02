@@ -6,16 +6,7 @@ import {
   type Project,
 } from "@thatlad/auth"
 
-/** @deprecated Prefer `Organization` from `@thatlad/auth`. */
-export type OrganizationDto = Organization
-
-/** @deprecated Prefer `Project` from `@thatlad/auth`. */
-export type ProjectDto = Project
-
-/** @deprecated Prefer `OrganizationMember` from `@thatlad/auth`. */
-export type OrganizationMemberDto = OrganizationMember
-
-export type { OrganizationMember }
+export type { Organization, OrganizationMember, Project }
 
 export interface PlatformClientOptions {
   /** Relative or absolute platform API base (empty = same origin / Vite proxy). */
@@ -45,15 +36,15 @@ export class PlatformClient {
     })
   }
 
-  listOrganizations(): Promise<{ items: OrganizationDto[] }> {
+  listOrganizations(): Promise<{ items: Organization[] }> {
     return this.auth.listOrganizations()
   }
 
-  createOrganization(input: { name: string }): Promise<OrganizationDto> {
+  createOrganization(input: { name: string }): Promise<Organization> {
     return this.auth.createOrganization(input)
   }
 
-  listProjects(organizationId: string): Promise<{ items: ProjectDto[] }> {
+  listProjects(organizationId: string): Promise<{ items: Project[] }> {
     return this.auth.listProjects(organizationId)
   }
 
@@ -61,11 +52,11 @@ export class PlatformClient {
     organizationId: string
     name: string
     modules?: string[]
-  }): Promise<ProjectDto> {
+  }): Promise<Project> {
     return this.auth.createProject(input)
   }
 
-  setProjectModules(projectId: string, modules: string[]): Promise<ProjectDto> {
+  setProjectModules(projectId: string, modules: string[]): Promise<Project> {
     return this.auth.setProjectModules(projectId, modules)
   }
 

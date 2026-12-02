@@ -1,5 +1,4 @@
 export { mountShell, type MountShellOptions } from "./mount-shell"
-export { ShellApp, type ShellAppProps } from "./shell-app"
 export { ShellRoot, type ShellRootProps } from "./shell-root"
 export {
   ShellProvider,

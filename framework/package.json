@@ -24,6 +24,10 @@
       "types": "./dist/vite/index.d.ts",
       "default": "./src/vite/index.ts"
     },
+    "./extensions": {
+      "types": "./dist/extensions/index.d.ts",
+      "default": "./src/extensions/index.ts"
+    },
     "./client": {
       "types": "./dist/client/index.d.ts",
       "default": "./src/client/index.ts"

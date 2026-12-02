@@ -1,8 +1,8 @@
 # 13 — Extension contribution modules (drop file-path slots)
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
-**Depends on:** Phase 1 shell; can run in parallel with [11](../in-progress/11-vault-stub-connection-secrets.md) / [12](../in-progress/12-console-byo-database-ux.md)
+**Depends on:** Phase 1 shell; can run in parallel with [11](./11-vault-stub-connection-secrets.md) / [12](./12-console-byo-database-ux.md)
 
 ## Goal
 
@@ -21,7 +21,7 @@ Replace file-path contribution discovery (`ui/page.tsx`, `ui/sidebar.tsx`, …) 
 - Runtime plugin install / marketplace
 - Inversify / Theia DI container
 - Migrating every console extension (see [14](./14-migrate-console-extensions-contribute-api.md))
-- New behavior contribs (commands) — see [15](./15-shell-behavior-contributions.md)
+- New behavior contribs (commands) — see [15](../todo/15-shell-behavior-contributions.md)
 
 ## Done when
 

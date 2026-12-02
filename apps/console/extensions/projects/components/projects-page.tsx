@@ -4,8 +4,8 @@ import { z } from "zod"
 
 import {
   usePlatformClient,
-  type OrganizationDto,
-  type ProjectDto,
+  type Organization,
+  type Project,
 } from "@thatlad/framework/client"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
@@ -69,8 +69,8 @@ const selectClassName =
 
 export default function ProjectsPage(): ReactElement {
   const platform = usePlatformClient()
-  const [organizations, setOrganizations] = useState<OrganizationDto[]>([])
-  const [projects, setProjects] = useState<ProjectDto[]>([])
+  const [organizations, setOrganizations] = useState<Organization[]>([])
+  const [projects, setProjects] = useState<Project[]>([])
   const [error, setError] = useState<string | null>(null)
 
   const refreshProjects = useCallback(
