@@ -1,4 +1,4 @@
-import { SidebarIcon } from "@phosphor-icons/react"
+import { NoteIcon, SidebarIcon } from "@phosphor-icons/react"
 import { Button } from "@workspace/ui/components/button"
 import { Separator } from "@workspace/ui/components/separator"
 import type { ReactElement, ReactNode } from "react"
@@ -12,6 +12,7 @@ import {
   useActiveExtension,
   useShellContext,
   useShellState,
+  useSortedExtensions,
 } from "../shell-context"
 
 function activeViewLabel(
@@ -26,8 +27,11 @@ function activeViewLabel(
 
 export function TopBar({ endSlot }: { endSlot?: ReactNode }): ReactElement {
   const { store, title } = useShellContext()
-  const { sidebarOpen, activeViewId } = useShellState()
+  const { sidebarOpen, activeViewId, activeRightSheetId } = useShellState()
   const active = useActiveExtension()
+  const rightSheets = useSortedExtensions().filter(
+    (extension) => extension.views["right-sheet"]
+  )
 
   return (
     <header
@@ -63,6 +67,29 @@ export function TopBar({ endSlot }: { endSlot?: ReactNode }): ReactElement {
       </div>
 
       <div data-slot="top-bar-end" className="flex items-center gap-1">
+        {rightSheets.map((extension) => {
+          const label = extension.rightSheetMeta?.label ?? extension.name
+          const pressed = activeRightSheetId === extension.id
+          return (
+            <Button
+              key={extension.id}
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="size-8 text-muted-foreground"
+              aria-label={label}
+              aria-pressed={pressed}
+              data-slot="topbar-right-sheet-trigger"
+              data-extension-id={extension.id}
+              onClick={() => {
+                if (pressed) store.closeRightSheet()
+                else store.openRightSheet(extension.id)
+              }}
+            >
+              <NoteIcon className="size-4" />
+            </Button>
+          )
+        })}
         {endSlot}
       </div>
     </header>

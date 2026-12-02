@@ -1,3 +1,4 @@
+/** Overlay host for `views["right-sheet"]` via `activeRightSheetId` — not the docked right sidebar. */
 import {
   Sheet,
   SheetContent,

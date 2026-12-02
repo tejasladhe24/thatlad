@@ -1,6 +1,6 @@
 # 8 — Shell right-sheet triggers
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 2  
 **Depends on:** Phase 1 shell (no DB hard-dep); prefer after [1](../done/01-project-tickets-and-docs-index.md)
 
