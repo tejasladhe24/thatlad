@@ -47,6 +47,8 @@ Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) alrea
 
 ### Phase 3 (open) — console IA/UI → then real deploy
 
+Console primary surfaces and rail order: [../console-ia.md](../console-ia.md).
+
 19. Console Phase 3 IA / primary navigation (Projects, Deployments, Vault, Storage)
 20. Console Projects overview UI
 21. Console Deployments UI
@@ -55,6 +57,6 @@ Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) alrea
 
 **Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
 
-**Done:** **1**–**18**. **Open:** `in-progress/` — empty. `todo/` — **19**–**23**.
+**Done:** **1**–**18**. **Open:** `in-progress/` — **19**. `todo/` — **20**–**23**.
 
 **Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles.

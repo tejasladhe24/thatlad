@@ -2,6 +2,9 @@ import {
   CubeIcon,
   DatabaseIcon,
   FolderIcon,
+  HardDrivesIcon,
+  LockIcon,
+  RocketIcon,
   SquaresFourIcon,
   type Icon,
 } from "@phosphor-icons/react"
@@ -11,6 +14,9 @@ const ICON_MAP: Record<string, Icon> = {
   Cube: CubeIcon,
   Database: DatabaseIcon,
   Folder: FolderIcon,
+  HardDrives: HardDrivesIcon,
+  Lock: LockIcon,
+  Rocket: RocketIcon,
   SquaresFour: SquaresFourIcon,
 }
 

@@ -9,7 +9,7 @@ export default defineExtension(
   {
     name: "Modules",
     description: "Enable auth, database, deployments on a Project",
-    order: 30,
+    order: 60,
     icon: "SquaresFour",
     activitySection: "primary",
     rightSheet: {

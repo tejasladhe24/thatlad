@@ -7,7 +7,7 @@ export default defineExtension(
   {
     name: "Organizations",
     description: "Create and browse console Organizations",
-    order: 10,
+    order: 50,
     icon: "Cube",
     activitySection: "primary",
   },

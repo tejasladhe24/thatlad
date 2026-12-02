@@ -4,15 +4,15 @@ Unified development and deployment framework + console for building modern web a
 
 ## Structure
 
-| Path               | Role                                                    |
-| ------------------ | ------------------------------------------------------- |
-| `apps/console`     | Vercel-like console (Organizations, Projects, modules)  |
-| `apps/portfolio`   | Personal portfolio site                                 |
-| `apps/blog`        | Blog / SEO                                              |
-| `framework`        | `@thatlad/framework` + `thatlad` CLI                    |
-| `modules/*/server` | Platform modules (Controller → Manager → Service → DAO) |
-| `packages/*`       | Typed clients (`@thatlad/auth`, …) and shared libs      |
-| `projects/*`       | Apps built on the stack (dogfood: `model-router`)       |
+| Path               | Role                                                                       |
+| ------------------ | -------------------------------------------------------------------------- |
+| `apps/console`     | Vercel-like console (Projects, Deployments, Vault, Storage + Orgs/modules) |
+| `apps/portfolio`   | Personal portfolio site                                                    |
+| `apps/blog`        | Blog / SEO                                                                 |
+| `framework`        | `@thatlad/framework` + `thatlad` CLI                                       |
+| `modules/*/server` | Platform modules (Controller → Manager → Service → DAO)                    |
+| `packages/*`       | Typed clients (`@thatlad/auth`, …) and shared libs                         |
+| `projects/*`       | Apps built on the stack (dogfood: `model-router`)                          |
 
 ## Glossary
 
@@ -38,7 +38,7 @@ OCI image + adapters: **Cloudflare → AWS ECS → GCP Cloud Run** (Kubernetes o
 
 **Phase 2 (done):** platform Postgres persistence, console session (better-auth Plane A), Members + Workspace APIs/UI, BYO database + vault stub, contribution-module extension model.
 
-**Phase 3 (current):** console IA/UI for Projects, Deployments, Vault, Storage (Vercel-like control-plane surfaces) **before** real Cloudflare adapter / `thatlad build`. Tracked in [`.project/tickets/`](./.project/tickets/README.md) — not Linear. Integration lands on **`dev`** via PRs ([git workflow](./.agents/skills/thatlad-git-workflow/SKILL.md)).
+**Phase 3 (current):** console IA/UI for Projects, Deployments, Vault, Storage (Vercel-like control-plane surfaces) **before** real Cloudflare adapter / `thatlad build`. IA map: [`.project/console-ia.md`](./.project/console-ia.md). Tracked in [`.project/tickets/`](./.project/tickets/README.md) — not Linear. Integration lands on **`dev`** via PRs ([git workflow](./.agents/skills/thatlad-git-workflow/SKILL.md)).
 
 ## Quick start
 
