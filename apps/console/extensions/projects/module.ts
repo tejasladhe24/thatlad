@@ -7,7 +7,7 @@ import ProjectsSidebar from "./components/projects-sidebar"
 export default defineExtension(
   {
     name: "Projects",
-    description: "Create Projects under an Organization",
+    description: "Org-scoped Projects overview and create",
     order: 10,
     icon: "Folder",
     activitySection: "primary",
