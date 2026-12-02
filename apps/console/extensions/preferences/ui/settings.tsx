@@ -18,9 +18,7 @@ function isTheme(value: string | undefined): value is Theme {
   return value === "dark" || value === "light" || value === "system"
 }
 
-export default function PreferencesSettings(_props: {
-  extensionId: string
-}) {
+export default function PreferencesSettings(_props: { extensionId: string }) {
   const { theme, setTheme } = useTheme()
   const { consoleUserId, email } = useConsoleHost()
 
@@ -31,7 +29,9 @@ export default function PreferencesSettings(_props: {
           <h3 className="text-sm font-medium">Appearance</h3>
           <p className="text-xs text-muted-foreground">
             Choose light, dark, or follow the system preference. Press{" "}
-            <kbd className="rounded-sm border px-1 font-mono text-[10px]">d</kbd>{" "}
+            <kbd className="rounded-sm border px-1 font-mono text-[10px]">
+              d
+            </kbd>{" "}
             to toggle light and dark.
           </p>
         </div>
