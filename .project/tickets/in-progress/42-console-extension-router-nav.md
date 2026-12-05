@@ -1,8 +1,8 @@
 # 42 — Console extensions: drop view stores; navigate with the Shell router
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 3  
-**Depends on:** [40](../in-progress/40-console-permission-groups.md) (Organization already uses `/ext/organization/{section}/{entry}` + `useParams` / `useNavigate`; shell route `ext/$extensionId/{-$section}/{-$entry}`)
+**Depends on:** [40](../done/40-console-permission-groups.md) (Organization already uses `/ext/organization/{section}/{entry}` + `useParams` / `useNavigate`; shell route `ext/$extensionId/{-$section}/{-$entry}`)
 
 ## Goal
 
@@ -33,17 +33,17 @@ No other extension currently ships a Organizations-style external view store. Th
 
 ### Extension pages + sidebars
 
-| Extension    | `module.ts` id / folder                 | Sidebar contributed?        | Multi-page / nav today                                                        | Router?                       | Action                                                                                                                       |
-| ------------ | --------------------------------------- | --------------------------- | ----------------------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Organization | `id: "organization"` / `organizations/` | Yes                         | Members, Permission groups, group editor                                      | **Yes** (`section` / `entry`) | Reference — leave as pattern                                                                                                 |
-| Projects     | folder `projects`                       | **No** (file exists unused) | `projects-sidebar.tsx` has static “Projects” + disabled “Environments (soon)” | No                            | Delete unused sidebar **or** contribute + wire real routes when Environments lives under Projects; do not keep dead nav      |
-| Database     | folder `database`                       | Yes                         | Single always-pressed “Connections” button (not a real route)                 | No                            | Either drop the faux nav control or make `/ext/database/connections` (and future sections) real routes driven by `useParams` |
-| Modules      | folder `modules`                        | Yes                         | Badges only — no page switch                                                  | N/A                           | Keep as chrome; no view store                                                                                                |
-| Deployments  | folder `deployments`                    | No                          | Single page + local filter state                                              | N/A                           | No view store; filters stay local (or search params in a later ticket)                                                       |
-| Environments | folder `environments`                   | No                          | Single page + dialogs                                                         | N/A                           | No view store                                                                                                                |
-| Vault        | folder `vault`                          | No                          | Single page + dialogs / filters                                               | N/A                           | No view store                                                                                                                |
-| Storage      | folder `storage`                        | No                          | Single page + dialog                                                          | N/A                           | No view store (`stub-stores.ts` is data stub, not UI nav)                                                                    |
-| Preferences  | folder `preferences`                    | Settings contrib only       | N/A                                                                           | N/A                           | Out of scope                                                                                                                 |
+| Extension    | `module.ts` id / folder                 | Sidebar contributed?  | Multi-page / nav today                                      | Router?                       | Action                                                                   |
+| ------------ | --------------------------------------- | --------------------- | ----------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------ |
+| Organization | `id: "organization"` / `organizations/` | Yes                   | Members, Permission groups, group editor                    | **Yes** (`section` / `entry`) | Reference — leave as pattern                                             |
+| Projects     | folder `projects`                       | **No**                | Single page only; unused `projects-sidebar.tsx` **deleted** | No                            | Done — do not restore dead nav                                           |
+| Database     | folder `database`                       | Yes                   | Helper chrome only (faux “Connections” button removed)      | No                            | Done — add `/ext/database/<section>` only when a real second page exists |
+| Modules      | folder `modules`                        | Yes                   | Badges only — no page switch                                | N/A                           | Keep as chrome; no view store                                            |
+| Deployments  | folder `deployments`                    | No                    | Single page + local filter state                            | N/A                           | No view store; filters stay local (or search params in a later ticket)   |
+| Environments | folder `environments`                   | No                    | Single page + dialogs                                       | N/A                           | No view store                                                            |
+| Vault        | folder `vault`                          | No                    | Single page + dialogs / filters                             | N/A                           | No view store                                                            |
+| Storage      | folder `storage`                        | No                    | Single page + dialog                                        | N/A                           | No view store (`stub-stores.ts` is data stub, not UI nav)                |
+| Preferences  | folder `preferences`                    | Settings contrib only | N/A                                                         | N/A                           | Out of scope                                                             |
 
 ### Local `useState` that is **not** a view store (out of scope)
 
@@ -81,11 +81,11 @@ Optional follow-up (separate ticket if needed): URL search params for filters / 
 
 ## Done when
 
-- [ ] Audit items above addressed (Projects sidebar + Database sidebar)
-- [ ] No module-level view stores under `apps/console/extensions`
-- [ ] Organization remains the reference for multi-page extensions
-- [ ] PR notes the pattern for future sidebars
-- [ ] `bun run ci` green
+- [x] Audit items above addressed (Projects sidebar + Database sidebar)
+- [x] No module-level view stores under `apps/console/extensions`
+- [x] Organization remains the reference for multi-page extensions
+- [x] PR notes the pattern for future sidebars
+- [x] `bun run ci` green
 
 ## Verify
 
