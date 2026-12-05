@@ -7,8 +7,10 @@ import {
 } from "react"
 
 import { DatabaseClient } from "@thatlad/database"
+import { EnvironmentsClient } from "@thatlad/environments"
 import {
   DatabaseClientProvider,
+  EnvironmentsClientProvider,
   PlatformClient,
   PlatformClientProvider,
   VaultClientProvider,
@@ -42,7 +44,7 @@ export interface ConsoleHostProviderProps {
 
 /**
  * Console composition root for in-process extensions.
- * Wires PlatformClient + DatabaseClient + Plane A console identity —
+ * Wires PlatformClient + Database/Environments/Vault clients + Plane A identity —
  * extensions use hooks, not app `src/` imports.
  */
 export function ConsoleHostProvider({
@@ -61,6 +63,10 @@ export function ConsoleHostProvider({
   )
   const databaseClient = useMemo(
     () => new DatabaseClient({ platformUrl: platformBaseUrl }),
+    [platformBaseUrl]
+  )
+  const environmentsClient = useMemo(
+    () => new EnvironmentsClient({ platformUrl: platformBaseUrl }),
     [platformBaseUrl]
   )
   const vaultClient = useMemo(
@@ -90,9 +96,11 @@ export function ConsoleHostProvider({
     <ConsoleHostContext.Provider value={value}>
       <PlatformClientProvider client={client}>
         <DatabaseClientProvider client={databaseClient}>
-          <VaultClientProvider client={vaultClient}>
-            {children}
-          </VaultClientProvider>
+          <EnvironmentsClientProvider client={environmentsClient}>
+            <VaultClientProvider client={vaultClient}>
+              {children}
+            </VaultClientProvider>
+          </EnvironmentsClientProvider>
         </DatabaseClientProvider>
       </PlatformClientProvider>
     </ConsoleHostContext.Provider>

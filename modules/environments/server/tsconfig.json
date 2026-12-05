@@ -1,0 +1,16 @@
+{
+  "extends": "@tooling/typescript-config/module-server.json",
+  "compilerOptions": {
+    "composite": true,
+    "emitDeclarationOnly": true,
+    "noEmit": false,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "references": [{ "path": "../../../packages/platform-db" }],
+  "include": ["src"]
+}

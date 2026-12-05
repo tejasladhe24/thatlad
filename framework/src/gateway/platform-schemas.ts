@@ -39,20 +39,38 @@ export const registerConnectionBodySchema = z.object({
   engine: z.literal("postgres").optional(),
 })
 
-const vaultEnvironmentSchema = z.enum(["production", "preview", "development"])
+/** Environment ids from the Environments extension (not a fixed enum). */
+const vaultEnvironmentIdSchema = z.string().trim().min(1)
 
 export const createVaultEntryBodySchema = z.object({
   organizationId: z.string().trim().min(1),
   projectId: z.string().trim().min(1),
   name: z.string().trim().min(1),
-  environments: z.array(vaultEnvironmentSchema).min(1),
+  environments: z.array(vaultEnvironmentIdSchema).min(1),
   value: z.string().min(VAULT_SECRET_MIN_LENGTH),
 })
 
 export const updateVaultEntryBodySchema = z.object({
   name: z.string().trim().min(1).optional(),
-  environments: z.array(vaultEnvironmentSchema).min(1).optional(),
+  environments: z.array(vaultEnvironmentIdSchema).min(1).optional(),
   value: z.string().min(VAULT_SECRET_MIN_LENGTH).optional(),
+})
+
+export const createEnvironmentBodySchema = z.object({
+  organizationId: z.string().trim().min(1),
+  name: z.string().trim().min(1),
+  slug: z.string().trim().min(1).optional(),
+  branch: z.string().trim().min(1),
+})
+
+export const updateEnvironmentBodySchema = z.object({
+  name: z.string().trim().min(1).optional(),
+  slug: z.string().trim().min(1).optional(),
+  branch: z.string().trim().min(1).optional(),
+})
+
+export const seedEnvironmentsBodySchema = z.object({
+  organizationId: z.string().trim().min(1),
 })
 
 const vaultBackendIdSchema = z.enum([

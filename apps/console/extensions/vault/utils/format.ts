@@ -1,9 +1,11 @@
-import type { VaultEnvironment } from "../types"
+import type { ProjectEnvironment } from "@thatlad/environments"
 
-export const ENVIRONMENT_LABEL: Record<VaultEnvironment, string> = {
-  production: "Production",
-  preview: "Preview",
-  development: "Development",
+export function environmentLabel(
+  environmentId: string,
+  byId: Map<string, ProjectEnvironment>
+): string {
+  const match = byId.get(environmentId)
+  return match?.name ?? environmentId
 }
 
 export function formatVaultUpdatedAt(iso: string): string {

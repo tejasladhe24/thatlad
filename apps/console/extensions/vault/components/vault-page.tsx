@@ -6,7 +6,9 @@ import {
   type ReactElement,
 } from "react"
 
+import type { ProjectEnvironment } from "@thatlad/environments"
 import {
+  useEnvironmentsClient,
   usePlatformClient,
   useVaultClient,
   type Project,
@@ -38,6 +40,7 @@ import { VaultFilters } from "./vault-filters"
 export default function VaultPage(): ReactElement {
   const platform = usePlatformClient()
   const vault = useVaultClient()
+  const environmentsClient = useEnvironmentsClient()
   const { organizationId } = useConsoleHost()
 
   const [filters, setFilters] = useState<VaultFilterState>(
@@ -46,6 +49,7 @@ export default function VaultPage(): ReactElement {
   const [projects, setProjects] = useState<Project[]>([])
   const [entries, setEntries] = useState<VaultEntry[]>([])
   const [projectVaults, setProjectVaults] = useState<ProjectVault[]>([])
+  const [environments, setEnvironments] = useState<ProjectEnvironment[]>([])
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -77,20 +81,30 @@ export default function VaultPage(): ReactElement {
     }
 
     try {
-      const [entryResult, vaultResult] = await Promise.all([
+      const [entryResult, vaultResult, environmentResult] = await Promise.all([
         vault.listEntries({ organizationId }),
         vault.listProjectVaults({ organizationId }),
+        environmentsClient.listByOrganization(organizationId),
       ])
       setEntries(entryResult.items)
       setProjectVaults(vaultResult.items)
+      setEnvironments(environmentResult.items)
+      const knownEnvIds = new Set(
+        environmentResult.items.map((item) => item.id)
+      )
+      setFilters((current) => ({
+        ...current,
+        environments: current.environments.filter((id) => knownEnvIds.has(id)),
+      }))
     } catch (err) {
       setEntries([])
       setProjectVaults([])
+      setEnvironments([])
       setError(err instanceof Error ? err.message : "Failed to load vault")
     } finally {
       setLoading(false)
     }
-  }, [organizationId, platform, vault])
+  }, [organizationId, platform, vault, environmentsClient])
 
   useEffect(() => {
     let cancelled = false
@@ -110,6 +124,14 @@ export default function VaultPage(): ReactElement {
     }
     return map
   }, [projectVaults])
+
+  const environmentsById = useMemo(() => {
+    const map = new Map<string, ProjectEnvironment>()
+    for (const item of environments) {
+      map.set(item.id, item)
+    }
+    return map
+  }, [environments])
 
   const groups = useMemo(
     () => buildProjectGroups(entries, projects, vaultsByProjectId, filters),
@@ -155,6 +177,7 @@ export default function VaultPage(): ReactElement {
         <VaultFilters
           filters={filters}
           projects={projects}
+          environments={environments}
           onFiltersChange={setFilters}
         />
 
@@ -183,6 +206,7 @@ export default function VaultPage(): ReactElement {
         ) : (
           <VaultEntryList
             groups={visibleGroups}
+            environmentsById={environmentsById}
             onCreateVault={setCreateVaultProjectId}
             onMigrateVault={setMigrateVaultProjectId}
             onAddEntry={setCreateEntryProjectId}

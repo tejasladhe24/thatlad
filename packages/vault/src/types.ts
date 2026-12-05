@@ -1,6 +1,7 @@
 import type { VaultBackendId } from "./backends/types"
 
-export type VaultEnvironment = "production" | "preview" | "development"
+/** Environment record id from the Environments extension. */
+export type VaultEnvironmentId = string
 
 /** Metadata-only vault entry — never includes plaintext value. */
 export interface VaultEntry {
@@ -8,7 +9,8 @@ export interface VaultEntry {
   organizationId: string
   projectId: string
   name: string
-  environments: VaultEnvironment[]
+  /** Environment ids (not hardcoded production|preview|development). */
+  environments: VaultEnvironmentId[]
   /** Opaque vault reference — never the raw value */
   vaultRef: string
   /** Last up to 4 chars for masked UI — never the full value */
@@ -41,7 +43,7 @@ export interface CreateVaultEntryInput {
   organizationId: string
   projectId: string
   name: string
-  environments: VaultEnvironment[]
+  environments: VaultEnvironmentId[]
   /** One-time plaintext — vaulted server-side; never echoed on list/get */
   value: string
 }
@@ -49,7 +51,7 @@ export interface CreateVaultEntryInput {
 export interface UpdateVaultEntryInput {
   id: string
   name?: string
-  environments?: VaultEnvironment[]
+  environments?: VaultEnvironmentId[]
   /** Optional value rotation — vaulted; never echoed */
   value?: string
 }

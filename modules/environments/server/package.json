@@ -1,0 +1,27 @@
+{
+  "name": "@thatlad/module-environments",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "pnpm run build:types",
+    "build:types": "tsc -b && node ../../../tooling/typescript-config/rewrite-dts-aliases.mjs .",
+    "typecheck": "pnpm --filter @thatlad/platform-db build:types && pnpm run build:types"
+  },
+  "dependencies": {
+    "@thatlad/platform-db": "workspace:*",
+    "drizzle-orm": "^0.45.1"
+  },
+  "devDependencies": {
+    "@tooling/typescript-config": "workspace:*",
+    "@types/node": "^24",
+    "typescript": "~6.0.2"
+  }
+}

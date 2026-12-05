@@ -3,7 +3,6 @@ import type { ProjectVault } from "@thatlad/vault"
 
 import type {
   VaultEntry,
-  VaultEnvironment,
   VaultFilterState,
   VaultProjectGroup,
   VaultSort,
@@ -83,12 +82,6 @@ export function filterAndSortEntries(
     return sort === "updated_asc" ? aTime - bTime : bTime - aTime
   })
 }
-
-export const ALL_ENVIRONMENTS: VaultEnvironment[] = [
-  "production",
-  "preview",
-  "development",
-]
 
 export const SORT_OPTIONS: { value: VaultSort; label: string }[] = [
   { value: "updated_desc", label: "Updated (newest)" },

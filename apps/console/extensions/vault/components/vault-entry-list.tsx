@@ -36,11 +36,13 @@ import {
   TableRow,
 } from "@workspace/ui/components/table"
 
+import type { ProjectEnvironment } from "@thatlad/environments"
+
 import type { VaultEntry, VaultProjectGroup, VaultSort } from "../types"
 import { BACKEND_LABEL, isReadyBackend } from "../utils/backend-labels"
 import { filterAndSortEntries, SORT_OPTIONS } from "../utils/filter-entries"
 import {
-  ENVIRONMENT_LABEL,
+  environmentLabel,
   formatVaultUpdatedAt,
   formatVaultValueMask,
 } from "../utils/format"
@@ -52,6 +54,7 @@ import {
 
 type VaultEntryListProps = {
   groups: VaultProjectGroup[]
+  environmentsById: Map<string, ProjectEnvironment>
   onCreateVault: (projectId: string) => void
   onMigrateVault: (projectId: string) => void
   onAddEntry: (projectId: string) => void
@@ -60,6 +63,7 @@ type VaultEntryListProps = {
 
 export function VaultEntryList({
   groups,
+  environmentsById,
   onCreateVault,
   onMigrateVault,
   onAddEntry,
@@ -71,6 +75,7 @@ export function VaultEntryList({
         <VaultProjectTable
           key={group.projectId}
           group={group}
+          environmentsById={environmentsById}
           onCreateVault={onCreateVault}
           onMigrateVault={onMigrateVault}
           onAddEntry={onAddEntry}
@@ -83,6 +88,7 @@ export function VaultEntryList({
 
 type VaultProjectTableProps = {
   group: VaultProjectGroup
+  environmentsById: Map<string, ProjectEnvironment>
   onCreateVault: (projectId: string) => void
   onMigrateVault: (projectId: string) => void
   onAddEntry: (projectId: string) => void
@@ -91,6 +97,7 @@ type VaultProjectTableProps = {
 
 function VaultProjectTable({
   group,
+  environmentsById,
   onCreateVault,
   onMigrateVault,
   onAddEntry,
@@ -283,7 +290,7 @@ function VaultProjectTable({
                   <div className="flex flex-wrap gap-1">
                     {entry.environments.map((env) => (
                       <Badge key={env} variant="outline">
-                        {ENVIRONMENT_LABEL[env]}
+                        {environmentLabel(env, environmentsById)}
                       </Badge>
                     ))}
                   </div>

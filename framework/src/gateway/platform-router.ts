@@ -4,16 +4,20 @@ import type {
   JsonResult,
 } from "@thatlad/module-auth"
 import type { DatabaseController } from "@thatlad/module-database"
+import type { EnvironmentController } from "@thatlad/module-environments"
 import type { VaultController } from "@thatlad/module-vault"
 
 import {
   addMembershipBodySchema,
+  createEnvironmentBodySchema,
   createProjectVaultBodySchema,
   createVaultEntryBodySchema,
   createWorkspaceBodySchema,
   inviteMemberBodySchema,
   migrateProjectVaultBodySchema,
   registerConnectionBodySchema,
+  seedEnvironmentsBodySchema,
+  updateEnvironmentBodySchema,
   updateMemberRoleBodySchema,
   updateMembershipRoleBodySchema,
   updateVaultEntryBodySchema,
@@ -42,7 +46,8 @@ export class PlatformRouter {
   constructor(
     private readonly authController: AuthController,
     private readonly databaseController: DatabaseController,
-    private readonly vaultController: VaultController
+    private readonly vaultController: VaultController,
+    private readonly environmentController: EnvironmentController
   ) {}
 
   async handle(
@@ -70,6 +75,13 @@ export class PlatformRouter {
 
     const connectionResponse = await this.handleConnections(method, pathname)
     if (connectionResponse) return connectionResponse
+
+    const environmentResponse = await this.handleEnvironments(
+      req,
+      method,
+      pathname
+    )
+    if (environmentResponse) return environmentResponse
 
     const vaultResponse = await this.handleVault(req, method, pathname)
     if (vaultResponse) return vaultResponse
@@ -118,16 +130,40 @@ export class PlatformRouter {
     }
     if (method === "POST" && orgProjectsMatch) {
       const body = await readJson(req)
+      const created = await this.authController.createProject({
+        organizationId: orgProjectsMatch[1],
+        name: typeof body.name === "string" ? body.name : undefined,
+        modules: Array.isArray(body.modules)
+          ? body.modules.filter(
+              (item): item is string => typeof item === "string"
+            )
+          : undefined,
+      })
+      if (created.status === 201) {
+        const projectId =
+          typeof created.body.id === "string" ? created.body.id : null
+        const organizationId =
+          typeof created.body.organizationId === "string"
+            ? created.body.organizationId
+            : orgProjectsMatch[1]!
+        if (projectId) {
+          await this.environmentController.seedDefaults({
+            organizationId,
+            projectId,
+          })
+        }
+      }
+      return jsonResponse(created)
+    }
+
+    const orgEnvironmentsMatch = pathname.match(
+      /^\/api\/platform\/organizations\/([^/]+)\/environments$/
+    )
+    if (method === "GET" && orgEnvironmentsMatch) {
       return jsonResponse(
-        await this.authController.createProject({
-          organizationId: orgProjectsMatch[1],
-          name: typeof body.name === "string" ? body.name : undefined,
-          modules: Array.isArray(body.modules)
-            ? body.modules.filter(
-                (item): item is string => typeof item === "string"
-              )
-            : undefined,
-        })
+        await this.environmentController.listByOrganization(
+          orgEnvironmentsMatch[1]!
+        )
       )
     }
 
@@ -238,6 +274,80 @@ export class PlatformRouter {
       )
     }
 
+    const projectEnvSeedMatch = pathname.match(
+      /^\/api\/platform\/projects\/([^/]+)\/environments\/seed-defaults$/
+    )
+    if (method === "POST" && projectEnvSeedMatch) {
+      const body = await readJson(req)
+      const parsed = seedEnvironmentsBodySchema.safeParse(body)
+      if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
+      return jsonResponse(
+        await this.environmentController.seedDefaults({
+          organizationId: parsed.data.organizationId,
+          projectId: projectEnvSeedMatch[1]!,
+        })
+      )
+    }
+
+    const projectEnvironmentsMatch = pathname.match(
+      /^\/api\/platform\/projects\/([^/]+)\/environments$/
+    )
+    if (method === "GET" && projectEnvironmentsMatch) {
+      return jsonResponse(
+        await this.environmentController.listByProject(
+          projectEnvironmentsMatch[1]!
+        )
+      )
+    }
+    if (method === "POST" && projectEnvironmentsMatch) {
+      const body = await readJson(req)
+      const parsed = createEnvironmentBodySchema.safeParse(body)
+      if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
+      return jsonResponse(
+        await this.environmentController.createEnvironment({
+          organizationId: parsed.data.organizationId,
+          projectId: projectEnvironmentsMatch[1]!,
+          name: parsed.data.name,
+          slug: parsed.data.slug,
+          branch: parsed.data.branch,
+        })
+      )
+    }
+
+    return null
+  }
+
+  private async handleEnvironments(
+    req: Request,
+    method: string,
+    pathname: string
+  ): Promise<Response | null> {
+    const environmentMatch = pathname.match(
+      /^\/api\/platform\/environments\/([^/]+)$/
+    )
+    if (!environmentMatch) return null
+
+    if (method === "GET") {
+      return jsonResponse(
+        await this.environmentController.getEnvironment(environmentMatch[1]!)
+      )
+    }
+    if (method === "PATCH") {
+      const body = await readJson(req)
+      const parsed = updateEnvironmentBodySchema.safeParse(body)
+      if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
+      return jsonResponse(
+        await this.environmentController.updateEnvironment(
+          environmentMatch[1]!,
+          parsed.data
+        )
+      )
+    }
+    if (method === "DELETE") {
+      return jsonResponse(
+        await this.environmentController.deleteEnvironment(environmentMatch[1]!)
+      )
+    }
     return null
   }
 

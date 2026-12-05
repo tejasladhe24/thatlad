@@ -3,6 +3,7 @@ import { FileProjectVaultDao } from "./dao/file-project-vault-dao"
 import { FileSecretVault } from "./dao/file-secret-vault"
 import { FileVaultEntryDao } from "./dao/file-vault-entry-dao"
 import { VaultManager } from "./manager/vault-manager"
+import type { IEnvironmentValidator } from "./ports/environment-validator"
 import { ProjectVaultService } from "./service/project-vault-service"
 import { SecretBackendFactory } from "./service/secret-backend-factory"
 import { VaultEntryService } from "./service/vault-entry-service"
@@ -22,6 +23,8 @@ export interface CreateVaultModuleDeps {
    * Gateway may fall back to `BETTER_AUTH_SECRET` for local-dev only.
    */
   masterKey: string
+  /** Validates Vault entry environment ids against Environments records. */
+  environmentValidator: IEnvironmentValidator
   /**
    * Absolute or cwd-relative path for vault entry metadata.
    * Defaults to a sibling `vault-entries-stub.json` next to `storePath`.
@@ -73,6 +76,6 @@ export function createVaultModule(deps: CreateVaultModuleDeps): VaultModule {
     backendResolver
   )
   const manager = new VaultManager(vaultEntryService, projectVaultService)
-  const controller = new VaultController(manager)
+  const controller = new VaultController(manager, deps.environmentValidator)
   return { secretVault, controller, manager }
 }

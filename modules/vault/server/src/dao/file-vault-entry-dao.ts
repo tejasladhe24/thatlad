@@ -4,7 +4,7 @@ import path from "node:path"
 import type {
   IVaultEntryDao,
   VaultEntryRecord,
-  VaultEnvironment,
+  VaultEnvironmentId,
 } from "../ports/vault-entry-dao"
 
 type StoredEntry = {
@@ -12,7 +12,7 @@ type StoredEntry = {
   organizationId: string
   projectId: string
   name: string
-  environments: VaultEnvironment[]
+  environments: VaultEnvironmentId[]
   vaultRef: string
   valueSuffix: string
   updatedAt: string

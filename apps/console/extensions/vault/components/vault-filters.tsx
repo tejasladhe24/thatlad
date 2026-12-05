@@ -1,5 +1,6 @@
 import type { ReactElement } from "react"
 
+import type { ProjectEnvironment } from "@thatlad/environments"
 import type { Project } from "@thatlad/framework/client"
 import {
   Combobox,
@@ -14,12 +15,10 @@ import {
   useComboboxAnchor,
 } from "@workspace/ui/components/combobox"
 
-import type { VaultEnvironment, VaultFilterState } from "../types"
-import { ENVIRONMENT_LABEL } from "../utils/format"
-import { ALL_ENVIRONMENTS } from "../utils/filter-entries"
+import type { VaultFilterState } from "../types"
 
 type EnvironmentOption = {
-  value: VaultEnvironment
+  value: string
   label: string
 }
 
@@ -31,12 +30,14 @@ type ProjectOption = {
 type VaultFiltersProps = {
   filters: VaultFilterState
   projects: Project[]
+  environments: ProjectEnvironment[]
   onFiltersChange: (next: VaultFilterState) => void
 }
 
 export function VaultFilters({
   filters,
   projects,
+  environments,
   onFiltersChange,
 }: VaultFiltersProps): ReactElement {
   const projectAnchor = useComboboxAnchor()
@@ -46,12 +47,12 @@ export function VaultFilters({
     onFiltersChange({ ...filters, ...partial })
   }
 
-  const environmentItems: EnvironmentOption[] = ALL_ENVIRONMENTS.map(
-    (value) => ({
-      value,
-      label: ENVIRONMENT_LABEL[value],
-    })
-  )
+  const environmentItems: EnvironmentOption[] = [...environments]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((item) => ({
+      value: item.id,
+      label: item.name,
+    }))
 
   const projectItems: ProjectOption[] = [...projects]
     .sort((a, b) => a.name.localeCompare(b.name))
@@ -148,6 +149,7 @@ export function VaultFilters({
                 : "Add environment…"
             }
             aria-label="Filter by environment"
+            disabled={environmentItems.length === 0}
           />
         </ComboboxChips>
         <ComboboxContent anchor={environmentAnchor} className="w-56">
