@@ -7,7 +7,18 @@ import { useEnvironmentsClient, type Project } from "@thatlad/framework/client"
 import { useVaultClient } from "@thatlad/framework/client"
 import { VAULT_SECRET_MIN_LENGTH } from "@thatlad/vault"
 import { Button } from "@workspace/ui/components/button"
-import { Checkbox } from "@workspace/ui/components/checkbox"
+import {
+  Combobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxValue,
+  useComboboxAnchor,
+} from "@workspace/ui/components/combobox"
 import {
   Dialog,
   DialogContent,
@@ -34,6 +45,11 @@ import {
 const selectClassName =
   "h-8 w-full min-w-0 rounded-none border border-input bg-transparent px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50"
 
+type EnvironmentOption = {
+  value: string
+  label: string
+}
+
 type CreateVaultEntryDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -53,6 +69,7 @@ export function CreateVaultEntryDialog({
 }: CreateVaultEntryDialogProps): ReactElement {
   const vault = useVaultClient()
   const environmentsClient = useEnvironmentsClient()
+  const environmentAnchor = useComboboxAnchor()
   const [projectEnvironments, setProjectEnvironments] = useState<
     ProjectEnvironment[]
   >([])
@@ -151,10 +168,10 @@ export function CreateVaultEntryDialog({
     }
   }, [open, selectedProjectId, environmentsClient, form, onError])
 
-  const environmentOptions = useMemo(
+  const environmentItems: EnvironmentOption[] = useMemo(
     () =>
       projectEnvironments.map((item) => ({
-        id: item.id,
+        value: item.id,
         label: item.name,
       })),
     [projectEnvironments]
@@ -253,6 +270,9 @@ export function CreateVaultEntryDialog({
                   field.state.meta,
                   form.state.submissionAttempts
                 )
+                const selected = environmentItems.filter((item) =>
+                  field.state.value.includes(item.value)
+                )
                 return (
                   <Field data-invalid={isInvalid || undefined}>
                     <FieldLabel>Environments</FieldLabel>
@@ -260,38 +280,64 @@ export function CreateVaultEntryDialog({
                       <p className="text-sm text-muted-foreground">
                         Loading environments…
                       </p>
-                    ) : environmentOptions.length === 0 ? (
+                    ) : environmentItems.length === 0 ? (
                       <p className="text-sm text-muted-foreground">
                         No environments for this Project yet. Add them under
                         Environments first.
                       </p>
                     ) : (
-                      <div className="flex flex-col gap-2">
-                        {environmentOptions.map((env) => {
-                          const checked = field.state.value.includes(env.id)
-                          return (
-                            <label
-                              key={env.id}
-                              className="flex items-center gap-2 text-sm"
-                            >
-                              <Checkbox
-                                checked={checked}
-                                onCheckedChange={(next) => {
-                                  const on = Boolean(next)
-                                  field.handleChange(
-                                    on
-                                      ? [...field.state.value, env.id]
-                                      : field.state.value.filter(
-                                          (item) => item !== env.id
-                                        )
-                                  )
-                                }}
-                              />
-                              {env.label}
-                            </label>
+                      <Combobox
+                        multiple
+                        items={environmentItems}
+                        value={selected}
+                        onValueChange={(next) => {
+                          field.handleChange(
+                            Array.isArray(next)
+                              ? next.map((item) => item.value)
+                              : []
                           )
-                        })}
-                      </div>
+                        }}
+                        itemToStringLabel={(item) => item.label}
+                        itemToStringValue={(item) => item.value}
+                        isItemEqualToValue={(a, b) => a.value === b.value}
+                      >
+                        <ComboboxChips
+                          ref={environmentAnchor}
+                          className="w-full min-w-0"
+                        >
+                          <ComboboxValue>
+                            {(values: EnvironmentOption[]) =>
+                              values.map((item) => (
+                                <ComboboxChip key={item.value}>
+                                  {item.label}
+                                </ComboboxChip>
+                              ))
+                            }
+                          </ComboboxValue>
+                          <ComboboxChipsInput
+                            placeholder={
+                              selected.length === 0
+                                ? "Select environments…"
+                                : "Add environment…"
+                            }
+                            aria-label="Environments"
+                            onBlur={field.handleBlur}
+                          />
+                        </ComboboxChips>
+                        <ComboboxContent
+                          anchor={environmentAnchor}
+                          className="w-56"
+                        >
+                          <ComboboxEmpty>No environments found</ComboboxEmpty>
+                          <ComboboxList>
+                            {(item: EnvironmentOption) => (
+                              <ComboboxItem key={item.value} value={item}>
+                                {item.label}
+                              </ComboboxItem>
+                            )}
+                          </ComboboxList>
+                        </ComboboxContent>
+                      </Combobox>
                     )}
                     {isInvalid ? (
                       <FieldError>
@@ -360,7 +406,7 @@ export function CreateVaultEntryDialog({
                   disabled={
                     Boolean(isSubmitting) ||
                     projects.length === 0 ||
-                    environmentOptions.length === 0
+                    environmentItems.length === 0
                   }
                 >
                   Add entry
