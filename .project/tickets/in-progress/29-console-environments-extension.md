@@ -1,6 +1,6 @@
 # 29 — Console Environments extension (branch mapping)
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 3  
 **Depends on:** [19](../done/19-console-phase3-ia-nav.md); prefer after [20](../done/20-console-projects-overview-ui.md) / [21](../done/21-console-deployments-ui.md) / [22](../done/22-console-vault-ui.md) so Deployments + Vault can consume the mapping
 

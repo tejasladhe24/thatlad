@@ -15,6 +15,11 @@ export {
   type DatabaseClientProviderProps,
 } from "./database-client-context"
 export {
+  EnvironmentsClientProvider,
+  useEnvironmentsClient,
+  type EnvironmentsClientProviderProps,
+} from "./environments-client-context"
+export {
   VaultClientProvider,
   useVaultClient,
   type VaultClientProviderProps,

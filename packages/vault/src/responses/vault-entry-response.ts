@@ -1,6 +1,6 @@
-import type { VaultEntry, VaultEnvironment } from "../types"
+import type { VaultEntry, VaultEnvironmentId } from "../types"
 
-function isEnvironmentList(value: unknown): value is VaultEnvironment[] {
+function isEnvironmentList(value: unknown): value is VaultEnvironmentId[] {
   return (
     Array.isArray(value) &&
     value.length > 0 &&
@@ -18,7 +18,7 @@ export class VaultEntryResponse implements VaultEntry {
     readonly organizationId: string,
     readonly projectId: string,
     readonly name: string,
-    readonly environments: VaultEnvironment[],
+    readonly environments: VaultEnvironmentId[],
     readonly vaultRef: string,
     readonly valueSuffix: string,
     readonly updatedAt: string

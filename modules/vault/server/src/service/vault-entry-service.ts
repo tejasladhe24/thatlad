@@ -3,7 +3,7 @@ import type { ISecretBackendResolver } from "../ports/secret-backend-resolver"
 import type {
   IVaultEntryDao,
   VaultEntryRecord,
-  VaultEnvironment,
+  VaultEnvironmentId,
 } from "../ports/vault-entry-dao"
 import { createVaultEntryId } from "../utils/entry-id"
 import { vaultValueSuffix } from "../utils/value-suffix"
@@ -26,7 +26,7 @@ export interface CreateVaultEntryInput {
   organizationId: string
   projectId: string
   name: string
-  environments: VaultEnvironment[]
+  environments: VaultEnvironmentId[]
   /** One-time plaintext — vaulted; never returned from list/get/update. */
   value: string
 }
@@ -34,7 +34,7 @@ export interface CreateVaultEntryInput {
 export interface UpdateVaultEntryInput {
   id: string
   name?: string
-  environments?: VaultEnvironment[]
+  environments?: VaultEnvironmentId[]
   /** Optional value rotation — vaulted; never returned. */
   value?: string
 }

@@ -4,6 +4,7 @@ export {
   organizationMembers,
   organizations,
   orgRoleEnum,
+  projectEnvironments,
   projectModules,
   projects,
 } from "./console"

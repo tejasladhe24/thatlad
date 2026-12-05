@@ -17,6 +17,7 @@ See tickets [19](./tickets/in-progress/19-console-phase3-ia-nav.md)–[23](./tic
 | --------------- | ------------- | ----: | --------- | ------------------------------------------------------------------------------------------ |
 | `projects`      | Projects      |    10 | primary   | Org-scoped Project directory (UI in ticket 20)                                             |
 | `deployments`   | Deployments   |    20 | primary   | Deploy list surface (UI in ticket 21; stub until then)                                     |
+| `environments`  | Environments  |    25 | primary   | Named envs ↔ exact git branch (source of truth for Vault / Deployments)                    |
 | `vault`         | Vault         |    30 | primary   | Secrets/config handles — never plaintext after save (UI in ticket 22; stub until then)     |
 | `storage`       | Storage       |    40 | primary   | Storage directory (UI in ticket 23; stub until then)                                       |
 | `organizations` | Organizations |    50 | primary   | Team admin for **active** Organization (Members / OrgRoles); create/select is session gate |

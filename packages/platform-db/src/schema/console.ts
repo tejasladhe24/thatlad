@@ -118,3 +118,37 @@ export const deployments = pgTable("deployments", {
     .notNull()
     .defaultNow(),
 })
+
+/** Named Project environments mapped to an exact git branch. */
+export const projectEnvironments = pgTable(
+  "project_environments",
+  {
+    id: text("id").primaryKey(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organizations.id),
+    projectId: text("project_id")
+      .notNull()
+      .references(() => projects.id),
+    name: text("name").notNull(),
+    slug: text("slug").notNull(),
+    /** Exact git branch name (no patterns). */
+    branch: text("branch").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("project_environments_project_slug_uidx").on(
+      table.projectId,
+      table.slug
+    ),
+    uniqueIndex("project_environments_project_branch_uidx").on(
+      table.projectId,
+      table.branch
+    ),
+  ]
+)

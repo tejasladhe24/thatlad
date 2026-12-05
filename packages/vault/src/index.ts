@@ -10,7 +10,7 @@ export type {
   UpdateVaultEntryInput,
   VaultClientOptions,
   VaultEntry,
-  VaultEnvironment,
+  VaultEnvironmentId,
 } from "./types"
 
 /** Prefer `@thatlad/vault/backends` in server composition roots (keeps the HTTP client browser-safe). */

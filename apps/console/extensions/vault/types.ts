@@ -1,12 +1,16 @@
-import type { ProjectVault, VaultEntry, VaultEnvironment } from "@thatlad/vault"
+import type {
+  ProjectVault,
+  VaultEntry,
+  VaultEnvironmentId,
+} from "@thatlad/vault"
 
-export type { ProjectVault, VaultEntry, VaultEnvironment }
+export type { ProjectVault, VaultEntry, VaultEnvironmentId }
 
 export type VaultSort = "updated_desc" | "updated_asc" | "name_asc"
 
 export type VaultFilterState = {
-  /** Empty = all environments. */
-  environments: VaultEnvironment[]
+  /** Empty = all environments (environment ids). */
+  environments: VaultEnvironmentId[]
   /** Empty = all projects. */
   projectIds: string[]
 }

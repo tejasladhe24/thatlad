@@ -10,6 +10,7 @@ import {
   type IConsoleSessionResolver,
 } from "@thatlad/module-auth"
 import { createDatabaseModule } from "@thatlad/module-database"
+import { createEnvironmentsModule } from "@thatlad/module-environments"
 import { createVaultModule } from "@thatlad/module-vault"
 import {
   createAppAuthDb,
@@ -79,7 +80,7 @@ function corsHeaders(origin: string | null): Record<string, string> {
   return {
     "access-control-allow-origin": allowed,
     "access-control-allow-credentials": "true",
-    "access-control-allow-methods": "GET,POST,PUT,DELETE,OPTIONS",
+    "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
     "access-control-allow-headers": "content-type,authorization,cookie",
     vary: "Origin",
   }
@@ -112,10 +113,12 @@ export class GatewayServer {
         "http://localhost:5173",
       ],
     })
+    const environments = createEnvironmentsModule({ consoleDb })
     const vault = createVaultModule({
       storePath:
         process.env.VAULT_STUB_PATH?.trim() || ".thatlad/vault-stub.json",
       masterKey: process.env.VAULT_MASTER_KEY?.trim() || betterAuthSecret,
+      environmentValidator: environments.validator,
     })
     const database = createDatabaseModule({
       consoleDb,
@@ -124,7 +127,8 @@ export class GatewayServer {
     const platformRouter = new PlatformRouter(
       auth.controller,
       database.controller,
-      vault.controller
+      vault.controller,
+      environments.controller
     )
 
     const server = createServer((req, res) => {

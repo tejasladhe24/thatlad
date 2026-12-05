@@ -19,9 +19,11 @@
     { "path": "../packages/platform-db" },
     { "path": "../packages/auth" },
     { "path": "../packages/database" },
+    { "path": "../packages/environments" },
     { "path": "../packages/vault" },
     { "path": "../modules/auth/server" },
     { "path": "../modules/database/server" },
+    { "path": "../modules/environments/server" },
     { "path": "../modules/vault/server" }
   ],
   "include": ["src"]

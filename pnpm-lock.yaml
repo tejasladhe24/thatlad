@@ -297,6 +297,9 @@ importers:
       '@thatlad/database':
         specifier: workspace:*
         version: link:../../packages/database
+      '@thatlad/environments':
+        specifier: workspace:*
+        version: link:../../packages/environments
       '@thatlad/framework':
         specifier: workspace:*
         version: link:../../framework
@@ -437,12 +440,18 @@ importers:
       '@thatlad/database':
         specifier: workspace:*
         version: link:../packages/database
+      '@thatlad/environments':
+        specifier: workspace:*
+        version: link:../packages/environments
       '@thatlad/module-auth':
         specifier: workspace:*
         version: link:../modules/auth/server
       '@thatlad/module-database':
         specifier: workspace:*
         version: link:../modules/database/server
+      '@thatlad/module-environments':
+        specifier: workspace:*
+        version: link:../modules/environments/server
       '@thatlad/module-vault':
         specifier: workspace:*
         version: link:../modules/vault/server
@@ -555,6 +564,25 @@ importers:
         specifier: ~6.0.2
         version: 6.0.3
 
+  modules/environments/server:
+    dependencies:
+      '@thatlad/platform-db':
+        specifier: workspace:*
+        version: link:../../../packages/platform-db
+      drizzle-orm:
+        specifier: ^0.45.1
+        version: 0.45.4(kysely@0.29.9)(postgres@4.2.0)
+    devDependencies:
+      '@tooling/typescript-config':
+        specifier: workspace:*
+        version: link:../../../tooling/typescript-config
+      '@types/node':
+        specifier: ^24
+        version: 24.19.2
+      typescript:
+        specifier: ~6.0.2
+        version: 6.0.3
+
   modules/vault/server:
     dependencies:
       '@thatlad/vault':
@@ -607,6 +635,15 @@ importers:
         version: 6.0.3
 
   packages/deployments:
+    devDependencies:
+      '@tooling/typescript-config':
+        specifier: workspace:*
+        version: link:../../tooling/typescript-config
+      typescript:
+        specifier: ~6.0.2
+        version: 6.0.3
+
+  packages/environments:
     devDependencies:
       '@tooling/typescript-config':
         specifier: workspace:*

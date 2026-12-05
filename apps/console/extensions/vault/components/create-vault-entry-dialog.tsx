@@ -1,8 +1,9 @@
 import { useForm } from "@tanstack/react-form"
-import { useEffect, type ReactElement } from "react"
+import { useEffect, useMemo, useState, type ReactElement } from "react"
 import { z } from "zod"
 
-import type { Project } from "@thatlad/framework/client"
+import type { ProjectEnvironment } from "@thatlad/environments"
+import { useEnvironmentsClient, type Project } from "@thatlad/framework/client"
 import { useVaultClient } from "@thatlad/framework/client"
 import { VAULT_SECRET_MIN_LENGTH } from "@thatlad/vault"
 import { Button } from "@workspace/ui/components/button"
@@ -24,28 +25,11 @@ import {
 import { Input } from "@workspace/ui/components/input"
 import { Textarea } from "@workspace/ui/components/textarea"
 
-import type { VaultEnvironment } from "../types"
-import { ENVIRONMENT_LABEL } from "../utils/format"
-import { ALL_ENVIRONMENTS } from "../utils/filter-entries"
 import {
   formatFieldErrors,
   isFieldInvalid,
   zodFieldErrors,
 } from "../utils/form-utils"
-
-const createVaultEntrySchema = z.object({
-  projectId: z.string().trim().min(1, "Project is required"),
-  name: z.string().trim().min(1, "Name is required"),
-  environments: z
-    .array(z.enum(["production", "preview", "development"]))
-    .min(1, "Select at least one environment"),
-  value: z
-    .string()
-    .min(
-      VAULT_SECRET_MIN_LENGTH,
-      `Value must be at least ${VAULT_SECRET_MIN_LENGTH} characters`
-    ),
-})
 
 const selectClassName =
   "h-8 w-full min-w-0 rounded-none border border-input bg-transparent px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50"
@@ -68,17 +52,35 @@ export function CreateVaultEntryDialog({
   onError,
 }: CreateVaultEntryDialogProps): ReactElement {
   const vault = useVaultClient()
+  const environmentsClient = useEnvironmentsClient()
+  const [projectEnvironments, setProjectEnvironments] = useState<
+    ProjectEnvironment[]
+  >([])
+  const [loadingEnvironments, setLoadingEnvironments] = useState(false)
 
   const form = useForm({
     defaultValues: {
       projectId: projects[0]?.id ?? "",
       name: "",
-      environments: ["production"] as VaultEnvironment[],
+      environments: [] as string[],
       value: "",
     },
     validators: {
       onSubmit: ({ value }) => {
-        const result = createVaultEntrySchema.safeParse(value)
+        const schema = z.object({
+          projectId: z.string().trim().min(1, "Project is required"),
+          name: z.string().trim().min(1, "Name is required"),
+          environments: z
+            .array(z.string().trim().min(1))
+            .min(1, "Select at least one environment"),
+          value: z
+            .string()
+            .min(
+              VAULT_SECRET_MIN_LENGTH,
+              `Value must be at least ${VAULT_SECRET_MIN_LENGTH} characters`
+            ),
+        })
+        const result = schema.safeParse(value)
         if (result.success) return undefined
         return { fields: zodFieldErrors(result.error.issues) }
       },
@@ -105,13 +107,58 @@ export function CreateVaultEntryDialog({
     },
   })
 
+  const selectedProjectId = form.state.values.projectId
+
   useEffect(() => {
     if (!open) {
       form.reset()
+      setProjectEnvironments([])
       return
     }
     form.setFieldValue("projectId", projects[0]?.id ?? "")
+    form.setFieldValue("environments", [])
   }, [open, form, projects])
+
+  useEffect(() => {
+    if (!open || !selectedProjectId) {
+      setProjectEnvironments([])
+      return
+    }
+    let cancelled = false
+    setLoadingEnvironments(true)
+    void (async () => {
+      try {
+        const result = await environmentsClient.listByProject(selectedProjectId)
+        if (cancelled) return
+        const sorted = [...result.items].sort((a, b) =>
+          a.name.localeCompare(b.name)
+        )
+        setProjectEnvironments(sorted)
+        form.setFieldValue("environments", sorted[0] ? [sorted[0].id] : [])
+      } catch (err) {
+        if (!cancelled) {
+          setProjectEnvironments([])
+          onError(
+            err instanceof Error ? err.message : "Failed to load environments"
+          )
+        }
+      } finally {
+        if (!cancelled) setLoadingEnvironments(false)
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [open, selectedProjectId, environmentsClient, form, onError])
+
+  const environmentOptions = useMemo(
+    () =>
+      projectEnvironments.map((item) => ({
+        id: item.id,
+        label: item.name,
+      })),
+    [projectEnvironments]
+  )
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -209,32 +256,43 @@ export function CreateVaultEntryDialog({
                 return (
                   <Field data-invalid={isInvalid || undefined}>
                     <FieldLabel>Environments</FieldLabel>
-                    <div className="flex flex-col gap-2">
-                      {ALL_ENVIRONMENTS.map((env) => {
-                        const checked = field.state.value.includes(env)
-                        return (
-                          <label
-                            key={env}
-                            className="flex items-center gap-2 text-sm"
-                          >
-                            <Checkbox
-                              checked={checked}
-                              onCheckedChange={(next) => {
-                                const on = Boolean(next)
-                                field.handleChange(
-                                  on
-                                    ? [...field.state.value, env]
-                                    : field.state.value.filter(
-                                        (item) => item !== env
-                                      )
-                                )
-                              }}
-                            />
-                            {ENVIRONMENT_LABEL[env]}
-                          </label>
-                        )
-                      })}
-                    </div>
+                    {loadingEnvironments ? (
+                      <p className="text-sm text-muted-foreground">
+                        Loading environments…
+                      </p>
+                    ) : environmentOptions.length === 0 ? (
+                      <p className="text-sm text-muted-foreground">
+                        No environments for this Project yet. Add them under
+                        Environments first.
+                      </p>
+                    ) : (
+                      <div className="flex flex-col gap-2">
+                        {environmentOptions.map((env) => {
+                          const checked = field.state.value.includes(env.id)
+                          return (
+                            <label
+                              key={env.id}
+                              className="flex items-center gap-2 text-sm"
+                            >
+                              <Checkbox
+                                checked={checked}
+                                onCheckedChange={(next) => {
+                                  const on = Boolean(next)
+                                  field.handleChange(
+                                    on
+                                      ? [...field.state.value, env.id]
+                                      : field.state.value.filter(
+                                          (item) => item !== env.id
+                                        )
+                                  )
+                                }}
+                              />
+                              {env.label}
+                            </label>
+                          )
+                        })}
+                      </div>
+                    )}
                     {isInvalid ? (
                       <FieldError>
                         {formatFieldErrors(field.state.meta.errors)}
@@ -299,7 +357,11 @@ export function CreateVaultEntryDialog({
               {(isSubmitting) => (
                 <Button
                   type="submit"
-                  disabled={Boolean(isSubmitting) || projects.length === 0}
+                  disabled={
+                    Boolean(isSubmitting) ||
+                    projects.length === 0 ||
+                    environmentOptions.length === 0
+                  }
                 >
                   Add entry
                 </Button>

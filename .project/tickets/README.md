@@ -25,7 +25,7 @@ Work items live in status folders. **Do them in numeric order** (filename prefix
 
 Agents must never promote tickets to `done/` themselves.
 
-## Order (1 → 36) — Phase 2 done; Phase 3 console IA/UI + Cloud links + vault; Phase 4 docs
+## Order (1 → 37) — Phase 2 done; Phase 3 console IA/UI + Cloud links + git hosting + vault; Phase 4 docs
 
 Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) already shipped. Phase 2 tickets **1**–**18** are in `done/`. Phase 3 starts at **19** (console surfaces before real deploy).
 
@@ -50,7 +50,7 @@ Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) alrea
 17. Feature-defined contribution points
 18. Framework ThemeProvider (shared app theming)
 
-### Phase 3 — console IA/UI → Cloud links → vault backends → real deploy
+### Phase 3 — console IA/UI → Cloud links → git hosting → vault backends → real deploy
 
 Console primary surfaces and rail order: [../console-ia.md](../console-ia.md).
 
@@ -59,6 +59,13 @@ Console primary surfaces and rail order: [../console-ia.md](../console-ia.md).
 <!-- prettier-ignore -->
 23. Console Storage UI
 29. Console Environments extension (create env + git branch mapping for Deployments / Vault)
+
+### Git hosting (repos / branches — not Cloud links)
+
+Git hosts are **not** covered by Cloud link providers. Organization **Git hosting link** (first provider: **GitHub**) backs Environments branch pickers and later Deployments. GitLab / other hosts are follow-on.
+
+<!-- prettier-ignore -->
+37. Console Git hosting links (Organization; GitHub first) + Project↔repo bind — `todo/37-console-github-git-hosting.md`
 
 ### Cloud link + vault backends
 
@@ -82,8 +89,8 @@ Customer-owned cloud via Organization **Cloud link** (first provider: **Cloudfla
 32. Framework docs app (`apps/docs`) — thatlad-as-framework documentation site
 33. Project docs view (`/docs`) — Mintlify-like docs UI inside a Project app
 
-**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20`). **Local stack `25`** after **`2`**. **`29` after `19`**. **`31` after `22`**. Cloud link: **`34` → `35`**; then unblock **`26`** then **`27`/`28`**; **`36`** after **`34`** (prefer after **`26`** so a replacement path exists). Phase 4: **`32`** then prefer **`33`**. Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
+**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20`). **Local stack `25`** after **`2`**. **`29` after `19`**. **`31` after `22`**. Git hosting: **`37` after `29`** (GitHub first; parallel to Cloud link track). Cloud link: **`34` → `35`**; then unblock **`26`** then **`27`/`28`**; **`36`** after **`34`** (prefer after **`26`** so a replacement path exists). Phase 4: **`32`** then prefer **`33`**. Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
 
-**Done:** **1**–**22**, **24**, **25** (local stack), **31**. **Open:** `in-progress/` — empty. `todo/` — **23**, **29**, **32**–**36**. `blocked/` — **26**, **27**, **28**. `canceled/` — vault-file **25**, HashiCorp **30**.
+**Done:** **1**–**22**, **24**, **25** (local stack), **31**. **Open:** `in-progress/` — **23**, **29**. `todo/` — **32**–**37**. `blocked/` — **26**, **27**, **28**. `canceled/` — vault-file **25**, HashiCorp **30**.
 
-**Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles; Deployments branch→env classification consuming Environments after **29** (Vault dynamic env selection is **in** ticket **29**); one-click stack migrate across Cloud links.
+**Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles; Deployments branch→env classification consuming Environments after **29** / **37**; GitLab (and other) Git hosting backends after **37**; one-click stack migrate across Cloud links.

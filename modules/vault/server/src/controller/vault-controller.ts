@@ -14,9 +14,10 @@ import type {
   ProjectVaultBackendConfig,
   ProjectVaultRecord,
 } from "../ports/project-vault-dao"
+import type { IEnvironmentValidator } from "../ports/environment-validator"
 import type {
   VaultEntryRecord,
-  VaultEnvironment,
+  VaultEnvironmentId,
 } from "../ports/vault-entry-dao"
 import {
   ProjectVaultAlreadyExistsError,
@@ -27,12 +28,6 @@ import {
   VaultBackendNotReadyError,
   VaultProjectRequiredError,
 } from "../service/vault-entry-service"
-
-const ENVIRONMENTS: readonly VaultEnvironment[] = [
-  "production",
-  "preview",
-  "development",
-]
 
 const SENSITIVE_CONFIG_KEYS = new Set([
   "masterKey",
@@ -79,17 +74,14 @@ function toVaultResponse(item: ProjectVaultRecord): ProjectVaultResponse {
   })
 }
 
-function isEnvironment(value: unknown): value is VaultEnvironment {
-  return (
-    typeof value === "string" &&
-    (ENVIRONMENTS as readonly string[]).includes(value)
-  )
-}
-
-function parseEnvironments(value: unknown): VaultEnvironment[] | null {
+function parseEnvironments(value: unknown): VaultEnvironmentId[] | null {
   if (!Array.isArray(value) || value.length === 0) return null
-  if (!value.every(isEnvironment)) return null
-  return value
+  if (
+    !value.every((item) => typeof item === "string" && item.trim().length > 0)
+  ) {
+    return null
+  }
+  return value.map((item) => (item as string).trim())
 }
 
 function parseBackendConfig(
@@ -103,7 +95,10 @@ function parseBackendConfig(
 }
 
 export class VaultController {
-  constructor(private readonly vaultManager: VaultManager) {}
+  constructor(
+    private readonly vaultManager: VaultManager,
+    private readonly environmentValidator: IEnvironmentValidator
+  ) {}
 
   async listEntries(query: {
     organizationId?: string
@@ -145,9 +140,10 @@ export class VaultController {
   }): Promise<VaultHttpResult> {
     const environments = parseEnvironments(input.environments)
     const value = input.value?.trim() ?? ""
+    const projectId = input.projectId?.trim() ?? ""
     if (
       !input.organizationId?.trim() ||
-      !input.projectId?.trim() ||
+      !projectId ||
       !input.name?.trim() ||
       value.length < VAULT_SECRET_MIN_LENGTH ||
       !environments
@@ -155,10 +151,19 @@ export class VaultController {
       return VaultHttpResult.badRequest(VAULT_ERROR_CODES.INVALID_INPUT)
     }
 
+    const environmentsValid =
+      await this.environmentValidator.areValidForProject(
+        projectId,
+        environments
+      )
+    if (!environmentsValid) {
+      return VaultHttpResult.badRequest(VAULT_ERROR_CODES.UNKNOWN_ENVIRONMENT)
+    }
+
     try {
       const item = await this.vaultManager.createEntry({
         organizationId: input.organizationId.trim(),
-        projectId: input.projectId.trim(),
+        projectId,
         name: input.name.trim(),
         environments,
         value,
@@ -187,7 +192,7 @@ export class VaultController {
       value?: string
     }
   ): Promise<VaultHttpResult> {
-    let environments: VaultEnvironment[] | undefined
+    let environments: VaultEnvironmentId[] | undefined
     if (input.environments !== undefined) {
       const parsed = parseEnvironments(input.environments)
       if (!parsed) {
@@ -207,6 +212,23 @@ export class VaultController {
     }
 
     try {
+      if (environments) {
+        const existing = await this.vaultManager.getEntry(entryId)
+        if (!existing) {
+          return VaultHttpResult.notFound(VAULT_ERROR_CODES.ENTRY_NOT_FOUND)
+        }
+        const environmentsValid =
+          await this.environmentValidator.areValidForProject(
+            existing.projectId,
+            environments
+          )
+        if (!environmentsValid) {
+          return VaultHttpResult.badRequest(
+            VAULT_ERROR_CODES.UNKNOWN_ENVIRONMENT
+          )
+        }
+      }
+
       const item = await this.vaultManager.updateEntry({
         id: entryId,
         name: input.name,

@@ -15,6 +15,13 @@
       "when": 1796166873657,
       "tag": "0001_silly_avengers",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796260000000,
+      "tag": "0002_project_environments",
+      "breakpoints": true
     }
   ]
 }
