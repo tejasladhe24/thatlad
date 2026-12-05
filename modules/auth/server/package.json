@@ -13,7 +13,8 @@
   "scripts": {
     "build": "pnpm run build:types",
     "build:types": "tsc -b && node ../../../tooling/typescript-config/rewrite-dts-aliases.mjs .",
-    "typecheck": "pnpm --filter @thatlad/config build:types && pnpm --filter @thatlad/platform-db build:types && pnpm run build:types"
+    "typecheck": "pnpm --filter @thatlad/config build:types && pnpm --filter @thatlad/platform-db build:types && pnpm run build:types",
+    "db:seed": "tsx scripts/seed-console-users.ts"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.29",

@@ -20,9 +20,14 @@ Runtime helpers: `createConsoleDb` / `createAppAuthDb`, plus `loadPlatformEnv` /
 From the repo root:
 
 ```bash
-pnpm db:up
 cp .env.example .env.local   # once
-pnpm db:migrate
+pnpm stack:up                # Compose (Postgres/Redis/RustFS) + migrate
+```
+
+Or migrate only (stack already up):
+
+```bash
+pnpm stack:migrate
 ```
 
 Verify tables:
@@ -32,14 +37,14 @@ docker exec -it thatlad-postgres psql -U thatlad -d thatlad_console -c '\dt'
 docker exec -it thatlad-postgres psql -U thatlad -d thatlad_app_auth -c '\dt'
 ```
 
-`pnpm db:migrate` is idempotent — safe to re-run.
+`pnpm stack:migrate` is idempotent — safe to re-run.
 
 ## Local console users (Plane A)
 
 After migrate, seed demo ConsoleUsers:
 
 ```bash
-pnpm db:seed
+pnpm stack:seed
 ```
 
 | Email                | Password      |
@@ -56,13 +61,15 @@ Requires `CONSOLE_DATABASE_URL` / `APP_AUTH_DATABASE_URL` (from `.env.local` or 
 Edit `src/schema/console.ts` and/or `src/schema/app-auth.ts`, then:
 
 ```bash
-pnpm db:generate
-pnpm db:migrate
+pnpm stack:generate
+pnpm stack:migrate
 ```
 
 Commit the new files under `drizzle/console/` and `drizzle/app-auth/`.
 
-## Package scripts
+## Package scripts (this package)
+
+Root uses `stack:*`, which call these package scripts:
 
 | Script                 | Purpose                             |
 | ---------------------- | ----------------------------------- |

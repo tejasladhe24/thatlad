@@ -12,11 +12,11 @@
     "typecheck": "turbo typecheck",
     "ci": "turbo run //#lint //#format:check typecheck build",
     "thatlad": "node framework/bin/thatlad.js",
-    "db:up": "docker compose up -d",
-    "db:down": "docker compose down",
-    "db:generate": "pnpm --filter @thatlad/platform-db db:generate",
-    "db:migrate": "pnpm --filter @thatlad/platform-db db:migrate",
-    "db:seed": "pnpm --filter @thatlad/module-auth db:seed"
+    "stack:up": "bash scripts/stack-up.sh",
+    "stack:down": "docker compose down",
+    "stack:generate": "pnpm --filter @thatlad/platform-db db:generate",
+    "stack:migrate": "pnpm --filter @thatlad/platform-db db:migrate",
+    "stack:seed": "pnpm --filter @thatlad/module-auth db:seed"
   },
   "devDependencies": {
     "@eslint/js": "^10",
