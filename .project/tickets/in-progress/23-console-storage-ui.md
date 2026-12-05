@@ -1,6 +1,6 @@
 # 23 — Console Storage UI
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 3  
 **Depends on:** [19](../done/19-console-phase3-ia-nav.md)
 
