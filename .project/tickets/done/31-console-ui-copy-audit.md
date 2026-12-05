@@ -1,8 +1,8 @@
 # 31 — Console UI copy audit (anti–tech-slop)
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 3  
-**Depends on:** Phase 3 surfaces in flight ([19](../in-progress/19-console-phase3-ia-nav.md)–[24](../in-progress/24-console-org-gate-and-team-admin.md), [22](../in-progress/22-console-vault-ui.md))
+**Depends on:** Phase 3 surfaces ([19](./19-console-phase3-ia-nav.md)–[24](./24-console-org-gate-and-team-admin.md), [22](./22-console-vault-ui.md))
 
 ## Goal
 
@@ -66,9 +66,9 @@ Follow `.cursor/rules/console-ui-copy.mdc` and `.agents/skills/thatlad-ui-copy/S
 
 ## Done when
 
-- [ ] No user-facing console string cites tickets, stubs, opaque refs, Plane A/B, env vars, or adapter roadmap
-- [ ] Page headers / empty states / dialogs read as product UI
-- [ ] Spot-check Vault, Database, Deployments, Home, create-org in the running console
+- [x] No user-facing console string cites tickets, stubs, opaque refs, Plane A/B, env vars, or adapter roadmap
+- [x] Page headers / empty states / dialogs read as product UI
+- [x] Spot-check Vault, Database, Deployments, Home, create-org in the running console
 
 ## Verify
 

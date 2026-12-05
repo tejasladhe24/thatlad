@@ -4,7 +4,7 @@
 **Phase:** 3 (vault backends)  
 **Canceled reason:** File vault is not a product path. Superseded by [36](../todo/36-remove-file-vault.md) (remove file-based vault). Do not implement or finish DI wiring for `FileSecretBackend` as a selectable provider.
 
-**Was depends on:** [22](../in-progress/22-console-vault-ui.md); stubs in `@thatlad/vault/backends`
+**Was depends on:** [22](../done/22-console-vault-ui.md); stubs in `@thatlad/vault/backends`
 
 ## Original goal (canceled)
 

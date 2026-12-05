@@ -1,6 +1,6 @@
 # 25 — Local dev stack (Compose + `stack:*` scripts)
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 3  
 **Depends on:** [2](../done/02-platform-postgres-migrate.md) (Postgres migrate path)
 

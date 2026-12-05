@@ -2,7 +2,7 @@
 
 **Status:** todo  
 **Phase:** 3  
-**Depends on:** [19](../in-progress/19-console-phase3-ia-nav.md); prefer after [20](../in-progress/20-console-projects-overview-ui.md) / [21](../in-progress/21-console-deployments-ui.md) / [22](../in-progress/22-console-vault-ui.md) so Deployments + Vault can consume the mapping
+**Depends on:** [19](../done/19-console-phase3-ia-nav.md); prefer after [20](../done/20-console-projects-overview-ui.md) / [21](../done/21-console-deployments-ui.md) / [22](../done/22-console-vault-ui.md) so Deployments + Vault can consume the mapping
 
 ## Goal
 
