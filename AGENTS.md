@@ -14,6 +14,7 @@ Follow these rules for every change in this repository.
 - **Member** — console collaborator
 - **OrgRole** — `owner` | `admin` | `developer`
 - **Project** — deployable app owned by an Organization
+- **Cloud link** — Organization-owned connection to a customer cloud account (AWS / GCP / Cloudflare); a Project binds **1:1** to one Cloud link for all modules. Not a synonym for Organization, Workspace, or “tenant.”
 - **ConsoleUser** — identity signing into the console
 
 Never call an Organization a “workspace.”
@@ -97,7 +98,7 @@ Request flow is one direction. No upward imports.
 
 ## Work tracking
 
-- Tickets live in [`.project/tickets/`](./.project/tickets/README.md) only — never Linear for this repo (see `.cursor/rules/project-tickets.mdc`)
+- Tickets live in [`.project/tickets/`](./.project/tickets/README.md) only (`todo/` / `in-progress/` / `blocked/` / `canceled/` / `done/`) — never Linear for this repo (see `.cursor/rules/project-tickets.mdc`)
 - Integration lands on **`dev`** via pull requests; promote **`dev` → `main`** only with a deployment PR ([git workflow](.agents/skills/thatlad-git-workflow/SKILL.md))
 
 ## Anti-patterns
