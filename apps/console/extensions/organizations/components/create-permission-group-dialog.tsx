@@ -1,4 +1,5 @@
 import { useForm } from "@tanstack/react-form"
+import { useNavigate } from "@tanstack/react-router"
 import { type ReactElement } from "react"
 import { z } from "zod"
 
@@ -24,7 +25,7 @@ import { Textarea } from "@workspace/ui/components/textarea"
 import { useConsoleHost } from "@/host"
 import { toastAuthError } from "@/lib/auth-errors"
 
-import { openPermissionGroupEditor } from "../hooks/view-store"
+import { organizationPermissionGroupPath } from "../utils/organization-paths"
 import { formatFieldErrors, zodFieldErrors } from "../utils/form-utils"
 
 const createSchema = z.object({
@@ -41,6 +42,7 @@ export function CreatePermissionGroupDialog({
   open,
   onOpenChange,
 }: CreatePermissionGroupDialogProps): ReactElement {
+  const navigate = useNavigate()
   const platform = usePlatformClient()
   const { organizationId } = useConsoleHost()
 
@@ -61,7 +63,9 @@ export function CreatePermissionGroupDialog({
         })
         form.reset()
         onOpenChange(false)
-        openPermissionGroupEditor(group.id)
+        void navigate({
+          href: organizationPermissionGroupPath(group.id),
+        })
       } catch (err) {
         toastAuthError(err, "Couldn’t create permission group")
       }

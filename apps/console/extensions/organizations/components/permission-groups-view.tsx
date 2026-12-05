@@ -1,3 +1,4 @@
+import { useNavigate } from "@tanstack/react-router"
 import { useCallback, useEffect, useState, type ReactElement } from "react"
 
 import {
@@ -11,11 +12,12 @@ import { useConsoleHost } from "@/host"
 import { toastAuthError } from "@/lib/auth-errors"
 import { usePermissions } from "@/permissions/can"
 
-import { openPermissionGroupEditor } from "../hooks/view-store"
+import { organizationPermissionGroupPath } from "../utils/organization-paths"
 import { CreatePermissionGroupDialog } from "./create-permission-group-dialog"
 import { PermissionGroupsTable } from "./permission-groups-table"
 
 export function PermissionGroupsView(): ReactElement {
+  const navigate = useNavigate()
   const platform = usePlatformClient()
   const { organizationId } = useConsoleHost()
   const { permissions } = usePermissions()
@@ -64,7 +66,11 @@ export function PermissionGroupsView(): ReactElement {
         canManage={canManage}
         busyGroupId={busyGroupId}
         onCreate={() => setCreateOpen(true)}
-        onEdit={(group) => openPermissionGroupEditor(group.id)}
+        onEdit={(group) => {
+          void navigate({
+            href: organizationPermissionGroupPath(group.id),
+          })
+        }}
         onDelete={(group) => {
           void onDelete(group)
         }}

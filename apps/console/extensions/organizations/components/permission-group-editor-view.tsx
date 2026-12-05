@@ -1,5 +1,6 @@
 import { ArrowLeftIcon } from "@phosphor-icons/react"
 import { useForm } from "@tanstack/react-form"
+import { useNavigate } from "@tanstack/react-router"
 import {
   useCallback,
   useEffect,
@@ -35,7 +36,7 @@ import { useConsoleHost } from "@/host"
 import { toastAuthError } from "@/lib/auth-errors"
 import { usePermissions } from "@/permissions/can"
 
-import { setOrganizationsView } from "../hooks/view-store"
+import { organizationPermissionGroupsPath } from "../utils/organization-paths"
 import { formatFieldErrors, zodFieldErrors } from "../utils/form-utils"
 import { PermissionGroupMembersPanel } from "./permission-group-members-panel"
 import { PermissionGroupPermissionsPanel } from "./permission-group-permissions-panel"
@@ -52,6 +53,7 @@ type PermissionGroupEditorViewProps = {
 export function PermissionGroupEditorView({
   groupId,
 }: PermissionGroupEditorViewProps): ReactElement {
+  const navigate = useNavigate()
   const platform = usePlatformClient()
   const { organizationId } = useConsoleHost()
   const { permissions, refetch: refetchPermissions } = usePermissions()
@@ -188,7 +190,9 @@ export function PermissionGroupEditorView({
           variant="ghost"
           size="sm"
           className="w-fit"
-          onClick={() => setOrganizationsView("permission-groups")}
+          onClick={() => {
+            void navigate({ href: organizationPermissionGroupsPath })
+          }}
         >
           <ArrowLeftIcon data-icon="inline-start" />
           Back
@@ -208,7 +212,9 @@ export function PermissionGroupEditorView({
           variant="ghost"
           size="sm"
           className="w-fit"
-          onClick={() => setOrganizationsView("permission-groups")}
+          onClick={() => {
+            void navigate({ href: organizationPermissionGroupsPath })
+          }}
         >
           <ArrowLeftIcon data-icon="inline-start" />
           Permission groups

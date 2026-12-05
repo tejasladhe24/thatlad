@@ -11,7 +11,8 @@ export const EXTENSION_PATH_PREFIX = "/ext/"
 
 /**
  * Where a workspace URL points inside the Shell.
- * `section` / `entry` reserved for future settings deep-links.
+ * `section` / `entry` used for settings search params; extension nested
+ * paths (`/ext/<id>/<section>/<entry>`) still resolve `view` to `<id>`.
  */
 export type RouteTarget = {
   view: string
@@ -56,8 +57,10 @@ export function pathToView(pathname: string): string | null {
   if (path === "/settings") return SHELL_SETTINGS_VIEW
   if (path === "/extensions") return SHELL_EXTENSIONS_VIEW
   if (!path.startsWith(EXTENSION_PATH_PREFIX)) return null
-  const id = path.slice(EXTENSION_PATH_PREFIX.length)
-  if (!id || id.includes("/")) return null
+  const rest = path.slice(EXTENSION_PATH_PREFIX.length)
+  if (!rest) return null
+  const [id] = rest.split("/")
+  if (!id) return null
   try {
     return decodeURIComponent(id)
   } catch {

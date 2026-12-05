@@ -16,6 +16,7 @@
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
     "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-router": "^1.170.46",
     "@thatlad/config": "workspace:*",
     "@thatlad/database": "workspace:*",
     "@thatlad/environments": "workspace:*",

@@ -5,6 +5,7 @@ import OrganizationsSidebar from "./components/organizations-sidebar"
 
 export default defineExtension(
   {
+    id: "organization",
     name: "Organization",
     description: "Manage members and permission groups",
     order: 80,
