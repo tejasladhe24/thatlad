@@ -180,9 +180,7 @@ function ShellChrome({
           <ResizableHandle
             withHandle
             disabled={!sidebarExpanded}
-            className={cn(
-              !sidebarExpanded && "pointer-events-none opacity-0"
-            )}
+            className={cn(!sidebarExpanded && "pointer-events-none opacity-0")}
           />
           <ResizablePanel
             id="shell-main"

@@ -35,7 +35,11 @@ export function authErrorMessage(
   if (code && AUTH_ERROR_MESSAGES[code]) {
     return AUTH_ERROR_MESSAGES[code]
   }
-  if (code && !code.startsWith("AUTH_") && !code.startsWith("Request failed:")) {
+  if (
+    code &&
+    !code.startsWith("AUTH_") &&
+    !code.startsWith("Request failed:")
+  ) {
     return code
   }
   return fallback
