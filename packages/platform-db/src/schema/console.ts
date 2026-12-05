@@ -152,3 +152,60 @@ export const projectEnvironments = pgTable(
     ),
   ]
 )
+
+/** Organization-scoped permission groups (Plane A). */
+export const permissionGroups = pgTable("permission_groups", {
+  id: text("id").primaryKey(),
+  organizationId: text("organization_id")
+    .notNull()
+    .references(() => organizations.id),
+  name: text("name").notNull(),
+  description: text("description"),
+  createdBy: text("created_by").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+})
+
+export const permissionGroupRules = pgTable(
+  "permission_group_rules",
+  {
+    groupId: text("group_id")
+      .notNull()
+      .references(() => permissionGroups.id, { onDelete: "cascade" }),
+    permission: text("permission").notNull(),
+  },
+  (table) => [
+    uniqueIndex("permission_group_rules_group_perm_uidx").on(
+      table.groupId,
+      table.permission
+    ),
+  ]
+)
+
+export const permissionGroupMembers = pgTable(
+  "permission_group_members",
+  {
+    groupId: text("group_id")
+      .notNull()
+      .references(() => permissionGroups.id, { onDelete: "cascade" }),
+    consoleUserId: text("console_user_id").notNull(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organizations.id),
+  },
+  (table) => [
+    uniqueIndex("permission_group_members_group_user_uidx").on(
+      table.groupId,
+      table.consoleUserId
+    ),
+    uniqueIndex("permission_group_members_org_user_group_uidx").on(
+      table.organizationId,
+      table.consoleUserId,
+      table.groupId
+    ),
+  ]
+)

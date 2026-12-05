@@ -3,10 +3,11 @@ import {
   AuthClient,
   type Organization,
   type OrganizationMember,
+  type PermissionGroup,
   type Project,
 } from "@thatlad/auth"
 
-export type { Organization, OrganizationMember, Project }
+export type { Organization, OrganizationMember, PermissionGroup, Project }
 
 export interface PlatformClientOptions {
   /** Relative or absolute platform API base (empty = same origin / Vite proxy). */
@@ -86,5 +87,87 @@ export class PlatformClient {
     memberId: string
   ): Promise<{ ok: true }> {
     return this.auth.removeMember(organizationId, memberId)
+  }
+
+  listPermissionGroups(
+    organizationId: string
+  ): Promise<{ items: PermissionGroup[] }> {
+    return this.auth.listPermissionGroups(organizationId)
+  }
+
+  getPermissionGroup(
+    organizationId: string,
+    groupId: string
+  ): Promise<PermissionGroup> {
+    return this.auth.getPermissionGroup(organizationId, groupId)
+  }
+
+  createPermissionGroup(
+    organizationId: string,
+    input: { name: string; description?: string | null }
+  ): Promise<PermissionGroup> {
+    return this.auth.createPermissionGroup(organizationId, input)
+  }
+
+  updatePermissionGroup(
+    organizationId: string,
+    groupId: string,
+    input: { name?: string; description?: string | null }
+  ): Promise<PermissionGroup> {
+    return this.auth.updatePermissionGroup(organizationId, groupId, input)
+  }
+
+  deletePermissionGroup(
+    organizationId: string,
+    groupId: string
+  ): Promise<{ ok: true }> {
+    return this.auth.deletePermissionGroup(organizationId, groupId)
+  }
+
+  replacePermissionGroupPermissions(
+    organizationId: string,
+    groupId: string,
+    permissions: string[]
+  ): Promise<PermissionGroup> {
+    return this.auth.replacePermissionGroupPermissions(
+      organizationId,
+      groupId,
+      permissions
+    )
+  }
+
+  addPermissionGroupMember(
+    organizationId: string,
+    groupId: string,
+    consoleUserId: string
+  ): Promise<PermissionGroup> {
+    return this.auth.addPermissionGroupMember(
+      organizationId,
+      groupId,
+      consoleUserId
+    )
+  }
+
+  removePermissionGroupMember(
+    organizationId: string,
+    groupId: string,
+    consoleUserId: string
+  ): Promise<PermissionGroup> {
+    return this.auth.removePermissionGroupMember(
+      organizationId,
+      groupId,
+      consoleUserId
+    )
+  }
+
+  getMyPermissions(organizationId: string): Promise<{ permissions: string[] }> {
+    return this.auth.getMyPermissions(organizationId)
+  }
+
+  checkPermission(
+    organizationId: string,
+    permission: string
+  ): Promise<{ allowed: boolean }> {
+    return this.auth.checkPermission(organizationId, permission)
   }
 }

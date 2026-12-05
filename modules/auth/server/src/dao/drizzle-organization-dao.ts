@@ -2,7 +2,11 @@ import { and, eq } from "drizzle-orm"
 
 import type { OrgRole } from "@thatlad/config"
 import type { ConsoleDb } from "@thatlad/platform-db"
-import { organizationMembers, organizations } from "@thatlad/platform-db/schema"
+import {
+  organizationMembers,
+  organizations,
+  user,
+} from "@thatlad/platform-db/schema"
 
 import type {
   OrganizationEntity,
@@ -78,8 +82,17 @@ export class DrizzleOrganizationDao implements IOrganizationDao {
     organizationId: string
   ): Promise<OrganizationMemberEntity[]> {
     const rows = await this.db
-      .select()
+      .select({
+        id: organizationMembers.id,
+        organizationId: organizationMembers.organizationId,
+        consoleUserId: organizationMembers.consoleUserId,
+        role: organizationMembers.role,
+        createdAt: organizationMembers.createdAt,
+        name: user.name,
+        email: user.email,
+      })
       .from(organizationMembers)
+      .leftJoin(user, eq(user.id, organizationMembers.consoleUserId))
       .where(eq(organizationMembers.organizationId, organizationId))
     return rows.map(toMember)
   }
@@ -88,8 +101,17 @@ export class DrizzleOrganizationDao implements IOrganizationDao {
     memberId: string
   ): Promise<OrganizationMemberEntity | null> {
     const [row] = await this.db
-      .select()
+      .select({
+        id: organizationMembers.id,
+        organizationId: organizationMembers.organizationId,
+        consoleUserId: organizationMembers.consoleUserId,
+        role: organizationMembers.role,
+        createdAt: organizationMembers.createdAt,
+        name: user.name,
+        email: user.email,
+      })
       .from(organizationMembers)
+      .leftJoin(user, eq(user.id, organizationMembers.consoleUserId))
       .where(eq(organizationMembers.id, memberId))
       .limit(1)
     return row ? toMember(row) : null
@@ -100,8 +122,17 @@ export class DrizzleOrganizationDao implements IOrganizationDao {
     consoleUserId: string
   ): Promise<OrganizationMemberEntity | null> {
     const [row] = await this.db
-      .select()
+      .select({
+        id: organizationMembers.id,
+        organizationId: organizationMembers.organizationId,
+        consoleUserId: organizationMembers.consoleUserId,
+        role: organizationMembers.role,
+        createdAt: organizationMembers.createdAt,
+        name: user.name,
+        email: user.email,
+      })
       .from(organizationMembers)
+      .leftJoin(user, eq(user.id, organizationMembers.consoleUserId))
       .where(
         and(
           eq(organizationMembers.organizationId, organizationId),
@@ -137,14 +168,22 @@ function toOrganization(
   }
 }
 
-function toMember(
-  row: typeof organizationMembers.$inferSelect
-): OrganizationMemberEntity {
+function toMember(row: {
+  id: string
+  organizationId: string
+  consoleUserId: string
+  role: OrgRole
+  createdAt: Date
+  name: string | null
+  email: string | null
+}): OrganizationMemberEntity {
   return {
     id: row.id,
     organizationId: row.organizationId,
     consoleUserId: row.consoleUserId,
     role: row.role,
+    name: row.name,
+    email: row.email,
     createdAt: row.createdAt,
   }
 }

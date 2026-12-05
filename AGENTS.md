@@ -19,6 +19,7 @@ Follow these rules for every change in this repository.
 - **Project** — deployable app owned by an Organization
 - **Cloud link** — Organization-owned connection to a customer cloud account (AWS / GCP / Cloudflare); a Project binds **1:1** to one Cloud link for all modules. Not a synonym for Organization, Workspace, or “tenant.”
 - **ConsoleUser** — identity signing into the console
+- **Permission group** — named Organization-scoped set of catalog permissions (`resource.action`); a Member may belong to many groups; effective access is OrgRole defaults ∪ union of assigned groups. Not a synonym for OrgRole, WorkspaceRole, or Cloud link.
 
 Never call an Organization a “workspace.”
 

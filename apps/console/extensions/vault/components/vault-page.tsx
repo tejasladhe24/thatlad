@@ -22,6 +22,7 @@ import {
 } from "@workspace/ui/components/empty"
 
 import { useConsoleHost } from "@/host"
+import { useCan } from "@/permissions/can"
 
 import type { VaultFilterState } from "../types"
 import {
@@ -42,6 +43,7 @@ export default function VaultPage(): ReactElement {
   const vault = useVaultClient()
   const environmentsClient = useEnvironmentsClient()
   const { organizationId } = useConsoleHost()
+  const canWrite = useCan("vault.write")
 
   const [filters, setFilters] = useState<VaultFilterState>(
     createDefaultVaultFilters
@@ -207,6 +209,7 @@ export default function VaultPage(): ReactElement {
           <VaultEntryList
             groups={visibleGroups}
             environmentsById={environmentsById}
+            canWrite={canWrite}
             onCreateVault={setCreateVaultProjectId}
             onMigrateVault={setMigrateVaultProjectId}
             onAddEntry={setCreateEntryProjectId}

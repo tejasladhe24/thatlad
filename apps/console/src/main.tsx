@@ -4,6 +4,7 @@ import { registry } from "virtual:thatlad-registry"
 
 import "@workspace/ui/globals.css"
 import { AppRouter, ThemeProvider } from "@thatlad/framework/shell"
+import { Toaster, toast } from "@workspace/ui/components/toast"
 
 import { OrganizationSwitcher } from "@/auth/organization-switcher"
 import { SessionGate } from "@/auth/session-gate"
@@ -19,27 +20,29 @@ if (!root) {
 createRoot(root).render(
   <StrictMode>
     <ThemeProvider defaultTheme="dark" storageKey="thatlad-theme">
-      <SessionGate>
-        {(session) => (
-          <ConsoleHostProvider
-            key={session.organizationId}
-            consoleUserId={session.userId}
-            email={session.email}
-            organizationId={session.organizationId}
-            organizations={session.organizations}
-            selectOrganization={session.selectOrganization}
-            openOrganizationPicker={session.openOrganizationPicker}
-          >
-            <AppRouter
-              registry={registry}
-              title="thatlad"
-              dashboard={ConsoleHomeDashboard}
-              topBarCenter={<OrganizationSwitcher />}
-              topBarEnd={<SignOutButton />}
-            />
-          </ConsoleHostProvider>
-        )}
-      </SessionGate>
+      <Toaster toastManager={toast}>
+        <SessionGate>
+          {(session) => (
+            <ConsoleHostProvider
+              key={session.organizationId}
+              consoleUserId={session.userId}
+              email={session.email}
+              organizationId={session.organizationId}
+              organizations={session.organizations}
+              selectOrganization={session.selectOrganization}
+              openOrganizationPicker={session.openOrganizationPicker}
+            >
+              <AppRouter
+                registry={registry}
+                title="thatlad"
+                dashboard={ConsoleHomeDashboard}
+                topBarCenter={<OrganizationSwitcher />}
+                topBarEnd={<SignOutButton />}
+              />
+            </ConsoleHostProvider>
+          )}
+        </SessionGate>
+      </Toaster>
     </ThemeProvider>
   </StrictMode>
 )

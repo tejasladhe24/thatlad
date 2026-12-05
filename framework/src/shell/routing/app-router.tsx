@@ -119,7 +119,7 @@ export function createAppRouter(options: CreateAppRouterOptions) {
 
   const extensionRoute = createRoute({
     getParentRoute: () => shellRoute,
-    path: "ext/$extensionId",
+    path: "ext/$extensionId/{-$section}/{-$entry}",
     beforeLoad: ({ params }) => {
       const id = params.extensionId
       if (id === "home") throw redirect({ href: "/" })

@@ -12,5 +12,9 @@ export interface OrganizationMemberEntity {
   organizationId: string
   consoleUserId: string
   role: OrgRole
+  /** ConsoleUser display name (joined from auth user). */
+  name: string | null
+  /** ConsoleUser email (joined from auth user). */
+  email: string | null
   createdAt: Date
 }

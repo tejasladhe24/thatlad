@@ -64,6 +64,8 @@ function serializeMember(
     organizationId: member.organizationId,
     consoleUserId: member.consoleUserId,
     role: member.role,
+    name: member.name,
+    email: member.email,
     createdAt: member.createdAt.toISOString(),
   }
 }
@@ -243,6 +245,12 @@ export class AuthController {
     )
     if (!gated.ok) return forbidden()
     if (!gated.value.ok) {
+      if (gated.value.error === "LAST_ADMIN") {
+        return {
+          status: 400,
+          body: { error: AUTH_ERROR_CODES.LAST_ADMIN },
+        }
+      }
       return {
         status: 404,
         body: { error: AUTH_ERROR_CODES.MEMBER_NOT_FOUND },
@@ -262,6 +270,12 @@ export class AuthController {
     )
     if (!gated.ok) return forbidden()
     if (!gated.value.ok) {
+      if (gated.value.error === "LAST_ADMIN") {
+        return {
+          status: 400,
+          body: { error: AUTH_ERROR_CODES.LAST_ADMIN },
+        }
+      }
       return {
         status: 404,
         body: { error: AUTH_ERROR_CODES.MEMBER_NOT_FOUND },

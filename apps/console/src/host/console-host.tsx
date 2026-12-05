@@ -18,6 +18,8 @@ import {
 } from "@thatlad/framework/client"
 import { VaultClient } from "@thatlad/vault"
 
+import { PermissionsProvider } from "@/permissions/can"
+
 export interface ConsoleHostValue {
   consoleUserId: string
   email?: string
@@ -98,7 +100,7 @@ export function ConsoleHostProvider({
         <DatabaseClientProvider client={databaseClient}>
           <EnvironmentsClientProvider client={environmentsClient}>
             <VaultClientProvider client={vaultClient}>
-              {children}
+              <PermissionsProvider>{children}</PermissionsProvider>
             </VaultClientProvider>
           </EnvironmentsClientProvider>
         </DatabaseClientProvider>

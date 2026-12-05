@@ -27,6 +27,8 @@ import {
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
 
+import { toastAuthError } from "@/lib/auth-errors"
+
 import { orgListActions } from "../contribution-points"
 import { formatFieldErrors, zodFieldErrors } from "../utils/form-utils"
 
@@ -39,7 +41,6 @@ export function OrganizationsList(): ReactElement {
   const { store } = useShellContext()
   const listActions = useContributions(orgListActions)
   const [items, setItems] = useState<Organization[]>([])
-  const [error, setError] = useState<string | null>(null)
 
   const refresh = useCallback(async () => {
     const result = await platform.listOrganizations()
@@ -48,7 +49,7 @@ export function OrganizationsList(): ReactElement {
 
   useEffect(() => {
     void refresh().catch((err: unknown) => {
-      setError(err instanceof Error ? err.message : "Failed to load")
+      toastAuthError(err, "Failed to load Organizations")
     })
   }, [refresh])
 
@@ -62,13 +63,12 @@ export function OrganizationsList(): ReactElement {
       },
     },
     onSubmit: async ({ value }) => {
-      setError(null)
       try {
         await platform.createOrganization({ name: value.name.trim() })
         form.reset()
         await refresh()
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Create failed")
+        toastAuthError(err, "Couldn’t create Organization")
       }
     },
   })
@@ -163,8 +163,6 @@ export function OrganizationsList(): ReactElement {
           </form>
         </CardContent>
       </Card>
-
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
       {items.length === 0 ? (
         <Empty className="border border-dashed border-border">

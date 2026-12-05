@@ -1,54 +1,29 @@
-import { useForm } from "@tanstack/react-form"
 import { useCallback, useEffect, useState, type ReactElement } from "react"
-import { z } from "zod"
 
-import { ORG_ROLES, type OrgRole } from "@thatlad/config"
+import type { OrgRole } from "@thatlad/config"
 import {
   usePlatformClient,
   type OrganizationMember,
 } from "@thatlad/framework/client"
-import { Badge } from "@workspace/ui/components/badge"
-import { Button } from "@workspace/ui/components/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@workspace/ui/components/card"
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyTitle,
-} from "@workspace/ui/components/empty"
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+
+import { PERMISSION_WILDCARD } from "@thatlad/config"
 
 import { useConsoleHost } from "@/host"
+import { toastAuthError } from "@/lib/auth-errors"
+import { usePermissions } from "@/permissions/can"
 
-import { formatFieldErrors, zodFieldErrors } from "../utils/form-utils"
-
-const inviteSchema = z.object({
-  consoleUserId: z.string().trim().min(1, "User ID is required"),
-  role: z.enum(ORG_ROLES),
-})
-
-const selectClassName =
-  "h-8 w-full min-w-0 rounded-none border border-input bg-transparent px-2.5 text-xs outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50"
+import { memberDisplayName } from "../utils/member-display"
+import { InviteMemberDialog } from "./invite-member-dialog"
+import { MembersTable } from "./members-table"
 
 export function MembersView(): ReactElement {
   const platform = usePlatformClient()
-  const { consoleUserId: sessionConsoleUserId, organizationId } =
-    useConsoleHost()
+  const { organizationId } = useConsoleHost()
+  const { permissions } = usePermissions()
+  const canInvite = permissions?.includes(PERMISSION_WILDCARD) ?? false
   const [members, setMembers] = useState<OrganizationMember[]>([])
-  const [error, setError] = useState<string | null>(null)
   const [busyMemberId, setBusyMemberId] = useState<string | null>(null)
+  const [inviteOpen, setInviteOpen] = useState(false)
 
   const refreshMembers = useCallback(async () => {
     const result = await platform.listMembers(organizationId)
@@ -57,36 +32,9 @@ export function MembersView(): ReactElement {
 
   useEffect(() => {
     void refreshMembers().catch((err: unknown) => {
-      setError(err instanceof Error ? err.message : "Failed to load members")
+      toastAuthError(err, "Failed to load members")
     })
   }, [refreshMembers])
-
-  const form = useForm({
-    defaultValues: {
-      consoleUserId: "",
-      role: "member" as OrgRole,
-    },
-    validators: {
-      onSubmit: ({ value }) => {
-        const result = inviteSchema.safeParse(value)
-        if (result.success) return undefined
-        return { fields: zodFieldErrors(result.error.issues) }
-      },
-    },
-    onSubmit: async ({ value }) => {
-      setError(null)
-      try {
-        await platform.inviteMember(organizationId, {
-          consoleUserId: value.consoleUserId.trim(),
-          role: value.role,
-        })
-        form.reset()
-        await refreshMembers()
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Invite failed")
-      }
-    },
-  })
 
   async function onRoleChange(
     member: OrganizationMember,
@@ -94,29 +42,30 @@ export function MembersView(): ReactElement {
   ): Promise<void> {
     if (role === member.role) return
     setBusyMemberId(member.id)
-    setError(null)
     try {
       await platform.updateMember(organizationId, member.id, { role })
       await refreshMembers()
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Update role failed")
+      toastAuthError(err, "Failed to update role")
     } finally {
       setBusyMemberId(null)
     }
   }
 
   async function onRemove(member: OrganizationMember): Promise<void> {
-    const confirmed = window.confirm(
-      `Remove Member ${member.consoleUserId} from this Organization?`
-    )
-    if (!confirmed) return
+    if (
+      !window.confirm(
+        `Remove ${memberDisplayName(member)} from this Organization?`
+      )
+    ) {
+      return
+    }
     setBusyMemberId(member.id)
-    setError(null)
     try {
       await platform.removeMember(organizationId, member.id)
       await refreshMembers()
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Remove failed")
+      toastAuthError(err, "Failed to remove member")
     } finally {
       setBusyMemberId(null)
     }
@@ -127,177 +76,28 @@ export function MembersView(): ReactElement {
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold tracking-tight">Members</h1>
         <p className="text-sm text-muted-foreground">
-          Invite collaborators, change roles, or remove members.
+          People in this Organization and their roles.
         </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Invite member</CardTitle>
-          <CardDescription>
-            Invite by user ID and choose a role: member or admin.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form
-            noValidate
-            className="space-y-3"
-            onSubmit={(event) => {
-              event.preventDefault()
-              event.stopPropagation()
-              void form.handleSubmit()
-            }}
-          >
-            <FieldGroup>
-              <form.Field name="consoleUserId">
-                {(field) => {
-                  const isInvalid =
-                    field.state.meta.isTouched && !field.state.meta.isValid
-                  return (
-                    <Field data-invalid={isInvalid || undefined}>
-                      <FieldLabel htmlFor="invite-console-user-id">
-                        User ID
-                      </FieldLabel>
-                      <div className="flex gap-2">
-                        <Input
-                          id="invite-console-user-id"
-                          value={field.state.value}
-                          onBlur={field.handleBlur}
-                          onChange={(event) =>
-                            field.handleChange(event.target.value)
-                          }
-                          placeholder="user_…"
-                          className="flex-1"
-                        />
-                        <Button
-                          type="button"
-                          variant="outline"
-                          disabled={!sessionConsoleUserId}
-                          onClick={() =>
-                            field.handleChange(sessionConsoleUserId)
-                          }
-                        >
-                          Use my id
-                        </Button>
-                      </div>
-                      {isInvalid ? (
-                        <FieldError>
-                          {formatFieldErrors(field.state.meta.errors)}
-                        </FieldError>
-                      ) : null}
-                    </Field>
-                  )
-                }}
-              </form.Field>
+      <MembersTable
+        items={members}
+        canInvite={canInvite}
+        busyMemberId={busyMemberId}
+        onInvite={() => setInviteOpen(true)}
+        onRoleChange={(member, role) => {
+          void onRoleChange(member, role)
+        }}
+        onRemove={(member) => {
+          void onRemove(member)
+        }}
+      />
 
-              <form.Field name="role">
-                {(field) => {
-                  const isInvalid =
-                    field.state.meta.isTouched && !field.state.meta.isValid
-                  return (
-                    <Field data-invalid={isInvalid || undefined}>
-                      <FieldLabel htmlFor="invite-role">Role</FieldLabel>
-                      <select
-                        id="invite-role"
-                        value={field.state.value}
-                        onBlur={field.handleBlur}
-                        onChange={(event) =>
-                          field.handleChange(event.target.value as OrgRole)
-                        }
-                        className={selectClassName}
-                      >
-                        {ORG_ROLES.map((role) => (
-                          <option key={role} value={role}>
-                            {role}
-                          </option>
-                        ))}
-                      </select>
-                      {isInvalid ? (
-                        <FieldError>
-                          {formatFieldErrors(field.state.meta.errors)}
-                        </FieldError>
-                      ) : null}
-                    </Field>
-                  )
-                }}
-              </form.Field>
-            </FieldGroup>
-
-            <form.Subscribe selector={(state) => state.isSubmitting}>
-              {(isSubmitting) => (
-                <Button type="submit" disabled={isSubmitting}>
-                  Invite member
-                </Button>
-              )}
-            </form.Subscribe>
-          </form>
-        </CardContent>
-      </Card>
-
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
-
-      {members.length === 0 ? (
-        <Empty className="border border-dashed border-border">
-          <EmptyHeader>
-            <EmptyTitle>No members yet</EmptyTitle>
-            <EmptyDescription>
-              Invite a Member to collaborate on this Organization.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
-      ) : (
-        <ul className="flex flex-col gap-2">
-          {members.map((member) => {
-            const busy = busyMemberId === member.id
-            return (
-              <li key={member.id}>
-                <Card size="sm">
-                  <CardContent className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="min-w-0 space-y-1">
-                      <div className="font-mono text-xs">
-                        {member.consoleUserId}
-                      </div>
-                      <div className="text-xs text-muted-foreground">
-                        Joined {new Date(member.createdAt).toLocaleString()}
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="outline">{member.role}</Badge>
-                      <select
-                        aria-label={`Role for ${member.consoleUserId}`}
-                        value={member.role}
-                        disabled={busy}
-                        onChange={(event) =>
-                          void onRoleChange(
-                            member,
-                            event.target.value as OrgRole
-                          )
-                        }
-                        className={selectClassName}
-                      >
-                        {ORG_ROLES.map((role) => (
-                          <option key={role} value={role}>
-                            {role}
-                          </option>
-                        ))}
-                      </select>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        disabled={busy}
-                        onClick={() => void onRemove(member)}
-                      >
-                        Remove
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </li>
-            )
-          })}
-        </ul>
-      )}
+      <InviteMemberDialog
+        open={inviteOpen}
+        onOpenChange={setInviteOpen}
+        onInvited={refreshMembers}
+      />
     </div>
   )
 }

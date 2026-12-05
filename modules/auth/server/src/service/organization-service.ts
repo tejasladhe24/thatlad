@@ -29,7 +29,10 @@ export type InviteMemberResult =
 
 export type MemberMutationResult =
   | { ok: true; member: OrganizationMemberEntity }
-  | { ok: false; error: "MEMBER_NOT_FOUND" }
+  | { ok: false; error: "MEMBER_NOT_FOUND" | "LAST_ADMIN" }
+
+export type RemoveMemberResult =
+  { ok: true } | { ok: false; error: "MEMBER_NOT_FOUND" | "LAST_ADMIN" }
 
 export type CreateOrganizationResult =
   | { ok: true; organization: OrganizationEntity }
@@ -61,6 +64,8 @@ export class OrganizationService {
       organizationId: organization.id,
       consoleUserId: input.ownerConsoleUserId,
       role: input.role ?? "admin",
+      name: null,
+      email: null,
       createdAt: new Date(),
     }
     await this.organizationDao.addMember(member)
@@ -111,10 +116,17 @@ export class OrganizationService {
       organizationId: input.organizationId,
       consoleUserId: input.consoleUserId,
       role: input.role,
+      name: null,
+      email: null,
       createdAt: new Date(),
     }
     await this.organizationDao.addMember(member)
-    return { ok: true, member }
+    const enriched =
+      (await this.organizationDao.findMemberByOrgAndUser(
+        input.organizationId,
+        input.consoleUserId
+      )) ?? member
+    return { ok: true, member: enriched }
   }
 
   async updateMemberRole(
@@ -124,18 +136,44 @@ export class OrganizationService {
     const member = await this.organizationDao.findMemberById(memberId)
     if (!member) return { ok: false, error: "MEMBER_NOT_FOUND" }
 
+    if (member.role === "admin" && role === "member") {
+      const blocked = await this.wouldLeaveOrgWithoutAdmin(
+        member.organizationId,
+        memberId
+      )
+      if (blocked) return { ok: false, error: "LAST_ADMIN" }
+    }
+
     await this.organizationDao.updateMemberRole(memberId, role)
     return { ok: true, member: { ...member, role } }
   }
 
-  async removeMember(
-    memberId: string
-  ): Promise<{ ok: true } | { ok: false; error: "MEMBER_NOT_FOUND" }> {
+  async removeMember(memberId: string): Promise<RemoveMemberResult> {
     const member = await this.organizationDao.findMemberById(memberId)
     if (!member) return { ok: false, error: "MEMBER_NOT_FOUND" }
 
+    if (member.role === "admin") {
+      const blocked = await this.wouldLeaveOrgWithoutAdmin(
+        member.organizationId,
+        memberId
+      )
+      if (blocked) return { ok: false, error: "LAST_ADMIN" }
+    }
+
     await this.organizationDao.removeMember(memberId)
     return { ok: true }
+  }
+
+  /** True when demoting/removing this admin would leave zero admins. */
+  private async wouldLeaveOrgWithoutAdmin(
+    organizationId: string,
+    memberId: string
+  ): Promise<boolean> {
+    const members = await this.organizationDao.listMembers(organizationId)
+    const otherAdmins = members.filter(
+      (item) => item.role === "admin" && item.id !== memberId
+    )
+    return otherAdmins.length === 0
   }
 
   async getMember(memberId: string): Promise<OrganizationMemberEntity | null> {

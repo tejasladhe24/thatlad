@@ -2,6 +2,7 @@ export {
   PlatformClient,
   type Organization,
   type OrganizationMember,
+  type PermissionGroup,
   type Project,
 } from "./platform-client"
 export {

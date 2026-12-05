@@ -23,6 +23,7 @@ import type {
 } from "../service/console-authz-service"
 import type { ProjectService } from "../service/project-service"
 import { type CreateProjectInput } from "../service/project-service"
+import type { PermissionGroupService } from "../service/permission-group-service"
 import type { WorkspaceService } from "../service/workspace-service"
 import {
   type AddMembershipInput,
@@ -43,7 +44,8 @@ export class AuthManager {
     private readonly organizationService: OrganizationService,
     private readonly projectService: ProjectService,
     private readonly workspaceService: WorkspaceService,
-    private readonly consoleAuthz: ConsoleAuthzService
+    private readonly consoleAuthz: ConsoleAuthzService,
+    private readonly permissionGroupService: PermissionGroupService
   ) {}
 
   createOrganization(
@@ -131,7 +133,9 @@ export class AuthManager {
     actor: ConsoleActor,
     memberId: string
   ): Promise<
-    GatedResult<{ ok: true } | { ok: false; error: "MEMBER_NOT_FOUND" }>
+    GatedResult<
+      { ok: true } | { ok: false; error: "MEMBER_NOT_FOUND" | "LAST_ADMIN" }
+    >
   > {
     const existing = await this.organizationService.getMember(memberId)
     if (!existing) {
@@ -142,10 +146,14 @@ export class AuthManager {
       existing.organizationId
     )
     if (!access.ok) return { ok: false, error: "FORBIDDEN" }
-    return {
-      ok: true,
-      value: await this.organizationService.removeMember(memberId),
+    const removed = await this.organizationService.removeMember(memberId)
+    if (removed.ok) {
+      await this.permissionGroupService.clearMembershipsForOrgUser(
+        existing.organizationId,
+        existing.consoleUserId
+      )
     }
+    return { ok: true, value: removed }
   }
 
   async createProject(
@@ -161,6 +169,12 @@ export class AuthManager {
       input.organizationId
     )
     if (!access.ok) return { ok: false, error: "FORBIDDEN" }
+    const permitted = await this.consoleAuthz.requirePermission(
+      actor,
+      input.organizationId,
+      "projects.write"
+    )
+    if (!permitted.ok) return { ok: false, error: "FORBIDDEN" }
     return {
       ok: true,
       value: await this.projectService.createProject(input),

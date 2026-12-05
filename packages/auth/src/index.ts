@@ -5,6 +5,7 @@ export type {
   ConsoleUser,
   Organization,
   OrganizationMember,
+  PermissionGroup,
   Project,
   Workspace,
   WorkspaceMembership,

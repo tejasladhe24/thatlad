@@ -35,5 +35,13 @@
   "packageManager": "pnpm@12.25.1",
   "engines": {
     "node": ">=24"
-  }
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "framework",
+    "modules/*/server",
+    "projects/*",
+    "tooling/*"
+  ]
 }

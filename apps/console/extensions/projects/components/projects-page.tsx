@@ -29,6 +29,7 @@ import {
 } from "@workspace/ui/components/toggle-group"
 
 import { useConsoleHost } from "@/host"
+import { Can } from "@/permissions/can"
 
 import { CreateProjectDialog } from "./create-project-dialog"
 import { ProjectCard } from "./project-card"
@@ -101,10 +102,12 @@ export default function ProjectsPage(): ReactElement {
             Search, open, or create a Project.
           </p>
         </div>
-        <Button type="button" size="sm" onClick={() => setCreateOpen(true)}>
-          <PlusIcon data-icon="inline-start" />
-          Create project
-        </Button>
+        <Can permission="projects.write">
+          <Button type="button" size="sm" onClick={() => setCreateOpen(true)}>
+            <PlusIcon data-icon="inline-start" />
+            Create project
+          </Button>
+        </Can>
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
@@ -164,10 +167,16 @@ export default function ProjectsPage(): ReactElement {
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button type="button" size="sm" onClick={() => setCreateOpen(true)}>
-              <PlusIcon data-icon="inline-start" />
-              Create project
-            </Button>
+            <Can permission="projects.write">
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => setCreateOpen(true)}
+              >
+                <PlusIcon data-icon="inline-start" />
+                Create project
+              </Button>
+            </Can>
           </EmptyContent>
         </Empty>
       ) : filteredProjects.length === 0 ? (
