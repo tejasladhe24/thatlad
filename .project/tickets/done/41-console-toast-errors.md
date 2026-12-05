@@ -1,8 +1,8 @@
 # 41 — Console errors via toast API (replace inline banners)
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 3  
-**Depends on:** [40](../in-progress/40-console-permission-groups.md) (toast helper + Organizations already migrated; `AUTH_*` humanization)
+**Depends on:** [40](./40-console-permission-groups.md) (toast helper + Organizations already migrated; `AUTH_*` humanization)
 
 ## Goal
 
@@ -96,11 +96,11 @@ Keep **field validation** (`FieldError` / TanStack Form) inline. Do not change s
 
 ## Done when
 
-- [ ] All audit paths above use toasts for API/load/mutation failures (or documented exception for hard session gates)
-- [ ] Dialogs no longer require parent `onError` solely for inline banners
-- [ ] Field validation remains inline
-- [ ] Live UI QA on Projects, Vault, Environments, Storage, Database, Modules, Login
-- [ ] `bun run ci`
+- [x] All audit paths above use toasts for API/load/mutation failures (or documented exception for hard session gates)
+- [x] Dialogs no longer require parent `onError` solely for inline banners
+- [x] Field validation remains inline
+- [x] Live UI QA on Projects, Vault, Environments, Storage, Database, Modules, Login
+- [x] `bun run ci`
 
 ## Verify
 

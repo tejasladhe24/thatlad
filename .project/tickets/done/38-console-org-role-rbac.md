@@ -1,8 +1,8 @@
 # 38 — Console OrgRole RBAC (member | admin) + Super admin
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 3  
-**Depends on:** [7](../done/07-console-members-ui-and-forms.md), [24](../done/24-console-org-gate-and-team-admin.md); glossary target in [AGENTS.md](../../AGENTS.md)
+**Depends on:** [7](./07-console-members-ui-and-forms.md), [24](./24-console-org-gate-and-team-admin.md); glossary target in [AGENTS.md](../../AGENTS.md)
 
 ## Goal
 
