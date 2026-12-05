@@ -68,6 +68,7 @@ Request flow is one direction. No upward imports.
 - Strict types; ports as `interface`; Zod at boundaries
 - Manual constructor DI; no mandatory DI container
 - **Forms:** `@tanstack/react-form` + Zod validators — do not drive submitted fields with `useState` + click/`onChange` handlers (see `.cursor/rules/tanstack-react-form.mdc`)
+- **Console UI copy:** user-facing product language only — no stubs, ticket numbers, opaque-ref lectures, or architecture narration in the UI (see `.cursor/rules/console-ui-copy.mdc` and `.agents/skills/thatlad-ui-copy/SKILL.md`)
 - Extend configs from `@tooling/typescript-config` (`library`, `module-server`, `node-app`, `react-app`, `react-library`)
 - Apps (`apps/*`, `projects/*`) use `@/` via their own `tsconfig` `paths`
 - Library packages / modules / framework that export TypeScript **source** use relative imports **without** `.ts` / `.tsx` / `.js` extensions (bundler `moduleResolution`; Vite/tsx resolve extensionless paths)

@@ -14,3 +14,8 @@ export {
   useDatabaseClient,
   type DatabaseClientProviderProps,
 } from "./database-client-context"
+export {
+  VaultClientProvider,
+  useVaultClient,
+  type VaultClientProviderProps,
+} from "./vault-client-context"

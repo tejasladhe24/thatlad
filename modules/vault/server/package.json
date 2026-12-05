@@ -4,10 +4,19 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./src/index.ts"
+    }
   },
+  "types": "./dist/index.d.ts",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "build": "pnpm run build:types",
+    "build:types": "pnpm --filter @thatlad/vault build:types && tsc -b && node ../../../tooling/typescript-config/rewrite-dts-aliases.mjs .",
+    "typecheck": "pnpm run build:types"
+  },
+  "dependencies": {
+    "@thatlad/vault": "workspace:*"
   },
   "devDependencies": {
     "@tooling/typescript-config": "workspace:*",

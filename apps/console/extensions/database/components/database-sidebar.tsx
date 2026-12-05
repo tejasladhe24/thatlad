@@ -5,8 +5,9 @@ export default function DatabaseSidebar(_props: { extensionId: string }) {
   return (
     <div className="flex flex-col gap-2">
       <p className="px-1 text-[11px] text-muted-foreground">
-        Project-scoped BYO database connections. Secrets stay in the vault — the
-        console only shows opaque refs.
+        Project-scoped BYO database connections. Connection secrets stay in the
+        platform vault stub — this surface is registration UI, not the Vault
+        product list.
       </p>
       <Separator />
       <Button

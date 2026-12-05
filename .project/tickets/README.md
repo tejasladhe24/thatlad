@@ -20,7 +20,7 @@ Work items live in status folders. **Do them in numeric order** (filename prefix
 
 Agents must never promote tickets to `done/` themselves.
 
-## Order (1 → 25) — Phase 2 done; Phase 3 console IA/UI + local stack
+## Order (1 → 31) — Phase 2 done; Phase 3 console IA/UI + local stack + vault backends
 
 Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) already shipped. Phase 2 tickets **1**–**18** are in `done/`. Phase 3 starts at **19** (console surfaces before real deploy).
 
@@ -56,9 +56,23 @@ Console primary surfaces and rail order: [../console-ia.md](../console-ia.md).
 23. Console Storage UI
 24. Console org gate (create/select active Organization) + Organizations as team admin (Members / Roles / permission groups)
 25. Local dev stack — Compose Redis + RustFS (S3); rename `db:*` → `stack:*`; `stack:up` migrates
+29. Console Environments extension (create env + git branch mapping for Deployments / Vault)
+31. Console UI copy audit (anti–tech-slop) — product language only
 
-**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20` so Projects/Modules/Database use active org). **`25`** after **`2`** (parallel with console UI; prefer before Storage UI dogfood against RustFS/S3). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
+### Vault backends (after 22) — selectable `VaultSecretBackend` providers
 
-**Done:** **1**–**20**. **Open:** `in-progress/` — **24**, **25**. `todo/` — **21**–**23**.
+Stubs live in [`packages/vault/src/backends`](../../packages/vault/src/backends). Implement one provider per ticket; wire via module composition (file remains local default).
 
-**Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles.
+> **Numbering note:** `dev` also shipped ticket files `25-vault-file-secret-backend` … `28` / `30` while this branch keeps **25** for local stack. Renumber the vault-backend files when landing / reconciling so prefixes stay unique.
+
+25. Vault file secret backend (implement + DI wiring) — file `todo/25-vault-file-secret-backend.md`
+26. Vault Cloudflare secrets backend
+27. Vault AWS Secrets Manager backend
+28. Vault GCP Secret Manager backend
+30. Vault HashiCorp Vault backend
+
+**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20` so Projects/Modules/Database use active org). **Local stack `25`** after **`2`** (parallel with console UI; prefer before Storage UI dogfood against RustFS/S3). **`29` after `19`** (prefer after 20–22 so Deployments/Vault can consume mappings later). **`31` after `22`** (can parallel with remaining Phase 3 UI polish). Vault backends: **file-backend after `22`**; cloud provider backends after file-backend (can parallel). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
+
+**Done:** **1**–**20**. **Open:** `in-progress/` — **19**, **20**, **21**, **22**, **24**, **25** (local stack). `todo/` — **23**, vault backends **25**–**28** / **30**, **29**, **31**.
+
+**Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles; Deployments branch→env classification consuming Environments after **29** (Vault dynamic env selection is **in** ticket **29**).

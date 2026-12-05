@@ -4,14 +4,19 @@ import type {
   JsonResult,
 } from "@thatlad/module-auth"
 import type { DatabaseController } from "@thatlad/module-database"
+import type { VaultController } from "@thatlad/module-vault"
 
 import {
   addMembershipBodySchema,
+  createProjectVaultBodySchema,
+  createVaultEntryBodySchema,
   createWorkspaceBodySchema,
   inviteMemberBodySchema,
+  migrateProjectVaultBodySchema,
   registerConnectionBodySchema,
   updateMemberRoleBodySchema,
   updateMembershipRoleBodySchema,
+  updateVaultEntryBodySchema,
   updateWorkspaceBodySchema,
   zodErrorMessage,
 } from "./platform-schemas"
@@ -36,7 +41,8 @@ function badRequest(message: string): Response {
 export class PlatformRouter {
   constructor(
     private readonly authController: AuthController,
-    private readonly databaseController: DatabaseController
+    private readonly databaseController: DatabaseController,
+    private readonly vaultController: VaultController
   ) {}
 
   async handle(
@@ -64,6 +70,9 @@ export class PlatformRouter {
 
     const connectionResponse = await this.handleConnections(method, pathname)
     if (connectionResponse) return connectionResponse
+
+    const vaultResponse = await this.handleVault(req, method, pathname)
+    if (vaultResponse) return vaultResponse
 
     return Response.json({ error: "not_found" }, { status: 404 })
   }
@@ -253,6 +262,90 @@ export class PlatformRouter {
     if (method === "GET" && connectionMatch) {
       return jsonResponse(
         await this.databaseController.getConnection(connectionMatch[1]!)
+      )
+    }
+
+    return null
+  }
+
+  private async handleVault(
+    req: Request,
+    method: string,
+    pathname: string
+  ): Promise<Response | null> {
+    if (method === "GET" && pathname === "/api/platform/vault/entries") {
+      const url = new URL(req.url)
+      return jsonResponse(
+        await this.vaultController.listEntries({
+          organizationId: url.searchParams.get("organizationId") ?? undefined,
+          projectId: url.searchParams.get("projectId") ?? undefined,
+        })
+      )
+    }
+
+    if (method === "POST" && pathname === "/api/platform/vault/entries") {
+      const body = await readJson(req)
+      const parsed = createVaultEntryBodySchema.safeParse(body)
+      if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
+      return jsonResponse(await this.vaultController.createEntry(parsed.data))
+    }
+
+    const entryMatch = pathname.match(
+      /^\/api\/platform\/vault\/entries\/([^/]+)$/
+    )
+    if (method === "GET" && entryMatch) {
+      return jsonResponse(await this.vaultController.getEntry(entryMatch[1]!))
+    }
+    if (method === "PATCH" && entryMatch) {
+      const body = await readJson(req)
+      const parsed = updateVaultEntryBodySchema.safeParse(body)
+      if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
+      return jsonResponse(
+        await this.vaultController.updateEntry(entryMatch[1]!, parsed.data)
+      )
+    }
+
+    if (method === "GET" && pathname === "/api/platform/vaults") {
+      const url = new URL(req.url)
+      return jsonResponse(
+        await this.vaultController.listProjectVaults({
+          organizationId: url.searchParams.get("organizationId") ?? undefined,
+        })
+      )
+    }
+
+    const projectVaultMatch = pathname.match(
+      /^\/api\/platform\/projects\/([^/]+)\/vault$/
+    )
+    if (method === "GET" && projectVaultMatch) {
+      return jsonResponse(
+        await this.vaultController.getProjectVault(projectVaultMatch[1]!)
+      )
+    }
+    if (method === "POST" && projectVaultMatch) {
+      const body = await readJson(req)
+      const parsed = createProjectVaultBodySchema.safeParse(body)
+      if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
+      return jsonResponse(
+        await this.vaultController.createProjectVault(
+          projectVaultMatch[1]!,
+          parsed.data
+        )
+      )
+    }
+
+    const migrateMatch = pathname.match(
+      /^\/api\/platform\/projects\/([^/]+)\/vault\/migrate$/
+    )
+    if (method === "POST" && migrateMatch) {
+      const body = await readJson(req)
+      const parsed = migrateProjectVaultBodySchema.safeParse(body)
+      if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
+      return jsonResponse(
+        await this.vaultController.migrateProjectVault(
+          migrateMatch[1]!,
+          parsed.data
+        )
       )
     }
 

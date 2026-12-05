@@ -30,7 +30,7 @@ Built-ins (not extensions): **Home** (top primary); **Extensions** + **Settings*
 
 - **Active Organization** is chosen in the session gate (create/select) and switched from the top-bar combobox; console surfaces use that `organizationId` only.
 - **Members** live in the Organizations extension for the active org (create/list orgs is not the extension home).
-- **Vault** vs **Database:** Vault holds opaque secret/config handles; Database is BYO connection registration UI that may _reference_ vault refs — not a synonym for Vault.
+- **Vault** vs **Database:** Vault holds opaque secret handles; Database is BYO connection registration UI that may _reference_ vault refs — not a synonym for Vault.
 - **Preferences** stays under Settings; it does not compete with the primary product path.
 - Deployments / Vault / Storage stubs are rail homes only until tickets 21–23 ship full UIs. Do not imply live cloud deploys, resolved secrets, or durable object storage.
 
