@@ -7,7 +7,7 @@ alwaysApply: true
 
 ## Source of truth
 
-Work items live only under [`.project/tickets/`](../../.project/tickets/README.md) (`todo/` → `in-progress/` → `done/`).
+Work items live only under [`.project/tickets/`](../../.project/tickets/README.md) (`todo/` → `in-progress/` → `done/`; also `blocked/` and `canceled/`).
 
 Do **not** use Linear (or `plugin-linear-linear` MCP tools) while working in this repository. Linear may stay enabled globally for other projects; this workspace bans it for agents.
 
@@ -18,6 +18,9 @@ Do **not** use Linear (or `plugin-linear-linear` MCP tools) while working in thi
 1. When implementation **starts**, move the ticket `todo/` → `in-progress/` and set `**Status:** in-progress`.
 2. When implementation **finishes**, leave the ticket in `in-progress/`. **Do not** move it to `done/`.
 3. Only the **ticket reconciliation** process moves tickets into `done/` (and updates `**Status:** done`).
+4. When work **cannot proceed**, move to `blocked/` and set `**Status:** blocked`; cite the blocker in the ticket body.
+5. When a ticket **will not be done**, move to `canceled/` and set `**Status:** canceled` with a one-line reason. Do not implement canceled tickets.
+6. To unblock: move `blocked/` → `todo/` (or `in-progress/` if starting immediately) and update status.
 
 Agents must never promote tickets to `done/` themselves.
 
