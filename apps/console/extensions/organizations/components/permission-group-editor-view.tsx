@@ -62,7 +62,10 @@ export function PermissionGroupEditorView({
   const [loadFailed, setLoadFailed] = useState(false)
   const [memberBusyId, setMemberBusyId] = useState<string | null>(null)
   const selectedPermissionsRef = useRef(selectedPermissions)
-  selectedPermissionsRef.current = selectedPermissions
+
+  useEffect(() => {
+    selectedPermissionsRef.current = selectedPermissions
+  }, [selectedPermissions])
 
   const load = useCallback(async () => {
     const [groupResult, membersResult] = await Promise.all([
