@@ -7,6 +7,7 @@ import type {
 
 export interface IOrganizationDao {
   findById(id: string): Promise<OrganizationEntity | null>
+  findBySlug(slug: string): Promise<OrganizationEntity | null>
   listAll(): Promise<OrganizationEntity[]>
   listByConsoleUserId(consoleUserId: string): Promise<OrganizationEntity[]>
   insert(organization: OrganizationEntity): Promise<void>

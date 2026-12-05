@@ -11,8 +11,11 @@ Follow these rules for every change in this repository.
 ### Plane A — Console
 
 - **Organization** — ClientA / ClientB on the thatlad console
-- **Member** — console collaborator
-- **OrgRole** — `owner` | `admin` | `developer`
+- **Member** — noun: a ConsoleUser linked to an Organization; may belong to multiple Organizations and switch among them
+- **OrgRole** — per-membership role: `member` | `admin`
+  - **member** — move across Organizations they belong to; access/create Project-level resources as permitted by an admin
+  - **admin** — everything a member can do, plus invite/kick anyone in that Organization and impersonate anyone in that Organization
+- **Super admin** — platform privilege on **ConsoleUser** (not an OrgRole): everything an admin can do across **all** thatlad Organizations (move freely, invite/kick, impersonate)
 - **Project** — deployable app owned by an Organization
 - **Cloud link** — Organization-owned connection to a customer cloud account (AWS / GCP / Cloudflare); a Project binds **1:1** to one Cloud link for all modules. Not a synonym for Organization, Workspace, or “tenant.”
 - **ConsoleUser** — identity signing into the console

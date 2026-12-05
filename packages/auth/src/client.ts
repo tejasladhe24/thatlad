@@ -270,9 +270,14 @@ export class AuthClient implements IAuthClient {
         ...(init?.headers ?? {}),
       },
     })
-    const body = (await response.json()) as T & { error?: string }
+    const body = (await response.json()) as T & {
+      error?: string
+      message?: string
+    }
     if (!response.ok) {
-      throw new Error(body.error ?? `Request failed: ${response.status}`)
+      throw new Error(
+        body.message ?? body.error ?? `Request failed: ${response.status}`
+      )
     }
     return body
   }

@@ -5,6 +5,8 @@ export interface ConsoleUser {
   id: string
   email: string
   name: string | null
+  /** Platform Super admin — crosses all Organizations (not an OrgRole). */
+  superAdmin: boolean
   createdAt: string
 }
 

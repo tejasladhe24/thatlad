@@ -7,6 +7,7 @@ import { DrizzleProjectDao } from "./dao/drizzle-project-dao"
 import { DrizzleWorkspaceDao } from "./dao/drizzle-workspace-dao"
 import { AuthManager } from "./manager/auth-manager"
 import type { IConsoleSessionResolver } from "./ports/console-session"
+import { ConsoleAuthzService } from "./service/console-authz-service"
 import { OrganizationService } from "./service/organization-service"
 import { ProjectService } from "./service/project-service"
 import { WorkspaceService } from "./service/workspace-service"
@@ -36,10 +37,12 @@ export function createAuthModule(deps: CreateAuthModuleDeps): AuthModule {
   const organizationService = new OrganizationService(organizationDao)
   const projectService = new ProjectService(projectDao)
   const workspaceService = new WorkspaceService(workspaceDao)
+  const consoleAuthz = new ConsoleAuthzService(organizationDao)
   const manager = new AuthManager(
     organizationService,
     projectService,
-    workspaceService
+    workspaceService,
+    consoleAuthz
   )
   const controller = new AuthController(manager)
 

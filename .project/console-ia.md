@@ -37,6 +37,6 @@ Built-ins (not extensions): **Home** (top primary); **Extensions** + **Settings*
 
 ## Glossary (Plane A)
 
-- **Organization** / **Member** / **OrgRole** / **Project** / **ConsoleUser** — console only.
+- **Organization** / **Member** (noun) / **OrgRole** (`member`|`admin`) / **Super admin** (platform on ConsoleUser) / **Project** / **ConsoleUser** — console only. See [AGENTS.md](../AGENTS.md).
 - Never call an Organization a “workspace,” a User a “Member,” or use “tenant” as a product keyword.
 - Plane B (**Workspace** / **User** / **WorkspaceRole**) belongs inside Project apps, not these rail labels.

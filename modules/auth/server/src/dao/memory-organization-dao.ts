@@ -15,6 +15,12 @@ export class MemoryOrganizationDao implements IOrganizationDao {
     return this.organizations.get(id) ?? null
   }
 
+  async findBySlug(slug: string): Promise<OrganizationEntity | null> {
+    return (
+      [...this.organizations.values()].find((org) => org.slug === slug) ?? null
+    )
+  }
+
   async listAll(): Promise<OrganizationEntity[]> {
     return [...this.organizations.values()]
   }

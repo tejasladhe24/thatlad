@@ -192,15 +192,17 @@ function VaultProjectTable({
           ) : (
             <>
               <Tooltip>
-                <TooltipTrigger>
-                  <Button
-                    type="button"
-                    size="icon-sm"
-                    onClick={() => onAddEntry(group.projectId)}
-                    disabled={!canAddEntry}
-                  >
-                    <PlusIcon className="size-3.5" aria-hidden />
-                  </Button>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      type="button"
+                      size="icon-sm"
+                      onClick={() => onAddEntry(group.projectId)}
+                      disabled={!canAddEntry}
+                    />
+                  }
+                >
+                  <PlusIcon className="size-3.5" aria-hidden />
                 </TooltipTrigger>
                 <TooltipContent>
                   <p>Add entry</p>
@@ -208,15 +210,17 @@ function VaultProjectTable({
               </Tooltip>
 
               <Tooltip>
-                <TooltipTrigger>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="icon-sm"
-                    onClick={() => onMigrateVault(group.projectId)}
-                  >
-                    <ArrowUpRightIcon className="size-3.5" aria-hidden />
-                  </Button>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon-sm"
+                      onClick={() => onMigrateVault(group.projectId)}
+                    />
+                  }
+                >
+                  <ArrowUpRightIcon className="size-3.5" aria-hidden />
                 </TooltipTrigger>
                 <TooltipContent>
                   <p>Migrate vault</p>

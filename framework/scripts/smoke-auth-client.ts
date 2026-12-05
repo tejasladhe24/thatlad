@@ -40,7 +40,7 @@ async function main() {
 
     const member = await client.inviteMember(org.id, {
       consoleUserId: "user_console_dev",
-      role: "developer",
+      role: "member",
     })
     assert(
       typeof member.id === "string" && member.id.length > 0,
@@ -49,7 +49,7 @@ async function main() {
     console.log("member", member.id)
 
     const members = await client.listMembers(org.id)
-    assert(members.items.length >= 2, "expected owner + invited member")
+    assert(members.items.length >= 2, "expected admin + invited member")
     console.log("members", members.items.length)
 
     const project = await client.createProject({

@@ -96,9 +96,7 @@ export class PlatformRouter {
     session: ConsoleSession
   ): Promise<Response | null> {
     if (method === "GET" && pathname === "/api/platform/organizations") {
-      return jsonResponse(
-        await this.authController.listOrganizations(session.userId)
-      )
+      return jsonResponse(await this.authController.listOrganizations(session))
     }
 
     if (method === "POST" && pathname === "/api/platform/organizations") {
@@ -108,7 +106,7 @@ export class PlatformRouter {
           {
             name: typeof body.name === "string" ? body.name : undefined,
           },
-          session.userId
+          session
         )
       )
     }
@@ -116,7 +114,7 @@ export class PlatformRouter {
     const orgMatch = pathname.match(/^\/api\/platform\/organizations\/([^/]+)$/)
     if (method === "GET" && orgMatch) {
       return jsonResponse(
-        await this.authController.getOrganization(orgMatch[1]!)
+        await this.authController.getOrganization(session, orgMatch[1]!)
       )
     }
 
@@ -125,12 +123,12 @@ export class PlatformRouter {
     )
     if (method === "GET" && orgProjectsMatch) {
       return jsonResponse(
-        await this.authController.listProjects(orgProjectsMatch[1]!)
+        await this.authController.listProjects(session, orgProjectsMatch[1]!)
       )
     }
     if (method === "POST" && orgProjectsMatch) {
       const body = await readJson(req)
-      const created = await this.authController.createProject({
+      const created = await this.authController.createProject(session, {
         organizationId: orgProjectsMatch[1],
         name: typeof body.name === "string" ? body.name : undefined,
         modules: Array.isArray(body.modules)
@@ -160,6 +158,13 @@ export class PlatformRouter {
       /^\/api\/platform\/organizations\/([^/]+)\/environments$/
     )
     if (method === "GET" && orgEnvironmentsMatch) {
+      const access = await this.authController.getOrganization(
+        session,
+        orgEnvironmentsMatch[1]!
+      )
+      if (access.status === 403 || access.status === 404) {
+        return jsonResponse(access)
+      }
       return jsonResponse(
         await this.environmentController.listByOrganization(
           orgEnvironmentsMatch[1]!
@@ -172,7 +177,7 @@ export class PlatformRouter {
     )
     if (method === "GET" && orgMembersMatch) {
       return jsonResponse(
-        await this.authController.listMembers(orgMembersMatch[1]!)
+        await this.authController.listMembers(session, orgMembersMatch[1]!)
       )
     }
     if (method === "POST" && orgMembersMatch) {
@@ -180,7 +185,11 @@ export class PlatformRouter {
       const parsed = inviteMemberBodySchema.safeParse(body)
       if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
       return jsonResponse(
-        await this.authController.inviteMember(orgMembersMatch[1]!, parsed.data)
+        await this.authController.inviteMember(
+          session,
+          orgMembersMatch[1]!,
+          parsed.data
+        )
       )
     }
 
@@ -193,6 +202,7 @@ export class PlatformRouter {
       if (!parsed.success) return badRequest(zodErrorMessage(parsed.error))
       return jsonResponse(
         await this.authController.updateMemberRole(
+          session,
           orgMemberMatch[2]!,
           parsed.data
         )
@@ -200,7 +210,7 @@ export class PlatformRouter {
     }
     if (method === "DELETE" && orgMemberMatch) {
       return jsonResponse(
-        await this.authController.removeMember(orgMemberMatch[2]!)
+        await this.authController.removeMember(session, orgMemberMatch[2]!)
       )
     }
 

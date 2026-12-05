@@ -200,20 +200,22 @@ export default function EnvironmentsPage(): ReactElement {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Tooltip>
-            <TooltipTrigger>
-              <Button
-                type="button"
-                size="icon-sm"
-                variant="outline"
-                aria-label="Refresh git status"
-                disabled={!projectId || refreshing}
-                onClick={checkGitStatus}
-              >
-                <ArrowsClockwiseIcon
-                  className={refreshing ? "animate-spin" : undefined}
-                  aria-hidden
+            <TooltipTrigger
+              render={
+                <Button
+                  type="button"
+                  size="icon-sm"
+                  variant="outline"
+                  aria-label="Refresh git status"
+                  disabled={!projectId || refreshing}
+                  onClick={checkGitStatus}
                 />
-              </Button>
+              }
+            >
+              <ArrowsClockwiseIcon
+                className={refreshing ? "animate-spin" : undefined}
+                aria-hidden
+              />
             </TooltipTrigger>
             <TooltipContent>Check git provider status</TooltipContent>
           </Tooltip>

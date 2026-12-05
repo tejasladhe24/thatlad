@@ -76,7 +76,7 @@ export function CreateOrganizationPage({
             Create an Organization
           </h1>
           <p className="text-sm text-muted-foreground">
-            Create an Organization for your team. You’ll be the owner.
+            Create an Organization for your team. You’ll be an admin.
           </p>
         </div>
         <form

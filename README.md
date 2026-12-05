@@ -16,7 +16,7 @@ Unified development and deployment framework + console for building modern web a
 
 ## Glossary
 
-**Console (Plane A):** Organization → Member / OrgRole → Project / ConsoleUser
+**Console (Plane A):** Organization → Member / OrgRole (`member`|`admin`) / Super admin → Project / ConsoleUser
 
 **App (Plane B):** Project → Workspace → User / WorkspaceRole
 
