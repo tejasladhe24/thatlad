@@ -22,6 +22,15 @@ export class DrizzleOrganizationDao implements IOrganizationDao {
     return row ? toOrganization(row) : null
   }
 
+  async findBySlug(slug: string): Promise<OrganizationEntity | null> {
+    const [row] = await this.db
+      .select()
+      .from(organizations)
+      .where(eq(organizations.slug, slug))
+      .limit(1)
+    return row ? toOrganization(row) : null
+  }
+
   async listAll(): Promise<OrganizationEntity[]> {
     const rows = await this.db.select().from(organizations)
     return rows.map(toOrganization)

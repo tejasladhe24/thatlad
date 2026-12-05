@@ -12,10 +12,15 @@ import type {
 import type { OrganizationService } from "../service/organization-service"
 import {
   type CreateOrganizationInput,
+  type CreateOrganizationResult,
   type InviteMemberInput,
   type InviteMemberResult,
   type MemberMutationResult,
 } from "../service/organization-service"
+import type {
+  ConsoleActor,
+  ConsoleAuthzService,
+} from "../service/console-authz-service"
 import type { ProjectService } from "../service/project-service"
 import { type CreateProjectInput } from "../service/project-service"
 import type { WorkspaceService } from "../service/workspace-service"
@@ -26,6 +31,9 @@ import {
   type MembershipMutationResult,
 } from "../service/workspace-service"
 
+export type GatedResult<T> =
+  { ok: true; value: T } | { ok: false; error: "FORBIDDEN" }
+
 /**
  * Orchestrates Plane A (Organization / Project / Member) and Plane B
  * (Workspace / WorkspaceRole membership) use cases.
@@ -34,62 +42,151 @@ export class AuthManager {
   constructor(
     private readonly organizationService: OrganizationService,
     private readonly projectService: ProjectService,
-    private readonly workspaceService: WorkspaceService
+    private readonly workspaceService: WorkspaceService,
+    private readonly consoleAuthz: ConsoleAuthzService
   ) {}
 
   createOrganization(
     input: CreateOrganizationInput
-  ): Promise<OrganizationEntity> {
+  ): Promise<CreateOrganizationResult> {
     return this.organizationService.createOrganization(input)
   }
 
-  getOrganization(id: string): Promise<OrganizationEntity | null> {
-    return this.organizationService.getOrganization(id)
+  async getOrganization(
+    actor: ConsoleActor,
+    id: string
+  ): Promise<GatedResult<OrganizationEntity | null>> {
+    const organization = await this.organizationService.getOrganization(id)
+    if (!organization) return { ok: true, value: null }
+    const access = await this.consoleAuthz.requireOrgAccess(actor, id)
+    if (!access.ok) return { ok: false, error: "FORBIDDEN" }
+    return { ok: true, value: organization }
   }
 
   listOrganizations(): Promise<OrganizationEntity[]> {
     return this.organizationService.listOrganizations()
   }
 
-  listOrganizationsForUser(
-    consoleUserId: string
+  listOrganizationsForActor(
+    actor: ConsoleActor
   ): Promise<OrganizationEntity[]> {
-    return this.organizationService.listOrganizationsForUser(consoleUserId)
+    if (actor.superAdmin) {
+      return this.organizationService.listOrganizations()
+    }
+    return this.organizationService.listOrganizationsForUser(
+      actor.consoleUserId
+    )
   }
 
-  listMembers(
+  async listMembers(
+    actor: ConsoleActor,
     organizationId: string
-  ): Promise<OrganizationMemberEntity[] | null> {
-    return this.organizationService.listMembers(organizationId)
+  ): Promise<GatedResult<OrganizationMemberEntity[] | null>> {
+    const members = await this.organizationService.listMembers(organizationId)
+    if (!members) return { ok: true, value: null }
+    const access = await this.consoleAuthz.requireOrgAccess(
+      actor,
+      organizationId
+    )
+    if (!access.ok) return { ok: false, error: "FORBIDDEN" }
+    return { ok: true, value: members }
   }
 
-  inviteMember(input: InviteMemberInput): Promise<InviteMemberResult> {
-    return this.organizationService.inviteMember(input)
+  async inviteMember(
+    actor: ConsoleActor,
+    input: InviteMemberInput
+  ): Promise<GatedResult<InviteMemberResult>> {
+    const access = await this.consoleAuthz.requireOrgAdmin(
+      actor,
+      input.organizationId
+    )
+    if (!access.ok) return { ok: false, error: "FORBIDDEN" }
+    return {
+      ok: true,
+      value: await this.organizationService.inviteMember(input),
+    }
   }
 
-  updateMemberRole(
+  async updateMemberRole(
+    actor: ConsoleActor,
     memberId: string,
     role: OrgRole
-  ): Promise<MemberMutationResult> {
-    return this.organizationService.updateMemberRole(memberId, role)
+  ): Promise<GatedResult<MemberMutationResult>> {
+    const existing = await this.organizationService.getMember(memberId)
+    if (!existing) {
+      return { ok: true, value: { ok: false, error: "MEMBER_NOT_FOUND" } }
+    }
+    const access = await this.consoleAuthz.requireOrgAdmin(
+      actor,
+      existing.organizationId
+    )
+    if (!access.ok) return { ok: false, error: "FORBIDDEN" }
+    return {
+      ok: true,
+      value: await this.organizationService.updateMemberRole(memberId, role),
+    }
   }
 
-  removeMember(
+  async removeMember(
+    actor: ConsoleActor,
     memberId: string
-  ): Promise<{ ok: true } | { ok: false; error: "MEMBER_NOT_FOUND" }> {
-    return this.organizationService.removeMember(memberId)
+  ): Promise<
+    GatedResult<{ ok: true } | { ok: false; error: "MEMBER_NOT_FOUND" }>
+  > {
+    const existing = await this.organizationService.getMember(memberId)
+    if (!existing) {
+      return { ok: true, value: { ok: false, error: "MEMBER_NOT_FOUND" } }
+    }
+    const access = await this.consoleAuthz.requireOrgAdmin(
+      actor,
+      existing.organizationId
+    )
+    if (!access.ok) return { ok: false, error: "FORBIDDEN" }
+    return {
+      ok: true,
+      value: await this.organizationService.removeMember(memberId),
+    }
   }
 
-  createProject(input: CreateProjectInput): Promise<ProjectEntity> {
-    return this.projectService.createProject(input)
+  async createProject(
+    actor: ConsoleActor,
+    input: CreateProjectInput
+  ): Promise<GatedResult<ProjectEntity | null>> {
+    const organization = await this.organizationService.getOrganization(
+      input.organizationId
+    )
+    if (!organization) return { ok: true, value: null }
+    const access = await this.consoleAuthz.requireOrgAccess(
+      actor,
+      input.organizationId
+    )
+    if (!access.ok) return { ok: false, error: "FORBIDDEN" }
+    return {
+      ok: true,
+      value: await this.projectService.createProject(input),
+    }
   }
 
   getProject(id: string): Promise<ProjectEntity | null> {
     return this.projectService.getProject(id)
   }
 
-  listProjects(organizationId: string): Promise<ProjectEntity[]> {
-    return this.projectService.listProjects(organizationId)
+  async listProjects(
+    actor: ConsoleActor,
+    organizationId: string
+  ): Promise<GatedResult<ProjectEntity[]>> {
+    const organization =
+      await this.organizationService.getOrganization(organizationId)
+    if (!organization) return { ok: true, value: [] }
+    const access = await this.consoleAuthz.requireOrgAccess(
+      actor,
+      organizationId
+    )
+    if (!access.ok) return { ok: false, error: "FORBIDDEN" }
+    return {
+      ok: true,
+      value: await this.projectService.listProjects(organizationId),
+    }
   }
 
   setProjectModules(

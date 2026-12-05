@@ -25,7 +25,7 @@ export const V1_MODULE_IDS = ["auth", "database", "deployments"] as const
 
 export type V1ModuleId = (typeof V1_MODULE_IDS)[number]
 
-export const ORG_ROLES = ["owner", "admin", "developer"] as const
+export const ORG_ROLES = ["member", "admin"] as const
 
 export type OrgRole = (typeof ORG_ROLES)[number]
 

@@ -113,7 +113,7 @@ export function OrganizationsList(): ReactElement {
         <CardHeader>
           <CardTitle>Create organization</CardTitle>
           <CardDescription>
-            You’ll be the owner of the new Organization.
+            You’ll be an admin of the new Organization.
           </CardDescription>
         </CardHeader>
         <CardContent>

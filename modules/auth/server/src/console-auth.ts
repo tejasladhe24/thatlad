@@ -46,6 +46,16 @@ function createConsoleAuthInstance(options: CreateConsoleAuthOptions) {
     emailAndPassword: {
       enabled: true,
     },
+    user: {
+      additionalFields: {
+        superAdmin: {
+          type: "boolean",
+          required: true,
+          defaultValue: false,
+          input: false,
+        },
+      },
+    },
   })
 }
 
@@ -57,10 +67,17 @@ export class BetterAuthConsoleSessionResolver implements IConsoleSessionResolver
       headers: request.headers,
     })
     if (!result?.user) return null
+    const sessionUser = result.user as {
+      id: string
+      email: string
+      name?: string | null
+      superAdmin?: boolean
+    }
     return {
-      userId: result.user.id,
-      email: result.user.email,
-      name: result.user.name ?? null,
+      userId: sessionUser.id,
+      email: sessionUser.email,
+      name: sessionUser.name ?? null,
+      superAdmin: Boolean(sessionUser.superAdmin),
     }
   }
 }

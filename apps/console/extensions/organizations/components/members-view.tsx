@@ -64,7 +64,7 @@ export function MembersView(): ReactElement {
   const form = useForm({
     defaultValues: {
       consoleUserId: "",
-      role: "developer" as OrgRole,
+      role: "member" as OrgRole,
     },
     validators: {
       onSubmit: ({ value }) => {
@@ -135,7 +135,7 @@ export function MembersView(): ReactElement {
         <CardHeader>
           <CardTitle>Invite member</CardTitle>
           <CardDescription>
-            Invite by user ID and choose a role: owner, admin, or developer.
+            Invite by user ID and choose a role: member or admin.
           </CardDescription>
         </CardHeader>
         <CardContent>

@@ -7,6 +7,19 @@ import type {
   WorkspaceMembershipEntity,
 } from "../domain/workspace"
 import type { AuthManager } from "../manager/auth-manager"
+import type { ConsoleSession } from "../ports/console-session"
+import type { ConsoleActor } from "../service/console-authz-service"
+
+function actorFromSession(session: ConsoleSession): ConsoleActor {
+  return {
+    consoleUserId: session.userId,
+    superAdmin: session.superAdmin,
+  }
+}
+
+function forbidden(): JsonResult {
+  return { status: 403, body: { error: AUTH_ERROR_CODES.FORBIDDEN } }
+}
 
 export interface JsonResult {
   status: number
@@ -73,8 +86,10 @@ function serializeMembership(
 export class AuthController {
   constructor(private readonly authManager: AuthManager) {}
 
-  async listOrganizations(consoleUserId: string): Promise<JsonResult> {
-    const items = await this.authManager.listOrganizationsForUser(consoleUserId)
+  async listOrganizations(session: ConsoleSession): Promise<JsonResult> {
+    const items = await this.authManager.listOrganizationsForActor(
+      actorFromSession(session)
+    )
     return {
       status: 200,
       body: {
@@ -90,7 +105,7 @@ export class AuthController {
 
   async createOrganization(
     body: { name?: string },
-    consoleUserId: string
+    session: ConsoleSession
   ): Promise<JsonResult> {
     if (!body.name) {
       return {
@@ -99,11 +114,21 @@ export class AuthController {
       }
     }
 
-    const organization = await this.authManager.createOrganization({
+    const created = await this.authManager.createOrganization({
       name: body.name,
-      ownerConsoleUserId: consoleUserId,
+      ownerConsoleUserId: session.userId,
     })
+    if (!created.ok) {
+      return {
+        status: 409,
+        body: {
+          error: AUTH_ERROR_CODES.ORGANIZATION_SLUG_TAKEN,
+          message: "An Organization with this name already exists.",
+        },
+      }
+    }
 
+    const organization = created.organization
     return {
       status: 201,
       body: {
@@ -115,9 +140,16 @@ export class AuthController {
     }
   }
 
-  async getOrganization(organizationId: string): Promise<JsonResult> {
-    const organization = await this.authManager.getOrganization(organizationId)
-    if (!organization) {
+  async getOrganization(
+    session: ConsoleSession,
+    organizationId: string
+  ): Promise<JsonResult> {
+    const gated = await this.authManager.getOrganization(
+      actorFromSession(session),
+      organizationId
+    )
+    if (!gated.ok) return forbidden()
+    if (!gated.value) {
       return {
         status: 404,
         body: { error: AUTH_ERROR_CODES.ORGANIZATION_NOT_FOUND },
@@ -127,17 +159,24 @@ export class AuthController {
     return {
       status: 200,
       body: {
-        id: organization.id,
-        name: organization.name,
-        slug: organization.slug,
-        createdAt: organization.createdAt.toISOString(),
+        id: gated.value.id,
+        name: gated.value.name,
+        slug: gated.value.slug,
+        createdAt: gated.value.createdAt.toISOString(),
       },
     }
   }
 
-  async listMembers(organizationId: string): Promise<JsonResult> {
-    const members = await this.authManager.listMembers(organizationId)
-    if (!members) {
+  async listMembers(
+    session: ConsoleSession,
+    organizationId: string
+  ): Promise<JsonResult> {
+    const gated = await this.authManager.listMembers(
+      actorFromSession(session),
+      organizationId
+    )
+    if (!gated.ok) return forbidden()
+    if (!gated.value) {
       return {
         status: 404,
         body: { error: AUTH_ERROR_CODES.ORGANIZATION_NOT_FOUND },
@@ -145,11 +184,12 @@ export class AuthController {
     }
     return {
       status: 200,
-      body: { items: members.map(serializeMember) },
+      body: { items: gated.value.map(serializeMember) },
     }
   }
 
   async inviteMember(
+    session: ConsoleSession,
     organizationId: string,
     body: { consoleUserId?: string; role?: OrgRole }
   ): Promise<JsonResult> {
@@ -160,12 +200,17 @@ export class AuthController {
       }
     }
 
-    const result = await this.authManager.inviteMember({
-      organizationId,
-      consoleUserId: body.consoleUserId,
-      role: body.role,
-    })
+    const gated = await this.authManager.inviteMember(
+      actorFromSession(session),
+      {
+        organizationId,
+        consoleUserId: body.consoleUserId,
+        role: body.role,
+      }
+    )
+    if (!gated.ok) return forbidden()
 
+    const result = gated.value
     if (!result.ok) {
       if (result.error === "ORGANIZATION_NOT_FOUND") {
         return {
@@ -183,6 +228,7 @@ export class AuthController {
   }
 
   async updateMemberRole(
+    session: ConsoleSession,
     memberId: string,
     body: { role?: OrgRole }
   ): Promise<JsonResult> {
@@ -190,20 +236,32 @@ export class AuthController {
       return { status: 400, body: { error: "role is required" } }
     }
 
-    const result = await this.authManager.updateMemberRole(memberId, body.role)
-    if (!result.ok) {
+    const gated = await this.authManager.updateMemberRole(
+      actorFromSession(session),
+      memberId,
+      body.role
+    )
+    if (!gated.ok) return forbidden()
+    if (!gated.value.ok) {
       return {
         status: 404,
         body: { error: AUTH_ERROR_CODES.MEMBER_NOT_FOUND },
       }
     }
 
-    return { status: 200, body: serializeMember(result.member) }
+    return { status: 200, body: serializeMember(gated.value.member) }
   }
 
-  async removeMember(memberId: string): Promise<JsonResult> {
-    const result = await this.authManager.removeMember(memberId)
-    if (!result.ok) {
+  async removeMember(
+    session: ConsoleSession,
+    memberId: string
+  ): Promise<JsonResult> {
+    const gated = await this.authManager.removeMember(
+      actorFromSession(session),
+      memberId
+    )
+    if (!gated.ok) return forbidden()
+    if (!gated.value.ok) {
       return {
         status: 404,
         body: { error: AUTH_ERROR_CODES.MEMBER_NOT_FOUND },
@@ -212,11 +270,14 @@ export class AuthController {
     return { status: 200, body: { ok: true } }
   }
 
-  async createProject(body: {
-    organizationId?: string
-    name?: string
-    modules?: string[]
-  }): Promise<JsonResult> {
+  async createProject(
+    session: ConsoleSession,
+    body: {
+      organizationId?: string
+      name?: string
+      modules?: string[]
+    }
+  ): Promise<JsonResult> {
     if (!body.organizationId || !body.name) {
       return {
         status: 400,
@@ -224,30 +285,37 @@ export class AuthController {
       }
     }
 
-    const organization = await this.authManager.getOrganization(
-      body.organizationId
+    const gated = await this.authManager.createProject(
+      actorFromSession(session),
+      {
+        organizationId: body.organizationId,
+        name: body.name,
+        modules: body.modules,
+      }
     )
-    if (!organization) {
+    if (!gated.ok) return forbidden()
+    if (!gated.value) {
       return {
         status: 404,
         body: { error: AUTH_ERROR_CODES.ORGANIZATION_NOT_FOUND },
       }
     }
 
-    const project = await this.authManager.createProject({
-      organizationId: body.organizationId,
-      name: body.name,
-      modules: body.modules,
-    })
-
-    return { status: 201, body: serializeProject(project) }
+    return { status: 201, body: serializeProject(gated.value) }
   }
 
-  async listProjects(organizationId: string): Promise<JsonResult> {
-    const items = await this.authManager.listProjects(organizationId)
+  async listProjects(
+    session: ConsoleSession,
+    organizationId: string
+  ): Promise<JsonResult> {
+    const gated = await this.authManager.listProjects(
+      actorFromSession(session),
+      organizationId
+    )
+    if (!gated.ok) return forbidden()
     return {
       status: 200,
-      body: { items: items.map(serializeProject) },
+      body: { items: gated.value.map(serializeProject) },
     }
   }
 

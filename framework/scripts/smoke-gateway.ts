@@ -80,7 +80,7 @@ async function main() {
         cookie,
         body: JSON.stringify({
           consoleUserId: "user_console_dev",
-          role: "developer",
+          role: "member",
         }),
       }
     )
@@ -94,7 +94,7 @@ async function main() {
     )
     assert(listMembers.status === 200, `list members: ${listMembers.status}`)
     const memberItems = listMembers.body.items as unknown[]
-    assert(memberItems.length >= 2, "expected owner + invited member")
+    assert(memberItems.length >= 2, "expected admin + invited member")
     console.log("members", listMembers.status, memberItems.length)
 
     const missingOrg = await jsonFetch(

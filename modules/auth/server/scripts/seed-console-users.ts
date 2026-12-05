@@ -18,11 +18,14 @@ const SEED_USERS = [
     email: "admin@example.com",
     name: "Admin",
     password: SEED_PASSWORD,
+    /** Platform Super admin for local dogfood. */
+    superAdmin: true,
   },
   {
     email: "member@example.com",
     name: "Member",
     password: SEED_PASSWORD,
+    superAdmin: false,
   },
 ] as const
 
@@ -57,20 +60,28 @@ async function main(): Promise<void> {
         .where(eq(user.email, seed.email))
         .limit(1)
 
-      if (existing) {
-        console.log(`skip ${seed.email} (${existing.id})`)
-        continue
+      let userId = existing?.id
+      if (!userId) {
+        const result = await auth.api.signUpEmail({
+          body: {
+            email: seed.email,
+            password: seed.password,
+            name: seed.name,
+          },
+        })
+        userId = result.user.id
+        console.log(`created ${seed.email} (${userId})`)
+      } else {
+        console.log(`skip create ${seed.email} (${userId})`)
       }
 
-      const result = await auth.api.signUpEmail({
-        body: {
-          email: seed.email,
-          password: seed.password,
-          name: seed.name,
-        },
-      })
-
-      console.log(`created ${seed.email} (${result.user.id})`)
+      await consoleDb
+        .update(user)
+        .set({ superAdmin: seed.superAdmin })
+        .where(eq(user.id, userId))
+      if (seed.superAdmin) {
+        console.log(`super admin: ${seed.email}`)
+      }
     }
 
     console.log(`password for all seeds: ${SEED_PASSWORD}`)

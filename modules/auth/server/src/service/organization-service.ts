@@ -31,16 +31,26 @@ export type MemberMutationResult =
   | { ok: true; member: OrganizationMemberEntity }
   | { ok: false; error: "MEMBER_NOT_FOUND" }
 
+export type CreateOrganizationResult =
+  | { ok: true; organization: OrganizationEntity }
+  | { ok: false; error: "SLUG_TAKEN" }
+
 export class OrganizationService {
   constructor(private readonly organizationDao: IOrganizationDao) {}
 
   async createOrganization(
     input: CreateOrganizationInput
-  ): Promise<OrganizationEntity> {
+  ): Promise<CreateOrganizationResult> {
+    const slug = slugify(input.name)
+    const existing = await this.organizationDao.findBySlug(slug)
+    if (existing) {
+      return { ok: false, error: "SLUG_TAKEN" }
+    }
+
     const organization: OrganizationEntity = {
       id: createId("org"),
       name: input.name,
-      slug: slugify(input.name),
+      slug,
       createdAt: new Date(),
     }
 
@@ -50,12 +60,12 @@ export class OrganizationService {
       id: createId("orgmem"),
       organizationId: organization.id,
       consoleUserId: input.ownerConsoleUserId,
-      role: input.role ?? "owner",
+      role: input.role ?? "admin",
       createdAt: new Date(),
     }
     await this.organizationDao.addMember(member)
 
-    return organization
+    return { ok: true, organization }
   }
 
   async getOrganization(id: string): Promise<OrganizationEntity | null> {
@@ -126,5 +136,9 @@ export class OrganizationService {
 
     await this.organizationDao.removeMember(memberId)
     return { ok: true }
+  }
+
+  async getMember(memberId: string): Promise<OrganizationMemberEntity | null> {
+    return this.organizationDao.findMemberById(memberId)
   }
 }
