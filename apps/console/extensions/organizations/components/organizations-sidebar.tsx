@@ -6,7 +6,7 @@ export default function OrganizationsSidebar(_props: {
   return (
     <div className="flex flex-col gap-2 px-1">
       <p className="text-[11px] text-muted-foreground">
-        Team admin for the active Organization — Members and OrgRoles. Switch
+        Manage members and roles for the active Organization. Switch
         Organizations from the top bar.
       </p>
     </div>

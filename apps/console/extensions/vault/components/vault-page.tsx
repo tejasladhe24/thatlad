@@ -167,8 +167,7 @@ export default function VaultPage(): ReactElement {
             <EmptyHeader>
               <EmptyTitle>No projects yet</EmptyTitle>
               <EmptyDescription>
-                Create a Project first, then create its vault and add secret
-                handles.
+                Create a Project first, then create its vault and add secrets.
               </EmptyDescription>
             </EmptyHeader>
           </Empty>

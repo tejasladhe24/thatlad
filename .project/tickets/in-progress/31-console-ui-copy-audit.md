@@ -1,6 +1,6 @@
 # 31 — Console UI copy audit (anti–tech-slop)
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 3  
 **Depends on:** Phase 3 surfaces in flight ([19](../in-progress/19-console-phase3-ia-nav.md)–[24](../in-progress/24-console-org-gate-and-team-admin.md), [22](../in-progress/22-console-vault-ui.md))
 

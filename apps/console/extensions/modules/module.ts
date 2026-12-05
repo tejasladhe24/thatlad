@@ -14,7 +14,7 @@ export default defineExtension(
     activitySection: "primary",
     rightSheet: {
       label: "Module help",
-      description: "What each v1 platform module unlocks",
+      description: "What each module does",
       icon: "SquaresFour",
     },
   },

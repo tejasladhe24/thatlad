@@ -2,9 +2,9 @@ import { V1_MODULE_IDS } from "@thatlad/config"
 import { Badge } from "@workspace/ui/components/badge"
 
 const MODULE_BLURBS: Record<string, string> = {
-  auth: "Console + app auth (Organizations, Workspaces, roles).",
-  database: "BYO business DB connections for a Project.",
-  deployments: "OCI build + cloud adapters (Cloudflare first).",
+  auth: "Sign-in for the console and your apps.",
+  database: "Connect a database to a Project.",
+  deployments: "Build and deploy your Project.",
 }
 
 export default function ModulesRightSheet(_props: { extensionId: string }) {

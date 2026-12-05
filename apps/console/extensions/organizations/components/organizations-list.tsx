@@ -81,8 +81,7 @@ export function OrganizationsList(): ReactElement {
             Organizations
           </h1>
           <p className="text-sm text-muted-foreground">
-            Plane A — console Organizations your clients join (like a Vercel
-            team).
+            Organizations your team uses to collaborate in the console.
           </p>
         </div>
         {listActions.length > 0 ? (
@@ -114,7 +113,7 @@ export function OrganizationsList(): ReactElement {
         <CardHeader>
           <CardTitle>Create organization</CardTitle>
           <CardDescription>
-            Owners become the first Organization Member with the owner role.
+            You’ll be the owner of the new Organization.
           </CardDescription>
         </CardHeader>
         <CardContent>

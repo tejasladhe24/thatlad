@@ -100,8 +100,8 @@ export function CreateProjectVaultDialog({
         <DialogHeader>
           <DialogTitle>Create project vault</DialogTitle>
           <DialogDescription>
-            Each Project has one vault. Pick a backend — only File can store
-            secrets today; other providers are stubs until later tickets.
+            Each Project has one vault. Choose where secrets are stored — only
+            File is available right now.
           </DialogDescription>
         </DialogHeader>
         <form
@@ -126,7 +126,7 @@ export function CreateProjectVaultDialog({
                 return (
                   <Field data-invalid={isInvalid || undefined}>
                     <FieldLabel htmlFor="create-vault-backend">
-                      Backend
+                      Storage
                     </FieldLabel>
                     <select
                       id="create-vault-backend"

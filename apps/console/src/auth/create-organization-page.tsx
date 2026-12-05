@@ -76,8 +76,7 @@ export function CreateOrganizationPage({
             Create an Organization
           </h1>
           <p className="text-sm text-muted-foreground">
-            Console Organizations are Plane A client boundaries. You become the
-            first Member with the owner role.
+            Create an Organization for your team. You’ll be the owner.
           </p>
         </div>
         <form

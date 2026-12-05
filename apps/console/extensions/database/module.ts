@@ -7,13 +7,13 @@ import DatabaseSidebar from "./components/database-sidebar"
 export default defineExtension(
   {
     name: "Database",
-    description: "Register BYO business database connections for a Project",
+    description: "Connect a Postgres database to a Project",
     order: 70,
     icon: "Database",
     activitySection: "primary",
     rightSheet: {
       label: "Connection help",
-      description: "How BYO connection refs stay opaque after save",
+      description: "How database connections work",
       icon: "Database",
     },
   },

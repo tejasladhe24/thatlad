@@ -135,8 +135,7 @@ export function EditVaultEntryDialog({
         <DialogHeader>
           <DialogTitle>Edit vault entry</DialogTitle>
           <DialogDescription>
-            Leave value blank to keep the current secret. A new value is vaulted
-            once and never shown again.
+            Leave the value blank to keep the current secret.
           </DialogDescription>
         </DialogHeader>
         <form
