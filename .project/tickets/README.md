@@ -49,6 +49,7 @@ Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) alrea
 
 Console primary surfaces and rail order: [../console-ia.md](../console-ia.md).
 
+<!-- prettier-ignore -->
 19. Console Phase 3 IA / primary navigation (Projects, Deployments, Vault, Storage)
 20. Console Projects overview UI
 21. Console Deployments UI
@@ -65,6 +66,7 @@ Stubs live in [`packages/vault/src/backends`](../../packages/vault/src/backends)
 
 > **Numbering note:** `dev` also shipped ticket files `25-vault-file-secret-backend` … `28` / `30` while this branch keeps **25** for local stack. Renumber the vault-backend files when landing / reconciling so prefixes stay unique.
 
+<!-- prettier-ignore -->
 25. Vault file secret backend (implement + DI wiring) — file `todo/25-vault-file-secret-backend.md`
 26. Vault Cloudflare secrets backend
 27. Vault AWS Secrets Manager backend
@@ -73,6 +75,7 @@ Stubs live in [`packages/vault/src/backends`](../../packages/vault/src/backends)
 
 ### Phase 4 — docs
 
+<!-- prettier-ignore -->
 32. Framework docs app (`apps/docs`) — thatlad-as-framework documentation site
 33. Project docs view (`/docs`) — Mintlify-like docs UI inside a Project app
 
