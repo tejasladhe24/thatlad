@@ -23,7 +23,7 @@ import { Input } from "@workspace/ui/components/input"
 import { Textarea } from "@workspace/ui/components/textarea"
 
 import { useConsoleHost } from "@/host"
-import { toastAuthError } from "@/lib/auth-errors"
+import { reportError } from "@thatlad/framework/shell"
 
 import { organizationPermissionGroupPath } from "../utils/organization-paths"
 import { formatFieldErrors, zodFieldErrors } from "../utils/form-utils"
@@ -67,7 +67,7 @@ export function CreatePermissionGroupDialog({
           href: organizationPermissionGroupPath(group.id),
         })
       } catch (err) {
-        toastAuthError(err, "Couldn’t create permission group")
+        reportError(err, "Couldn’t create permission group")
       }
     },
   })

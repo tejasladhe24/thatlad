@@ -2,6 +2,7 @@ import { useForm } from "@tanstack/react-form"
 import { useState, type ReactElement } from "react"
 import { z } from "zod"
 
+import { reportError } from "@thatlad/framework/shell"
 import { Button } from "@workspace/ui/components/button"
 import {
   Field,
@@ -47,7 +48,6 @@ function formatFieldErrors(errors: unknown[]): string {
 
 export function LoginPage(): ReactElement {
   const [mode, setMode] = useState<Mode>("sign-in")
-  const [serverError, setServerError] = useState<string | null>(null)
 
   const form = useForm({
     defaultValues: {
@@ -71,7 +71,6 @@ export function LoginPage(): ReactElement {
       },
     },
     onSubmit: async ({ value }) => {
-      setServerError(null)
       if (mode === "sign-up") {
         const result = await authClient.signUp.email({
           email: value.email.trim(),
@@ -79,7 +78,7 @@ export function LoginPage(): ReactElement {
           name: value.name.trim(),
         })
         if (result.error) {
-          setServerError(result.error.message ?? "Sign up failed")
+          reportError(result.error.message ?? "Sign up failed")
         }
         return
       }
@@ -89,7 +88,7 @@ export function LoginPage(): ReactElement {
         password: value.password,
       })
       if (result.error) {
-        setServerError(result.error.message ?? "Sign in failed")
+        reportError(result.error.message ?? "Sign in failed")
       }
     },
   })
@@ -201,10 +200,6 @@ export function LoginPage(): ReactElement {
             </form.Field>
           </FieldGroup>
 
-          {serverError ? (
-            <p className="text-sm text-destructive">{serverError}</p>
-          ) : null}
-
           <form.Subscribe selector={(state) => state.isSubmitting}>
             {(isSubmitting) => (
               <Button type="submit" className="w-full" disabled={isSubmitting}>
@@ -223,7 +218,6 @@ export function LoginPage(): ReactElement {
                 className="text-foreground underline-offset-4 hover:underline"
                 onClick={() => {
                   setMode("sign-up")
-                  setServerError(null)
                 }}
               >
                 Sign up
@@ -237,7 +231,6 @@ export function LoginPage(): ReactElement {
                 className="text-foreground underline-offset-4 hover:underline"
                 onClick={() => {
                   setMode("sign-in")
-                  setServerError(null)
                 }}
               >
                 Sign in

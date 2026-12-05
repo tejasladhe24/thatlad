@@ -8,6 +8,7 @@ import {
   usePlatformClient,
   type Project,
 } from "@thatlad/framework/client"
+import { reportError } from "@thatlad/framework/shell"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -51,7 +52,6 @@ export default function DatabasePage(): ReactElement {
   const [projects, setProjects] = useState<Project[]>([])
   const [projectId, setProjectId] = useState("")
   const [connections, setConnections] = useState<DatabaseConnectionRef[]>([])
-  const [error, setError] = useState<string | null>(null)
 
   const refreshConnections = useCallback(
     async (nextProjectId: string) => {
@@ -80,7 +80,7 @@ export default function DatabasePage(): ReactElement {
         })
       } catch (err) {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load")
+          reportError(err, "Failed to load")
         }
       }
     })()
@@ -96,9 +96,7 @@ export default function DatabasePage(): ReactElement {
         await refreshConnections(projectId)
       } catch (err) {
         if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : "Failed to load connections"
-          )
+          reportError(err, "Failed to load connections")
         }
       }
     })()
@@ -121,7 +119,6 @@ export default function DatabasePage(): ReactElement {
     },
     onSubmit: async ({ value }) => {
       if (!projectId) return
-      setError(null)
       try {
         await database.registerConnection({
           projectId,
@@ -132,7 +129,7 @@ export default function DatabasePage(): ReactElement {
         form.reset()
         await refreshConnections(projectId)
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Register failed")
+        reportError(err, "Register failed")
       }
     },
   })
@@ -266,8 +263,6 @@ export default function DatabasePage(): ReactElement {
           </form>
         </CardContent>
       </Card>
-
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
 
       {connections.length === 0 ? (
         <Empty className="border border-dashed border-border">

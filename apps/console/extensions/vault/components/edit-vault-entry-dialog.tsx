@@ -7,6 +7,7 @@ import {
   useEnvironmentsClient,
   useVaultClient,
 } from "@thatlad/framework/client"
+import { reportError } from "@thatlad/framework/shell"
 import { VAULT_SECRET_MIN_LENGTH } from "@thatlad/vault"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -68,7 +69,6 @@ type EditVaultEntryDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   onUpdated: () => Promise<void>
-  onError: (message: string) => void
 }
 
 export function EditVaultEntryDialog({
@@ -76,7 +76,6 @@ export function EditVaultEntryDialog({
   open,
   onOpenChange,
   onUpdated,
-  onError,
 }: EditVaultEntryDialogProps): ReactElement {
   const vault = useVaultClient()
   const environmentsClient = useEnvironmentsClient()
@@ -111,7 +110,7 @@ export function EditVaultEntryDialog({
         onOpenChange(false)
         await onUpdated()
       } catch (err) {
-        onError(err instanceof Error ? err.message : "Update failed")
+        reportError(err, "Update failed")
       }
     },
   })
@@ -137,16 +136,14 @@ export function EditVaultEntryDialog({
       } catch (err) {
         if (!cancelled) {
           setProjectEnvironments([])
-          onError(
-            err instanceof Error ? err.message : "Failed to load environments"
-          )
+          reportError(err, "Failed to load environments")
         }
       }
     })()
     return () => {
       cancelled = true
     }
-  }, [open, entry, form, environmentsClient, onError])
+  }, [open, entry, form, environmentsClient])
 
   const environmentItems: EnvironmentOption[] = useMemo(
     () =>

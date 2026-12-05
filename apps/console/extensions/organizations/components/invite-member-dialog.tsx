@@ -22,7 +22,7 @@ import {
 import { Input } from "@workspace/ui/components/input"
 
 import { useConsoleHost } from "@/host"
-import { toastAuthError } from "@/lib/auth-errors"
+import { reportError } from "@thatlad/framework/shell"
 
 import { formatFieldErrors, zodFieldErrors } from "../utils/form-utils"
 
@@ -70,7 +70,7 @@ export function InviteMemberDialog({
         onOpenChange(false)
         await onInvited()
       } catch (err) {
-        toastAuthError(err, "Invite failed")
+        reportError(err, "Invite failed")
       }
     },
   })

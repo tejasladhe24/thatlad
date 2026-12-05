@@ -4,6 +4,7 @@ import { z } from "zod"
 
 import type { ProjectEnvironment } from "@thatlad/environments"
 import { useEnvironmentsClient } from "@thatlad/framework/client"
+import { reportError } from "@thatlad/framework/shell"
 import { Button } from "@workspace/ui/components/button"
 import {
   Dialog,
@@ -49,7 +50,6 @@ type CreateEnvironmentDialogProps = {
   /** When set, create a new environment branched from this one. */
   baseEnvironment?: ProjectEnvironment | null
   onCreated: () => Promise<void>
-  onError: (message: string) => void
 }
 
 function defaultsFromBase(base: ProjectEnvironment | null | undefined): {
@@ -75,7 +75,6 @@ export function CreateEnvironmentDialog({
   projectId,
   baseEnvironment = null,
   onCreated,
-  onError,
 }: CreateEnvironmentDialogProps): ReactElement {
   const environments = useEnvironmentsClient()
   const branching = baseEnvironment !== null
@@ -91,7 +90,7 @@ export function CreateEnvironmentDialog({
     },
     onSubmit: async ({ value }) => {
       if (!organizationId || !projectId) {
-        onError("Project is required")
+        reportError("Project is required")
         return
       }
       try {
@@ -106,7 +105,7 @@ export function CreateEnvironmentDialog({
         onOpenChange(false)
         await onCreated()
       } catch (err) {
-        onError(err instanceof Error ? err.message : "Create failed")
+        reportError(err, "Create failed")
       }
     },
   })

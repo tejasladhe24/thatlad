@@ -27,7 +27,7 @@ import {
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
 
-import { toastAuthError } from "@/lib/auth-errors"
+import { reportError } from "@thatlad/framework/shell"
 
 import { orgListActions } from "../contribution-points"
 import { formatFieldErrors, zodFieldErrors } from "../utils/form-utils"
@@ -49,7 +49,7 @@ export function OrganizationsList(): ReactElement {
 
   useEffect(() => {
     void refresh().catch((err: unknown) => {
-      toastAuthError(err, "Failed to load Organizations")
+      reportError(err, "Failed to load Organizations")
     })
   }, [refresh])
 
@@ -68,7 +68,7 @@ export function OrganizationsList(): ReactElement {
         form.reset()
         await refresh()
       } catch (err) {
-        toastAuthError(err, "Couldn’t create Organization")
+        reportError(err, "Couldn’t create Organization")
       }
     },
   })

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, type ReactElement } from "react"
 import { z } from "zod"
 
 import type { ProjectEnvironment } from "@thatlad/environments"
+import { reportError } from "@thatlad/framework/shell"
 import { Button } from "@workspace/ui/components/button"
 import {
   Dialog,
@@ -62,7 +63,6 @@ type SyncEnvironmentsDialogProps = {
   projectName: string
   environments: ProjectEnvironment[]
   onSynced: (link: ProjectGitLink) => void
-  onError: (message: string) => void
 }
 
 export function SyncEnvironmentsDialog({
@@ -72,7 +72,6 @@ export function SyncEnvironmentsDialog({
   projectName,
   environments,
   onSynced,
-  onError,
 }: SyncEnvironmentsDialogProps): ReactElement {
   const [step, setStep] = useState<SyncStep>("provider")
   const [link, setLink] = useState<ProjectGitLink | null>(null)
@@ -164,7 +163,7 @@ export function SyncEnvironmentsDialog({
       setLink(next)
       setStep("mode")
     } catch (err) {
-      onError(err instanceof Error ? err.message : "Could not connect")
+      reportError(err, "Could not connect")
     }
   }
 
@@ -176,7 +175,7 @@ export function SyncEnvironmentsDialog({
       onSynced(next)
       onOpenChange(false)
     } catch (err) {
-      onError(err instanceof Error ? err.message : "Sync failed")
+      reportError(err, "Sync failed")
     } finally {
       setBusy(false)
     }

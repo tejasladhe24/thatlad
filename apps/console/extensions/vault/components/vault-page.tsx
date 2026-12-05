@@ -13,6 +13,7 @@ import {
   useVaultClient,
   type Project,
 } from "@thatlad/framework/client"
+import { reportError } from "@thatlad/framework/shell"
 import type { ProjectVault, VaultEntry } from "@thatlad/vault"
 import {
   Empty,
@@ -52,7 +53,6 @@ export default function VaultPage(): ReactElement {
   const [entries, setEntries] = useState<VaultEntry[]>([])
   const [projectVaults, setProjectVaults] = useState<ProjectVault[]>([])
   const [environments, setEnvironments] = useState<ProjectEnvironment[]>([])
-  const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
 
   const [createVaultProjectId, setCreateVaultProjectId] = useState<
@@ -68,7 +68,6 @@ export default function VaultPage(): ReactElement {
 
   const refresh = useCallback(async () => {
     setLoading(true)
-    setError(null)
     try {
       const projectResult = await platform.listProjects(organizationId)
       setProjects(projectResult.items)
@@ -79,7 +78,7 @@ export default function VaultPage(): ReactElement {
       }))
     } catch (err) {
       setProjects([])
-      setError(err instanceof Error ? err.message : "Failed to load projects")
+      reportError(err, "Failed to load projects")
     }
 
     try {
@@ -102,7 +101,7 @@ export default function VaultPage(): ReactElement {
       setEntries([])
       setProjectVaults([])
       setEnvironments([])
-      setError(err instanceof Error ? err.message : "Failed to load vault")
+      reportError(err, "Failed to load vault")
     } finally {
       setLoading(false)
     }
@@ -183,8 +182,6 @@ export default function VaultPage(): ReactElement {
           onFiltersChange={setFilters}
         />
 
-        {error ? <p className="text-sm text-destructive">{error}</p> : null}
-
         {loading ? (
           <p className="text-sm text-muted-foreground">Loading…</p>
         ) : projects.length === 0 ? (
@@ -226,7 +223,6 @@ export default function VaultPage(): ReactElement {
         organizationId={organizationId}
         project={createVaultProject}
         onCreated={refresh}
-        onError={setError}
       />
 
       <MigrateProjectVaultDialog
@@ -237,7 +233,6 @@ export default function VaultPage(): ReactElement {
         project={migrateVaultProject}
         vault={migrateVault}
         onMigrated={refresh}
-        onError={setError}
       />
 
       <CreateVaultEntryDialog
@@ -248,7 +243,6 @@ export default function VaultPage(): ReactElement {
         organizationId={organizationId}
         projects={createEntryProjects}
         onCreated={refresh}
-        onError={setError}
       />
 
       <EditVaultEntryDialog
@@ -258,7 +252,6 @@ export default function VaultPage(): ReactElement {
           if (!open) setEditEntry(null)
         }}
         onUpdated={refresh}
-        onError={setError}
       />
     </div>
   )

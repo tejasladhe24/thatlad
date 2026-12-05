@@ -4,6 +4,7 @@ import { z } from "zod"
 
 import type { Project } from "@thatlad/framework/client"
 import { useVaultClient } from "@thatlad/framework/client"
+import { reportError } from "@thatlad/framework/shell"
 import {
   VAULT_BACKEND_IDS,
   type ProjectVault,
@@ -48,7 +49,6 @@ type MigrateProjectVaultDialogProps = {
   project: Project | null
   vault: ProjectVault | null
   onMigrated: () => Promise<void>
-  onError: (message: string) => void
 }
 
 export function MigrateProjectVaultDialog({
@@ -57,7 +57,6 @@ export function MigrateProjectVaultDialog({
   project,
   vault,
   onMigrated,
-  onError,
 }: MigrateProjectVaultDialogProps): ReactElement {
   const vaultClient = useVaultClient()
 
@@ -74,7 +73,7 @@ export function MigrateProjectVaultDialog({
     },
     onSubmit: async ({ value }) => {
       if (!project || !vault) {
-        onError("Vault is required")
+        reportError("Vault is required")
         return
       }
       try {
@@ -86,7 +85,7 @@ export function MigrateProjectVaultDialog({
         onOpenChange(false)
         await onMigrated()
       } catch (err) {
-        onError(err instanceof Error ? err.message : "Migrate failed")
+        reportError(err, "Migrate failed")
       }
     },
   })

@@ -4,6 +4,7 @@ import { z } from "zod"
 
 import type { ProjectEnvironment } from "@thatlad/environments"
 import { useEnvironmentsClient } from "@thatlad/framework/client"
+import { reportError } from "@thatlad/framework/shell"
 import { Button } from "@workspace/ui/components/button"
 import {
   Dialog,
@@ -45,7 +46,6 @@ type EditEnvironmentDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   onUpdated: () => Promise<void>
-  onError: (message: string) => void
 }
 
 export function EditEnvironmentDialog({
@@ -53,7 +53,6 @@ export function EditEnvironmentDialog({
   open,
   onOpenChange,
   onUpdated,
-  onError,
 }: EditEnvironmentDialogProps): ReactElement {
   const environments = useEnvironmentsClient()
 
@@ -83,7 +82,7 @@ export function EditEnvironmentDialog({
         onOpenChange(false)
         await onUpdated()
       } catch (err) {
-        onError(err instanceof Error ? err.message : "Update failed")
+        reportError(err, "Update failed")
       }
     },
   })

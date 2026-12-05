@@ -33,7 +33,7 @@ import {
 import { Textarea } from "@workspace/ui/components/textarea"
 
 import { useConsoleHost } from "@/host"
-import { toastAuthError } from "@/lib/auth-errors"
+import { reportError } from "@thatlad/framework/shell"
 import { usePermissions } from "@/permissions/can"
 
 import { organizationPermissionGroupsPath } from "../utils/organization-paths"
@@ -83,7 +83,7 @@ export function PermissionGroupEditorView({
     setLoadFailed(false)
     void load().catch((err: unknown) => {
       setLoadFailed(true)
-      toastAuthError(err, "Failed to load group")
+      reportError(err, "Failed to load group")
     })
   }, [load])
 
@@ -121,7 +121,7 @@ export function PermissionGroupEditorView({
         setSelectedPermissions(updatedPermissions.permissions)
         await refetchPermissions()
       } catch (err) {
-        toastAuthError(err, "Failed to save permission group")
+        reportError(err, "Failed to save permission group")
       }
     },
   })
@@ -176,7 +176,7 @@ export function PermissionGroupEditorView({
       setGroup(updated)
       await refetchPermissions()
     } catch (err) {
-      toastAuthError(err, "Failed to update members")
+      reportError(err, "Failed to update members")
     } finally {
       setMemberBusyId(null)
     }

@@ -11,7 +11,7 @@ import {
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
 
-import { toastAuthError } from "@/lib/auth-errors"
+import { reportError } from "@thatlad/framework/shell"
 
 const schema = z.object({
   name: z.string().trim().min(1, "Organization name is required"),
@@ -60,7 +60,7 @@ export function CreateOrganizationPage({
       try {
         await onCreate(value.name.trim())
       } catch (err) {
-        toastAuthError(err, "Failed to create Organization")
+        reportError(err, "Failed to create Organization")
       }
     },
   })

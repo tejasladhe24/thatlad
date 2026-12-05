@@ -4,6 +4,7 @@ import { z } from "zod"
 
 import type { Project } from "@thatlad/framework/client"
 import { useVaultClient } from "@thatlad/framework/client"
+import { reportError } from "@thatlad/framework/shell"
 import { VAULT_BACKEND_IDS, type VaultBackendId } from "@thatlad/vault"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -44,7 +45,6 @@ type CreateProjectVaultDialogProps = {
   organizationId: string
   project: Project | null
   onCreated: () => Promise<void>
-  onError: (message: string) => void
 }
 
 export function CreateProjectVaultDialog({
@@ -53,7 +53,6 @@ export function CreateProjectVaultDialog({
   organizationId,
   project,
   onCreated,
-  onError,
 }: CreateProjectVaultDialogProps): ReactElement {
   const vault = useVaultClient()
 
@@ -70,7 +69,7 @@ export function CreateProjectVaultDialog({
     },
     onSubmit: async ({ value }) => {
       if (!organizationId || !project) {
-        onError("Project is required")
+        reportError("Project is required")
         return
       }
       try {
@@ -83,7 +82,7 @@ export function CreateProjectVaultDialog({
         onOpenChange(false)
         await onCreated()
       } catch (err) {
-        onError(err instanceof Error ? err.message : "Create vault failed")
+        reportError(err, "Create vault failed")
       }
     },
   })

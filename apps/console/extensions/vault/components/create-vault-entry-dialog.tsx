@@ -5,6 +5,7 @@ import { z } from "zod"
 import type { ProjectEnvironment } from "@thatlad/environments"
 import { useEnvironmentsClient, type Project } from "@thatlad/framework/client"
 import { useVaultClient } from "@thatlad/framework/client"
+import { reportError } from "@thatlad/framework/shell"
 import { VAULT_SECRET_MIN_LENGTH } from "@thatlad/vault"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -56,7 +57,6 @@ type CreateVaultEntryDialogProps = {
   organizationId: string
   projects: Project[]
   onCreated: () => Promise<void>
-  onError: (message: string) => void
 }
 
 export function CreateVaultEntryDialog({
@@ -65,7 +65,6 @@ export function CreateVaultEntryDialog({
   organizationId,
   projects,
   onCreated,
-  onError,
 }: CreateVaultEntryDialogProps): ReactElement {
   const vault = useVaultClient()
   const environmentsClient = useEnvironmentsClient()
@@ -104,7 +103,7 @@ export function CreateVaultEntryDialog({
     },
     onSubmit: async ({ value }) => {
       if (!organizationId) {
-        onError("Organization is required")
+        reportError("Organization is required")
         return
       }
       try {
@@ -119,7 +118,7 @@ export function CreateVaultEntryDialog({
         onOpenChange(false)
         await onCreated()
       } catch (err) {
-        onError(err instanceof Error ? err.message : "Create failed")
+        reportError(err, "Create failed")
       }
     },
   })
@@ -155,9 +154,7 @@ export function CreateVaultEntryDialog({
       } catch (err) {
         if (!cancelled) {
           setProjectEnvironments([])
-          onError(
-            err instanceof Error ? err.message : "Failed to load environments"
-          )
+          reportError(err, "Failed to load environments")
         }
       } finally {
         if (!cancelled) setLoadingEnvironments(false)
@@ -166,7 +163,7 @@ export function CreateVaultEntryDialog({
     return () => {
       cancelled = true
     }
-  }, [open, selectedProjectId, environmentsClient, form, onError])
+  }, [open, selectedProjectId, environmentsClient, form])
 
   const environmentItems: EnvironmentOption[] = useMemo(
     () =>

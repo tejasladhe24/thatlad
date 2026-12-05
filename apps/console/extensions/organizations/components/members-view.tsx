@@ -9,7 +9,7 @@ import {
 import { PERMISSION_WILDCARD } from "@thatlad/config"
 
 import { useConsoleHost } from "@/host"
-import { toastAuthError } from "@/lib/auth-errors"
+import { reportError } from "@thatlad/framework/shell"
 import { usePermissions } from "@/permissions/can"
 
 import { memberDisplayName } from "../utils/member-display"
@@ -32,7 +32,7 @@ export function MembersView(): ReactElement {
 
   useEffect(() => {
     void refreshMembers().catch((err: unknown) => {
-      toastAuthError(err, "Failed to load members")
+      reportError(err, "Failed to load members")
     })
   }, [refreshMembers])
 
@@ -46,7 +46,7 @@ export function MembersView(): ReactElement {
       await platform.updateMember(organizationId, member.id, { role })
       await refreshMembers()
     } catch (err) {
-      toastAuthError(err, "Failed to update role")
+      reportError(err, "Failed to update role")
     } finally {
       setBusyMemberId(null)
     }
@@ -65,7 +65,7 @@ export function MembersView(): ReactElement {
       await platform.removeMember(organizationId, member.id)
       await refreshMembers()
     } catch (err) {
-      toastAuthError(err, "Failed to remove member")
+      reportError(err, "Failed to remove member")
     } finally {
       setBusyMemberId(null)
     }

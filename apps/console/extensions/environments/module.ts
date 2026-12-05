@@ -1,6 +1,8 @@
 import { defineExtension } from "@thatlad/framework/extensions"
+import { errorMessages } from "@thatlad/framework/shell"
 
 import EnvironmentsPage from "./components/environments-page"
+import { environmentErrorMessages } from "./error-messages"
 
 export default defineExtension(
   {
@@ -12,5 +14,6 @@ export default defineExtension(
   },
   (contribute) => {
     contribute("page", EnvironmentsPage)
+    contribute(errorMessages, environmentErrorMessages)
   }
 )

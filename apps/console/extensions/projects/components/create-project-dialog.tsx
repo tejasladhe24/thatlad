@@ -3,6 +3,7 @@ import { useEffect, type ReactElement } from "react"
 import { z } from "zod"
 
 import { usePlatformClient } from "@thatlad/framework/client"
+import { reportError } from "@thatlad/framework/shell"
 import { Button } from "@workspace/ui/components/button"
 import {
   Dialog,
@@ -34,7 +35,6 @@ type CreateProjectDialogProps = {
   onOpenChange: (open: boolean) => void
   organizationId: string
   onCreated: () => Promise<void>
-  onError: (message: string) => void
 }
 
 export function CreateProjectDialog({
@@ -42,7 +42,6 @@ export function CreateProjectDialog({
   onOpenChange,
   organizationId,
   onCreated,
-  onError,
 }: CreateProjectDialogProps): ReactElement {
   const platform = usePlatformClient()
 
@@ -57,7 +56,7 @@ export function CreateProjectDialog({
     },
     onSubmit: async ({ value }) => {
       if (!organizationId) {
-        onError("Organization is required")
+        reportError("Organization is required")
         return
       }
       try {
@@ -70,7 +69,7 @@ export function CreateProjectDialog({
         onOpenChange(false)
         await onCreated()
       } catch (err) {
-        onError(err instanceof Error ? err.message : "Create failed")
+        reportError(err, "Create failed")
       }
     },
   })

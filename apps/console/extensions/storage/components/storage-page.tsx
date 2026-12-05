@@ -23,7 +23,6 @@ export default function StoragePage(): ReactElement {
   const { organizationId } = useConsoleHost()
   const [query, setQuery] = useState("")
   const [createOpen, setCreateOpen] = useState(false)
-  const [error, setError] = useState<string | null>(null)
   const [revision, setRevision] = useState(0)
 
   const stores = useMemo(() => {
@@ -59,8 +58,6 @@ export default function StoragePage(): ReactElement {
         />
       </div>
 
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
-
       {stores.length === 0 ? (
         <Empty className="border border-dashed border-border">
           <EmptyHeader>
@@ -94,10 +91,8 @@ export default function StoragePage(): ReactElement {
         onOpenChange={setCreateOpen}
         organizationId={organizationId}
         onCreated={() => {
-          setError(null)
           setRevision((value) => value + 1)
         }}
-        onError={(message) => setError(message)}
       />
     </div>
   )
