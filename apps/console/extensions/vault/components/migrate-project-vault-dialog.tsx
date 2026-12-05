@@ -105,10 +105,9 @@ export function MigrateProjectVaultDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Migrate vault backend</DialogTitle>
+          <DialogTitle>Change vault storage</DialogTitle>
           <DialogDescription>
-            Copies existing secrets to the target backend, then updates this
-            Project’s vault. Stub backends fail cleanly without changing refs.
+            Move this Project’s secrets to a different storage option.
           </DialogDescription>
         </DialogHeader>
         <form
@@ -126,7 +125,7 @@ export function MigrateProjectVaultDialog({
               <p className="text-sm">{project?.name ?? "—"}</p>
             </Field>
             <Field>
-              <FieldLabel>Current backend</FieldLabel>
+              <FieldLabel>Current storage</FieldLabel>
               <p className="text-sm">
                 {vault ? BACKEND_LABEL[vault.backendId] : "—"}
               </p>
@@ -139,7 +138,7 @@ export function MigrateProjectVaultDialog({
                 return (
                   <Field data-invalid={isInvalid || undefined}>
                     <FieldLabel htmlFor="migrate-vault-backend">
-                      Target backend
+                      New storage
                     </FieldLabel>
                     <select
                       id="migrate-vault-backend"

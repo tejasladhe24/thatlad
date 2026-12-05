@@ -35,7 +35,7 @@ import { useConsoleHost } from "@/host"
 import { formatFieldErrors, zodFieldErrors } from "../utils/form-utils"
 
 const inviteSchema = z.object({
-  consoleUserId: z.string().trim().min(1, "ConsoleUser id is required"),
+  consoleUserId: z.string().trim().min(1, "User ID is required"),
   role: z.enum(ORG_ROLES),
 })
 
@@ -127,8 +127,7 @@ export function MembersView(): ReactElement {
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold tracking-tight">Members</h1>
         <p className="text-sm text-muted-foreground">
-          Plane A — invite console collaborators, set OrgRole, or remove a
-          Member from the active Organization.
+          Invite collaborators, change roles, or remove members.
         </p>
       </div>
 
@@ -136,7 +135,7 @@ export function MembersView(): ReactElement {
         <CardHeader>
           <CardTitle>Invite member</CardTitle>
           <CardDescription>
-            Invite by ConsoleUser id and OrgRole (owner, admin, or developer).
+            Invite by user ID and choose a role: owner, admin, or developer.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -157,7 +156,7 @@ export function MembersView(): ReactElement {
                   return (
                     <Field data-invalid={isInvalid || undefined}>
                       <FieldLabel htmlFor="invite-console-user-id">
-                        ConsoleUser id
+                        User ID
                       </FieldLabel>
                       <div className="flex gap-2">
                         <Input
@@ -197,7 +196,7 @@ export function MembersView(): ReactElement {
                     field.state.meta.isTouched && !field.state.meta.isValid
                   return (
                     <Field data-invalid={isInvalid || undefined}>
-                      <FieldLabel htmlFor="invite-role">OrgRole</FieldLabel>
+                      <FieldLabel htmlFor="invite-role">Role</FieldLabel>
                       <select
                         id="invite-role"
                         value={field.state.value}
@@ -265,7 +264,7 @@ export function MembersView(): ReactElement {
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant="outline">{member.role}</Badge>
                       <select
-                        aria-label={`OrgRole for ${member.consoleUserId}`}
+                        aria-label={`Role for ${member.consoleUserId}`}
                         value={member.role}
                         disabled={busy}
                         onChange={(event) =>

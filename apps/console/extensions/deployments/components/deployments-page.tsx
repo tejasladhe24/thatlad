@@ -91,8 +91,7 @@ export default function DeploymentsPage(): ReactElement {
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold tracking-tight">Deployments</h1>
         <p className="text-sm text-muted-foreground">
-          Project deploy history across this Organization. Lists fill in after
-          the build adapter lands — nothing here is a live cloud deploy.
+          Deploy history for Projects in this Organization. Coming soon.
         </p>
       </div>
 
@@ -108,9 +107,7 @@ export default function DeploymentsPage(): ReactElement {
           <EmptyHeader>
             <EmptyTitle>No deployments yet</EmptyTitle>
             <EmptyDescription>
-              Deploys will appear here once Project builds and cloud adapters
-              ship. This surface is Project-scoped (Plane A) and does not imply
-              a successful release.
+              Deployments will show up here once builds are available.
             </EmptyDescription>
           </EmptyHeader>
         </Empty>

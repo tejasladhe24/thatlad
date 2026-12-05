@@ -5,7 +5,7 @@ import VaultPage from "./components/vault-page"
 export default defineExtension(
   {
     name: "Vault",
-    description: "Manage opaque secret handles for Projects",
+    description: "Store and manage secrets for your Projects",
     order: 30,
     icon: "Lock",
     activitySection: "primary",

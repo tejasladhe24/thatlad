@@ -22,8 +22,8 @@ export function ConsoleHomeDashboard(): ReactElement {
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold tracking-tight">Home</h1>
           <p className="text-sm text-muted-foreground">
-            Plane A — manage Organizations, Projects, and modules. Open an
-            extension from the activity rail or press ⌘K.
+            Manage Organizations, Projects, and modules. Open something from the
+            sidebar or press ⌘K.
           </p>
         </div>
         <Separator />

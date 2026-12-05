@@ -142,9 +142,8 @@ export default function DatabasePage(): ReactElement {
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold tracking-tight">Database</h1>
         <p className="text-sm text-muted-foreground">
-          Register BYO Postgres connections for a Project. After save, only the
-          label and opaque vault ref are shown — never the connection string.
-          General secret handles live under Vault, not here.
+          Connect Postgres databases to a Project. After you save, only the
+          label is shown — the connection string stays hidden.
         </p>
       </div>
 
@@ -152,7 +151,7 @@ export default function DatabasePage(): ReactElement {
         <CardHeader>
           <CardTitle>Project</CardTitle>
           <CardDescription>
-            Connections are scoped to one Project under the active Organization.
+            Pick which Project these connections belong to.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -184,8 +183,8 @@ export default function DatabasePage(): ReactElement {
         <CardHeader>
           <CardTitle>Register connection</CardTitle>
           <CardDescription>
-            The URL is sent once and vaulted server-side. It is not echoed back
-            in the list.
+            The connection URL is saved securely and won’t appear again in this
+            list.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -275,8 +274,7 @@ export default function DatabasePage(): ReactElement {
           <EmptyHeader>
             <EmptyTitle>No connections yet</EmptyTitle>
             <EmptyDescription>
-              Register a BYO Postgres URL for this Project to get an opaque
-              vault ref.
+              Add a Postgres connection for this Project.
             </EmptyDescription>
           </EmptyHeader>
         </Empty>

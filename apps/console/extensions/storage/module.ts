@@ -6,7 +6,7 @@ import StorageSidebar from "./components/storage-sidebar"
 export default defineExtension(
   {
     name: "Storage",
-    description: "Browse Project-connectable storage directories",
+    description: "Browse storage directories for a Project",
     order: 40,
     icon: "HardDrives",
     activitySection: "primary",

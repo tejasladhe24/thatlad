@@ -119,8 +119,7 @@ export function CreateVaultEntryDialog({
         <DialogHeader>
           <DialogTitle>Add vault entry</DialogTitle>
           <DialogDescription>
-            The value is sent once and stored in the platform vault stub. After
-            save, only the name and metadata are shown.
+            Add a secret for this Project. The value is hidden after you save.
           </DialogDescription>
         </DialogHeader>
         <form
