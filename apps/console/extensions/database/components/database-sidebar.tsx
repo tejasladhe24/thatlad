@@ -1,4 +1,3 @@
-import { Button } from "@workspace/ui/components/button"
 import { Separator } from "@workspace/ui/components/separator"
 
 export default function DatabaseSidebar(_props: { extensionId: string }) {
@@ -8,15 +7,6 @@ export default function DatabaseSidebar(_props: { extensionId: string }) {
         Manage database connections for a Project.
       </p>
       <Separator />
-      <Button
-        variant="ghost"
-        size="sm"
-        className="justify-start"
-        aria-pressed={true}
-        data-active="true"
-      >
-        Connections
-      </Button>
     </div>
   )
 }
