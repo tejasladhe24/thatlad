@@ -17,6 +17,7 @@ import {
   usePlatformClient,
   type Project,
 } from "@thatlad/framework/client"
+import { reportError } from "@thatlad/framework/shell"
 import { Button } from "@workspace/ui/components/button"
 import {
   Empty,
@@ -57,7 +58,6 @@ export default function EnvironmentsPage(): ReactElement {
   const [projects, setProjects] = useState<Project[]>([])
   const [projectId, setProjectId] = useState("")
   const [items, setItems] = useState<ProjectEnvironment[]>([])
-  const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [createOpen, setCreateOpen] = useState(false)
   const [branchFromItem, setBranchFromItem] =
@@ -91,7 +91,6 @@ export default function EnvironmentsPage(): ReactElement {
 
   const refresh = useCallback(async () => {
     setLoading(true)
-    setError(null)
     try {
       const projectResult = await platform.listProjects(organizationId)
       setProjects(projectResult.items)
@@ -105,7 +104,7 @@ export default function EnvironmentsPage(): ReactElement {
     } catch (err) {
       setProjects([])
       setItems([])
-      setError(err instanceof Error ? err.message : "Failed to load")
+      reportError(err, "Failed to load")
     } finally {
       setLoading(false)
     }
@@ -131,9 +130,7 @@ export default function EnvironmentsPage(): ReactElement {
         await refreshEnvironments(projectId)
       } catch (err) {
         if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : "Failed to load environments"
-          )
+          reportError(err, "Failed to load environments")
         }
       }
     })()
@@ -144,7 +141,6 @@ export default function EnvironmentsPage(): ReactElement {
 
   async function seedDefaults() {
     if (!projectId) return
-    setError(null)
     try {
       await environmentsClient.seedDefaults({
         organizationId,
@@ -152,23 +148,21 @@ export default function EnvironmentsPage(): ReactElement {
       })
       await refreshEnvironments(projectId)
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not add defaults")
+      reportError(err, "Could not add defaults")
     }
   }
 
   async function deleteEnvironment(item: ProjectEnvironment) {
-    setError(null)
     try {
       await environmentsClient.deleteEnvironment(item.id)
       await refreshEnvironments(projectId)
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Delete failed")
+      reportError(err, "Delete failed")
     }
   }
 
   function checkGitStatus() {
     if (!projectId) return
-    setError(null)
     setRefreshing(true)
     try {
       const report = refreshStubGitStatus({
@@ -178,7 +172,7 @@ export default function EnvironmentsPage(): ReactElement {
       setGitStatus(report)
       setGitLink(getProjectGitLink(projectId))
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not check status")
+      reportError(err, "Could not check status")
     } finally {
       setRefreshing(false)
     }
@@ -277,7 +271,6 @@ export default function EnvironmentsPage(): ReactElement {
         </select>
       </div>
 
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
       {gitStatus ? <GitStatusPanel report={gitStatus} /> : null}
 
       {loading ? (
@@ -346,11 +339,9 @@ export default function EnvironmentsPage(): ReactElement {
         projectId={projectId}
         baseEnvironment={branchFromItem}
         onCreated={async () => {
-          setError(null)
           setBranchFromItem(null)
           await refreshEnvironments(projectId)
         }}
-        onError={(message) => setError(message)}
       />
 
       <SyncEnvironmentsDialog
@@ -360,7 +351,6 @@ export default function EnvironmentsPage(): ReactElement {
         projectName={selectedProject?.name ?? ""}
         environments={items}
         onSynced={(link) => {
-          setError(null)
           setGitLink(link)
           setGitStatus(
             refreshStubGitStatus({
@@ -369,7 +359,6 @@ export default function EnvironmentsPage(): ReactElement {
             })
           )
         }}
-        onError={(message) => setError(message)}
       />
 
       <EditEnvironmentDialog
@@ -379,11 +368,9 @@ export default function EnvironmentsPage(): ReactElement {
           if (!open) setEditItem(null)
         }}
         onUpdated={async () => {
-          setError(null)
           setEditItem(null)
           await refreshEnvironments(projectId)
         }}
-        onError={(message) => setError(message)}
       />
     </div>
   )

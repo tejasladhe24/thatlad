@@ -3,7 +3,11 @@ import { createRoot } from "react-dom/client"
 import { registry } from "virtual:thatlad-registry"
 
 import "@workspace/ui/globals.css"
-import { AppRouter, ThemeProvider } from "@thatlad/framework/shell"
+import {
+  AppRouter,
+  ErrorToastDrain,
+  ThemeProvider,
+} from "@thatlad/framework/shell"
 import { Toaster, toast } from "@workspace/ui/components/toast"
 
 import { OrganizationSwitcher } from "@/auth/organization-switcher"
@@ -21,6 +25,7 @@ createRoot(root).render(
   <StrictMode>
     <ThemeProvider defaultTheme="dark" storageKey="thatlad-theme">
       <Toaster toastManager={toast}>
+        <ErrorToastDrain registry={registry} />
         <SessionGate>
           {(session) => (
             <ConsoleHostProvider

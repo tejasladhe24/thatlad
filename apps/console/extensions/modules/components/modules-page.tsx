@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
 
 import { V1_MODULE_IDS } from "@thatlad/config"
+import { usePlatformClient, type Project } from "@thatlad/framework/client"
+import { reportError } from "@thatlad/framework/shell"
 import { Button } from "@workspace/ui/components/button"
 import {
   Card,
@@ -12,8 +14,6 @@ import {
 import { Checkbox } from "@workspace/ui/components/checkbox"
 import { Field, FieldGroup, FieldLabel } from "@workspace/ui/components/field"
 
-import { usePlatformClient, type Project } from "@thatlad/framework/client"
-
 import { useConsoleHost } from "@/host"
 
 export default function ModulesPage() {
@@ -22,7 +22,6 @@ export default function ModulesPage() {
   const [projects, setProjects] = useState<Project[]>([])
   const [projectId, setProjectId] = useState("")
   const [selected, setSelected] = useState<string[]>([])
-  const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
@@ -40,7 +39,7 @@ export default function ModulesPage() {
         })
       } catch (err) {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load")
+          reportError(err, "Failed to load")
         }
       }
     })()
@@ -65,7 +64,6 @@ export default function ModulesPage() {
   async function onSave() {
     if (!projectId) return
     setBusy(true)
-    setError(null)
     try {
       const updated = await platform.setProjectModules(projectId, selected)
       setProjects((current) =>
@@ -74,7 +72,7 @@ export default function ModulesPage() {
         )
       )
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Save failed")
+      reportError(err, "Save failed")
     } finally {
       setBusy(false)
     }
@@ -140,8 +138,6 @@ export default function ModulesPage() {
           </FieldGroup>
         </CardContent>
       </Card>
-
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
     </div>
   )
 }

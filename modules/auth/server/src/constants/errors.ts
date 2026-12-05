@@ -18,7 +18,7 @@ export const AUTH_ERROR_CODES = {
 export type AuthErrorCode =
   (typeof AUTH_ERROR_CODES)[keyof typeof AUTH_ERROR_CODES]
 
-/** Product-facing copy for AUTH_* codes. Keep in sync with console toast helper. */
+/** Product-facing copy for AUTH_* codes. Keep in sync with apps/console/extensions/organizations/error-messages.ts. */
 export const AUTH_ERROR_MESSAGES: Record<AuthErrorCode, string> = {
   AUTH_NOT_IMPLEMENTED: "This isn’t available yet.",
   AUTH_ORGANIZATION_NOT_FOUND: "That Organization couldn’t be found.",

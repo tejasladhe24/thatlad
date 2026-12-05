@@ -2,6 +2,7 @@ import { useForm } from "@tanstack/react-form"
 import { useEffect, type ReactElement } from "react"
 import { z } from "zod"
 
+import { reportError } from "@thatlad/framework/shell"
 import { Button } from "@workspace/ui/components/button"
 import {
   Dialog,
@@ -35,7 +36,6 @@ type CreateStorageDialogProps = {
   onOpenChange: (open: boolean) => void
   organizationId: string
   onCreated: () => void
-  onError: (message: string) => void
 }
 
 export function CreateStorageDialog({
@@ -43,7 +43,6 @@ export function CreateStorageDialog({
   onOpenChange,
   organizationId,
   onCreated,
-  onError,
 }: CreateStorageDialogProps): ReactElement {
   const form = useForm({
     defaultValues: { name: "" },
@@ -56,7 +55,7 @@ export function CreateStorageDialog({
     },
     onSubmit: async ({ value }) => {
       if (!organizationId) {
-        onError("Organization is required")
+        reportError("Organization is required")
         return
       }
       try {
@@ -65,7 +64,7 @@ export function CreateStorageDialog({
         onOpenChange(false)
         onCreated()
       } catch (err) {
-        onError(err instanceof Error ? err.message : "Create failed")
+        reportError(err, "Create failed")
       }
     },
   })

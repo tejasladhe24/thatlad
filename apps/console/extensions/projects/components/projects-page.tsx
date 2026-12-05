@@ -13,6 +13,7 @@ import {
 } from "react"
 
 import { usePlatformClient, type Project } from "@thatlad/framework/client"
+import { reportError } from "@thatlad/framework/shell"
 import { Button } from "@workspace/ui/components/button"
 import {
   Empty,
@@ -44,7 +45,6 @@ export default function ProjectsPage(): ReactElement {
   const platform = usePlatformClient()
   const { organizationId } = useConsoleHost()
   const [projects, setProjects] = useState<Project[]>([])
-  const [error, setError] = useState<string | null>(null)
   const [loadingProjects, setLoadingProjects] = useState(true)
   const [query, setQuery] = useState("")
   const [view, setView] = useState<ViewMode>("grid")
@@ -63,16 +63,13 @@ export default function ProjectsPage(): ReactElement {
   useEffect(() => {
     let cancelled = false
     void (async () => {
-      setError(null)
       setLoadingProjects(true)
       try {
         const result = await platform.listProjects(organizationId)
         if (!cancelled) setProjects(result.items)
       } catch (err) {
         if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : "Failed to load projects"
-          )
+          reportError(err, "Failed to load projects")
         }
       } finally {
         if (!cancelled) setLoadingProjects(false)
@@ -142,8 +139,6 @@ export default function ProjectsPage(): ReactElement {
         </ToggleGroup>
       </div>
 
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
-
       {loadingProjects ? (
         <ul
           className={
@@ -209,10 +204,8 @@ export default function ProjectsPage(): ReactElement {
         onOpenChange={setCreateOpen}
         organizationId={organizationId}
         onCreated={async () => {
-          setError(null)
           await refreshProjects()
         }}
-        onError={(message) => setError(message)}
       />
     </div>
   )

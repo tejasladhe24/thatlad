@@ -9,7 +9,7 @@ import {
 import { PERMISSION_WILDCARD } from "@thatlad/config"
 
 import { useConsoleHost } from "@/host"
-import { toastAuthError } from "@/lib/auth-errors"
+import { reportError } from "@thatlad/framework/shell"
 import { usePermissions } from "@/permissions/can"
 
 import { organizationPermissionGroupPath } from "../utils/organization-paths"
@@ -33,7 +33,7 @@ export function PermissionGroupsView(): ReactElement {
 
   useEffect(() => {
     void refresh().catch((err: unknown) => {
-      toastAuthError(err, "Failed to load permission groups")
+      reportError(err, "Failed to load permission groups")
     })
   }, [refresh])
 
@@ -44,7 +44,7 @@ export function PermissionGroupsView(): ReactElement {
       await platform.deletePermissionGroup(organizationId, group.id)
       await refresh()
     } catch (err) {
-      toastAuthError(err, "Failed to delete group")
+      reportError(err, "Failed to delete group")
     } finally {
       setBusyGroupId(null)
     }

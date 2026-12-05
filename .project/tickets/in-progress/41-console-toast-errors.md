@@ -1,6 +1,6 @@
 # 41 — Console errors via toast API (replace inline banners)
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 3  
 **Depends on:** [40](../in-progress/40-console-permission-groups.md) (toast helper + Organizations already migrated; `AUTH_*` humanization)
 

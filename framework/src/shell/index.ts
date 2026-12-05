@@ -45,3 +45,12 @@ export type {
   ExtensionRegistry,
   ShellExtensionEntry,
 } from "../extensions/types"
+export {
+  errorMessages,
+  reportError,
+  ErrorToastDrain,
+  mergeErrorMessages,
+  resolveErrorMessage,
+  type ErrorToastDrainProps,
+  type ReportedError,
+} from "./errors"
