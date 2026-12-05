@@ -1,60 +1,21 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises"
-import path from "node:path"
-
-import { createVaultRef } from "../utils/id"
-
-type SecretStore = Record<string, string>
+import { FileSecretBackend } from "@thatlad/vault/backends"
 
 /**
- * Local-dev vault stub — persists secrets as a JSON map on disk.
- * Not for production; replace with a KMS adapter later.
+ * Local-dev vault DAO — delegates to encrypted `FileSecretBackend`
+ * (AES-256-GCM at rest, file mode 0600). Not for production KMS.
  */
 export class FileSecretVault {
-  constructor(private readonly storePath: string) {}
+  private readonly backend: FileSecretBackend
 
-  async storeSecret(secret: string): Promise<string> {
-    const store = await this.readStore()
-    const ref = createVaultRef()
-    store[ref] = secret
-    await this.writeStore(store)
-    return ref
+  constructor(storePath: string, masterKey: string) {
+    this.backend = new FileSecretBackend({ storePath, masterKey })
   }
 
-  async resolveSecret(ref: string): Promise<string | null> {
-    const store = await this.readStore()
-    return store[ref] ?? null
+  storeSecret(secret: string): Promise<string> {
+    return this.backend.storeSecret(secret)
   }
 
-  private async readStore(): Promise<SecretStore> {
-    try {
-      const raw = await readFile(this.storePath, "utf8")
-      const parsed: unknown = JSON.parse(raw)
-      if (
-        parsed !== null &&
-        typeof parsed === "object" &&
-        !Array.isArray(parsed)
-      ) {
-        return parsed as SecretStore
-      }
-      return {}
-    } catch (error) {
-      if (
-        error instanceof Error &&
-        "code" in error &&
-        (error as NodeJS.ErrnoException).code === "ENOENT"
-      ) {
-        return {}
-      }
-      throw error
-    }
-  }
-
-  private async writeStore(store: SecretStore): Promise<void> {
-    await mkdir(path.dirname(this.storePath), { recursive: true })
-    await writeFile(
-      this.storePath,
-      `${JSON.stringify(store, null, 2)}\n`,
-      "utf8"
-    )
+  resolveSecret(ref: string): Promise<string | null> {
+    return this.backend.resolveSecret(ref)
   }
 }

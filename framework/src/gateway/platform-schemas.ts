@@ -1,4 +1,5 @@
 import { ORG_ROLES, WORKSPACE_ROLES } from "@thatlad/config"
+import { VAULT_SECRET_MIN_LENGTH } from "@thatlad/vault"
 import { z } from "zod"
 
 const orgRoleSchema = z.enum(ORG_ROLES)
@@ -36,6 +37,41 @@ export const registerConnectionBodySchema = z.object({
   label: z.string().trim().min(1),
   connectionUrl: z.string().trim().min(1),
   engine: z.literal("postgres").optional(),
+})
+
+const vaultEnvironmentSchema = z.enum(["production", "preview", "development"])
+
+export const createVaultEntryBodySchema = z.object({
+  organizationId: z.string().trim().min(1),
+  projectId: z.string().trim().min(1),
+  name: z.string().trim().min(1),
+  environments: z.array(vaultEnvironmentSchema).min(1),
+  value: z.string().min(VAULT_SECRET_MIN_LENGTH),
+})
+
+export const updateVaultEntryBodySchema = z.object({
+  name: z.string().trim().min(1).optional(),
+  environments: z.array(vaultEnvironmentSchema).min(1).optional(),
+  value: z.string().min(VAULT_SECRET_MIN_LENGTH).optional(),
+})
+
+const vaultBackendIdSchema = z.enum([
+  "file",
+  "aws-secrets-manager",
+  "gcp-secret-manager",
+  "cloudflare-secrets",
+  "hashicorp-vault",
+])
+
+export const createProjectVaultBodySchema = z.object({
+  organizationId: z.string().trim().min(1),
+  backendId: vaultBackendIdSchema,
+  backendConfig: z.record(z.string(), z.unknown()).optional(),
+})
+
+export const migrateProjectVaultBodySchema = z.object({
+  backendId: vaultBackendIdSchema,
+  backendConfig: z.record(z.string(), z.unknown()).optional(),
 })
 
 export function zodErrorMessage(error: z.ZodError): string {

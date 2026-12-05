@@ -18,6 +18,7 @@ For commits and PRs, follow `.agents/skills/thatlad-git-workflow/SKILL.md` (`bun
 - Max **500 lines per file**
 - Glossary: Organization/Member (console) vs Workspace/User/WorkspaceRole (app) — never mix
 - Forms: `@tanstack/react-form` + Zod — not `useState` field wiring (`.cursor/rules/tanstack-react-form.mdc`)
+- Console UI copy: product language only — no stub/ticket/architecture narration in the UI (`.cursor/rules/console-ui-copy.mdc`)
 
 ## Languages
 

@@ -1,0 +1,33 @@
+---
+description: Console UI copy — user-facing, not engineering narration
+globs: apps/console/**/*.{tsx,ts}
+alwaysApply: false
+---
+
+# Console UI copy
+
+User-visible text in `apps/console` must read like a product UI, not a status report or architecture note.
+
+## Rules
+
+- Speak to a console user completing a task (what to do / what they’ll see).
+- Prefer short, plain sentences. One idea per line of helper text.
+- Put implementation detail in **code comments**, tickets, or docs — **not** in the UI.
+- Do not explain Plane A/B, BYO internals, opaque refs, vault stubs, ticket numbers, env var names, adapters, or “current state of the project.”
+- Do not narrate security architecture in empty states, subtitles, dialogs, tooltips, or footers (“values stay masked”, “never plaintext”, “platform vault stub”, …) unless the user must act on that fact in this screen.
+- Incomplete features: say what’s unavailable in product terms (“Coming soon”) — not “stub”, “lands in ticket N”, or “until the adapter lands.”
+
+## Examples
+
+Bad: “Values stay masked after save — Database is for BYO connection registration.”
+Good: “Secrets for this Project. Values are hidden after you save.”
+
+Bad: “This backend is a stub — migrate to File… or wait for the provider ticket.”
+Good: “This provider isn’t available yet. Switch to File to store secrets.”
+
+Bad: “Uses platform defaults (VAULT_STUB_PATH / VAULT_MASTER_KEY).”
+Good: “Encrypted local file storage.”
+
+## Before shipping UI
+
+Scan new/edited strings in page headers, empty states, dialogs, tooltips, helper text, and module descriptions. Delete or rewrite anything that sounds like an agent explaining the codebase.

@@ -6,7 +6,7 @@ export default function DatabaseRightSheet(_props: { extensionId: string }) {
         <p className="text-xs text-muted-foreground">
           Register a Postgres URL once under a Project. The platform vaults the
           secret and returns an opaque connection ref — never a plaintext URL on
-          list or get.
+          list or get. Use the Vault rail for general secret handles.
         </p>
       </div>
       <div className="flex flex-col gap-1">

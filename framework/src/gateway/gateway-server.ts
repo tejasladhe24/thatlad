@@ -115,6 +115,8 @@ export class GatewayServer {
     const vault = createVaultModule({
       storePath:
         process.env.VAULT_STUB_PATH?.trim() || ".thatlad/vault-stub.json",
+      masterKey:
+        process.env.VAULT_MASTER_KEY?.trim() || betterAuthSecret,
     })
     const database = createDatabaseModule({
       consoleDb,
@@ -122,7 +124,8 @@ export class GatewayServer {
     })
     const platformRouter = new PlatformRouter(
       auth.controller,
-      database.controller
+      database.controller,
+      vault.controller
     )
 
     const server = createServer((req, res) => {

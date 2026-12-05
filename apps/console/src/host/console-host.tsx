@@ -11,8 +11,10 @@ import {
   DatabaseClientProvider,
   PlatformClient,
   PlatformClientProvider,
+  VaultClientProvider,
   type Organization,
 } from "@thatlad/framework/client"
+import { VaultClient } from "@thatlad/vault"
 
 export interface ConsoleHostValue {
   consoleUserId: string
@@ -61,6 +63,10 @@ export function ConsoleHostProvider({
     () => new DatabaseClient({ platformUrl: platformBaseUrl }),
     [platformBaseUrl]
   )
+  const vaultClient = useMemo(
+    () => new VaultClient({ platformUrl: platformBaseUrl }),
+    [platformBaseUrl]
+  )
   const value = useMemo(
     () => ({
       consoleUserId,
@@ -84,7 +90,9 @@ export function ConsoleHostProvider({
     <ConsoleHostContext.Provider value={value}>
       <PlatformClientProvider client={client}>
         <DatabaseClientProvider client={databaseClient}>
-          {children}
+          <VaultClientProvider client={vaultClient}>
+            {children}
+          </VaultClientProvider>
         </DatabaseClientProvider>
       </PlatformClientProvider>
     </ConsoleHostContext.Provider>
