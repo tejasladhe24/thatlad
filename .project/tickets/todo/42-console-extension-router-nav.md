@@ -10,40 +10,40 @@ Make **URL + TanStack Router** the source of truth for extension “pages” and
 
 Reference implementation (landed in **40**):
 
-| Piece | Location |
-| ----- | -------- |
-| Nested Shell route | `framework/src/shell/routing/app-router.tsx` — `ext/$extensionId/{-$section}/{-$entry}` |
-| `pathToView` first segment only | `framework/src/shell/routing/view-paths.ts` |
-| Path helpers | `apps/console/extensions/organizations/utils/organization-paths.ts` |
-| Page switch | `organizations-page.tsx` — `useParams({ strict: false })` |
-| Sidebar nav | `organizations-sidebar.tsx` — `navigate({ href })` |
-| Deep link editor | `/ext/organization/permission-groups/<groupId>` |
+| Piece                           | Location                                                                                |
+| ------------------------------- | --------------------------------------------------------------------------------------- |
+| Nested Shell route              | `framework/src/shell/routing/app-router.tsx` — `ext/$extensionId/{-$section}/{-$entry}` |
+| `pathToView` first segment only | `framework/src/shell/routing/view-paths.ts`                                             |
+| Path helpers                    | `apps/console/extensions/organizations/utils/organization-paths.ts`                     |
+| Page switch                     | `organizations-page.tsx` — `useParams({ strict: false })`                               |
+| Sidebar nav                     | `organizations-sidebar.tsx` — `navigate({ href })`                                      |
+| Deep link editor                | `/ext/organization/permission-groups/<groupId>`                                         |
 
 ## Audit (2026-12-06)
 
 ### Module-level view stores
 
-| Path | Status |
-| ---- | ------ |
-| `apps/console/extensions/organizations/hooks/view-store.ts` | **Removed** in **40** — do not restore |
-| `apps/console/extensions/organizations/ui/view-store.ts` | Historical only (ticket **7** era); gone from tree |
-| Any other `**/view-store.ts` under `apps/console/extensions` | **None found** |
+| Path                                                         | Status                                             |
+| ------------------------------------------------------------ | -------------------------------------------------- |
+| `apps/console/extensions/organizations/hooks/view-store.ts`  | **Removed** in **40** — do not restore             |
+| `apps/console/extensions/organizations/ui/view-store.ts`     | Historical only (ticket **7** era); gone from tree |
+| Any other `**/view-store.ts` under `apps/console/extensions` | **None found**                                     |
 
 No other extension currently ships a Organizations-style external view store. This ticket is about **locking the pattern**, cleaning **fake sidebar nav**, and ensuring **future multi-page extensions** use the router.
 
 ### Extension pages + sidebars
 
-| Extension | `module.ts` id / folder | Sidebar contributed? | Multi-page / nav today | Router? | Action |
-| --------- | ----------------------- | -------------------- | ---------------------- | ------- | ------ |
-| Organization | `id: "organization"` / `organizations/` | Yes | Members, Permission groups, group editor | **Yes** (`section` / `entry`) | Reference — leave as pattern |
-| Projects | folder `projects` | **No** (file exists unused) | `projects-sidebar.tsx` has static “Projects” + disabled “Environments (soon)” | No | Delete unused sidebar **or** contribute + wire real routes when Environments lives under Projects; do not keep dead nav |
-| Database | folder `database` | Yes | Single always-pressed “Connections” button (not a real route) | No | Either drop the faux nav control or make `/ext/database/connections` (and future sections) real routes driven by `useParams` |
-| Modules | folder `modules` | Yes | Badges only — no page switch | N/A | Keep as chrome; no view store |
-| Deployments | folder `deployments` | No | Single page + local filter state | N/A | No view store; filters stay local (or search params in a later ticket) |
-| Environments | folder `environments` | No | Single page + dialogs | N/A | No view store |
-| Vault | folder `vault` | No | Single page + dialogs / filters | N/A | No view store |
-| Storage | folder `storage` | No | Single page + dialog | N/A | No view store (`stub-stores.ts` is data stub, not UI nav) |
-| Preferences | folder `preferences` | Settings contrib only | N/A | N/A | Out of scope |
+| Extension    | `module.ts` id / folder                 | Sidebar contributed?        | Multi-page / nav today                                                        | Router?                       | Action                                                                                                                       |
+| ------------ | --------------------------------------- | --------------------------- | ----------------------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Organization | `id: "organization"` / `organizations/` | Yes                         | Members, Permission groups, group editor                                      | **Yes** (`section` / `entry`) | Reference — leave as pattern                                                                                                 |
+| Projects     | folder `projects`                       | **No** (file exists unused) | `projects-sidebar.tsx` has static “Projects” + disabled “Environments (soon)” | No                            | Delete unused sidebar **or** contribute + wire real routes when Environments lives under Projects; do not keep dead nav      |
+| Database     | folder `database`                       | Yes                         | Single always-pressed “Connections” button (not a real route)                 | No                            | Either drop the faux nav control or make `/ext/database/connections` (and future sections) real routes driven by `useParams` |
+| Modules      | folder `modules`                        | Yes                         | Badges only — no page switch                                                  | N/A                           | Keep as chrome; no view store                                                                                                |
+| Deployments  | folder `deployments`                    | No                          | Single page + local filter state                                              | N/A                           | No view store; filters stay local (or search params in a later ticket)                                                       |
+| Environments | folder `environments`                   | No                          | Single page + dialogs                                                         | N/A                           | No view store                                                                                                                |
+| Vault        | folder `vault`                          | No                          | Single page + dialogs / filters                                               | N/A                           | No view store                                                                                                                |
+| Storage      | folder `storage`                        | No                          | Single page + dialog                                                          | N/A                           | No view store (`stub-stores.ts` is data stub, not UI nav)                                                                    |
+| Preferences  | folder `preferences`                    | Settings contrib only       | N/A                                                                           | N/A                           | Out of scope                                                                                                                 |
 
 ### Local `useState` that is **not** a view store (out of scope)
 
@@ -58,11 +58,11 @@ Optional follow-up (separate ticket if needed): URL search params for filters / 
 
 ### Shell / framework
 
-| Item | Notes |
-| ---- | ----- |
-| `ShellStore.activeViewId` | Extension **identity** sync with `/ext/<id>` — keep; not an extension view store |
-| Nested path support | Already present — prefer `useParams` `section` / `entry` over re-parsing pathname |
-| `navigate({ href })` | Used by Organization today; acceptable until typed route tree for console exists |
+| Item                      | Notes                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------- |
+| `ShellStore.activeViewId` | Extension **identity** sync with `/ext/<id>` — keep; not an extension view store  |
+| Nested path support       | Already present — prefer `useParams` `section` / `entry` over re-parsing pathname |
+| `navigate({ href })`      | Used by Organization today; acceptable until typed route tree for console exists  |
 
 ## Scope
 
