@@ -1,16 +1,17 @@
 import { MagnifyingGlassIcon } from "@phosphor-icons/react"
 import type { ReactElement } from "react"
 
-import {
-  DropdownMenuCheckboxItem,
-} from "@workspace/ui/components/dropdown-menu"
+import { DropdownMenuCheckboxItem } from "@workspace/ui/components/dropdown-menu"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@workspace/ui/components/input-group"
 
-import { filterSearchOptions, toggleSelection } from "../utils/filter-deployments"
+import {
+  filterSearchOptions,
+  toggleSelection,
+} from "../utils/filter-deployments"
 
 type FilterSearchListProps = {
   options: string[]

@@ -45,9 +45,8 @@ function earliestProjectCreatedAt(projects: Project[]): Date {
 export default function DeploymentsPage(): ReactElement {
   const platform = usePlatformClient()
   const { organizationId } = useConsoleHost()
-  const [filters, setFilters] = useState<DeploymentsFilterState>(
-    createDefaultFilters
-  )
+  const [filters, setFilters] =
+    useState<DeploymentsFilterState>(createDefaultFilters)
   const [projects, setProjects] = useState<Project[]>([])
 
   const deployments = useMemo(

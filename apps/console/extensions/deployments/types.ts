@@ -6,11 +6,7 @@ export type DeploymentEnvironment = "production" | "preview"
  * Initializing → building; blocked → error.
  */
 export type DeploymentListStatus =
-  | "ready"
-  | "error"
-  | "building"
-  | "queued"
-  | "canceled"
+  "ready" | "error" | "building" | "queued" | "canceled"
 
 export type DeploymentListItem = {
   id: string
@@ -33,11 +29,7 @@ export type DeploymentListItem = {
 export type StatusSelection = DeploymentListStatus[]
 
 export type CreatedPreset =
-  | "last_hour"
-  | "last_24_hours"
-  | "last_7_days"
-  | "last_30_days"
-  | "custom"
+  "last_hour" | "last_24_hours" | "last_7_days" | "last_30_days" | "custom"
 
 export type DateRangeValue = {
   from: Date | undefined

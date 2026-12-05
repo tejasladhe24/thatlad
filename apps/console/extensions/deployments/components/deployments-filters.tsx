@@ -67,7 +67,7 @@ export function DeploymentsFilters({
 
   return (
     <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-      <div className="flex flex-row gap-2 w-full">
+      <div className="flex w-full flex-row gap-2">
         <InputGroup className="min-w-0 flex-1 sm:max-w-lg">
           <InputGroupAddon align="inline-start">
             <MagnifyingGlassIcon className="size-3.5" aria-hidden />
