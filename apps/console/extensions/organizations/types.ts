@@ -34,10 +34,7 @@ export const PERMISSION_GROUP_SORT_OPTIONS: {
   { value: "members_desc", label: "Most members" },
 ]
 
-export type PermissionCatalogSort =
-  | "name_asc"
-  | "name_desc"
-  | "selected_first"
+export type PermissionCatalogSort = "name_asc" | "name_desc" | "selected_first"
 
 export type PermissionCatalogFilterState = {
   query: string
@@ -55,10 +52,7 @@ export const PERMISSION_CATALOG_SORT_OPTIONS: {
 ]
 
 export type PermissionGroupMemberSort =
-  | "user_asc"
-  | "user_desc"
-  | "role_asc"
-  | "assigned_first"
+  "user_asc" | "user_desc" | "role_asc" | "assigned_first"
 
 export type PermissionGroupMemberFilterState = {
   query: string

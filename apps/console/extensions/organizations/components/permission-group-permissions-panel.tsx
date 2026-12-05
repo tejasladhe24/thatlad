@@ -91,8 +91,7 @@ export function PermissionGroupPermissionsPanel({
   )
 
   const visible = useMemo(
-    () =>
-      filterAndSortPermissionCatalog(catalog, filters, selectedPermissions),
+    () => filterAndSortPermissionCatalog(catalog, filters, selectedPermissions),
     [catalog, filters, selectedPermissions]
   )
   const filterActive = isPermissionCatalogFilterActive(filters)

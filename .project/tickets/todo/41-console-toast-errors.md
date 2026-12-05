@@ -12,79 +12,79 @@ Keep **field validation** (`FieldError` / TanStack Form) inline. Do not change s
 
 ## Already done (ticket 40 — do not rework)
 
-| Path | Notes |
-| ---- | ----- |
-| `apps/console/src/lib/auth-errors.ts` | `authErrorMessage` / `toastAuthError` + `AUTH_*` map |
-| `apps/console/src/main.tsx` | App-root `Toaster` |
-| `apps/console/extensions/organizations/components/members-view.tsx` | Toast |
-| `apps/console/extensions/organizations/components/invite-member-dialog.tsx` | Toast |
-| `apps/console/extensions/organizations/components/permission-groups-view.tsx` | Toast |
-| `apps/console/extensions/organizations/components/create-permission-group-dialog.tsx` | Toast |
-| `apps/console/extensions/organizations/components/permission-group-editor-view.tsx` | Toast (+ muted load-failed copy) |
-| `apps/console/extensions/organizations/components/organizations-list.tsx` | Toast |
-| `apps/console/src/auth/create-organization-page.tsx` | Toast |
+| Path                                                                                  | Notes                                                |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `apps/console/src/lib/auth-errors.ts`                                                 | `authErrorMessage` / `toastAuthError` + `AUTH_*` map |
+| `apps/console/src/main.tsx`                                                           | App-root `Toaster`                                   |
+| `apps/console/extensions/organizations/components/members-view.tsx`                   | Toast                                                |
+| `apps/console/extensions/organizations/components/invite-member-dialog.tsx`           | Toast                                                |
+| `apps/console/extensions/organizations/components/permission-groups-view.tsx`         | Toast                                                |
+| `apps/console/extensions/organizations/components/create-permission-group-dialog.tsx` | Toast                                                |
+| `apps/console/extensions/organizations/components/permission-group-editor-view.tsx`   | Toast (+ muted load-failed copy)                     |
+| `apps/console/extensions/organizations/components/organizations-list.tsx`             | Toast                                                |
+| `apps/console/src/auth/create-organization-page.tsx`                                  | Toast                                                |
 
 ## Audit — still inline / `onError` → parent banner
 
 ### Auth / session
 
-| Path | Pattern |
-| ---- | ------- |
-| `apps/console/src/auth/login-page.tsx` | `serverError` → `<p className="text-sm text-destructive">` |
+| Path                                     | Pattern                                                                                                                                    |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `apps/console/src/auth/login-page.tsx`   | `serverError` → `<p className="text-sm text-destructive">`                                                                                 |
 | `apps/console/src/auth/session-gate.tsx` | Toast already on load failure; still keeps a full-page `error` string when org list fails — decide toast-only vs keep blocking empty state |
 
 ### Projects
 
-| Path | Pattern |
-| ---- | ------- |
-| `apps/console/extensions/projects/components/projects-page.tsx` | `error` banner + `onError` from create dialog |
-| `apps/console/extensions/projects/components/create-project-dialog.tsx` | `onError(message)` on create / missing org |
+| Path                                                                    | Pattern                                       |
+| ----------------------------------------------------------------------- | --------------------------------------------- |
+| `apps/console/extensions/projects/components/projects-page.tsx`         | `error` banner + `onError` from create dialog |
+| `apps/console/extensions/projects/components/create-project-dialog.tsx` | `onError(message)` on create / missing org    |
 
 ### Vault
 
-| Path | Pattern |
-| ---- | ------- |
-| `apps/console/extensions/vault/components/vault-page.tsx` | `error` banner; passes `onError={setError}` into dialogs |
-| `apps/console/extensions/vault/components/create-vault-entry-dialog.tsx` | `onError` on create / env load |
-| `apps/console/extensions/vault/components/edit-vault-entry-dialog.tsx` | `onError` on update / env load |
-| `apps/console/extensions/vault/components/create-project-vault-dialog.tsx` | `onError` on create |
-| `apps/console/extensions/vault/components/migrate-project-vault-dialog.tsx` | `onError` on migrate |
+| Path                                                                        | Pattern                                                  |
+| --------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `apps/console/extensions/vault/components/vault-page.tsx`                   | `error` banner; passes `onError={setError}` into dialogs |
+| `apps/console/extensions/vault/components/create-vault-entry-dialog.tsx`    | `onError` on create / env load                           |
+| `apps/console/extensions/vault/components/edit-vault-entry-dialog.tsx`      | `onError` on update / env load                           |
+| `apps/console/extensions/vault/components/create-project-vault-dialog.tsx`  | `onError` on create                                      |
+| `apps/console/extensions/vault/components/migrate-project-vault-dialog.tsx` | `onError` on migrate                                     |
 
 ### Environments
 
-| Path | Pattern |
-| ---- | ------- |
-| `apps/console/extensions/environments/components/environments-page.tsx` | `error` banner for load / defaults / delete / git status; `onError` into dialogs |
-| `apps/console/extensions/environments/components/create-environment-dialog.tsx` | `onError` on create |
-| `apps/console/extensions/environments/components/edit-environment-dialog.tsx` | `onError` on update |
-| `apps/console/extensions/environments/components/sync-environments-dialog.tsx` | `onError` on connect / sync |
+| Path                                                                            | Pattern                                                                          |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `apps/console/extensions/environments/components/environments-page.tsx`         | `error` banner for load / defaults / delete / git status; `onError` into dialogs |
+| `apps/console/extensions/environments/components/create-environment-dialog.tsx` | `onError` on create                                                              |
+| `apps/console/extensions/environments/components/edit-environment-dialog.tsx`   | `onError` on update                                                              |
+| `apps/console/extensions/environments/components/sync-environments-dialog.tsx`  | `onError` on connect / sync                                                      |
 
 ### Storage
 
-| Path | Pattern |
-| ---- | ------- |
-| `apps/console/extensions/storage/components/storage-page.tsx` | `error` banner + `onError` from create dialog |
-| `apps/console/extensions/storage/components/create-storage-dialog.tsx` | `onError` on create |
+| Path                                                                   | Pattern                                       |
+| ---------------------------------------------------------------------- | --------------------------------------------- |
+| `apps/console/extensions/storage/components/storage-page.tsx`          | `error` banner + `onError` from create dialog |
+| `apps/console/extensions/storage/components/create-storage-dialog.tsx` | `onError` on create                           |
 
 ### Database
 
-| Path | Pattern |
-| ---- | ------- |
+| Path                                                            | Pattern                            |
+| --------------------------------------------------------------- | ---------------------------------- |
 | `apps/console/extensions/database/components/database-page.tsx` | `error` banner for load / register |
 
 ### Modules
 
-| Path | Pattern |
-| ---- | ------- |
+| Path                                                          | Pattern                        |
+| ------------------------------------------------------------- | ------------------------------ |
 | `apps/console/extensions/modules/components/modules-page.tsx` | `error` banner for load / save |
 
 ## Out of scope (leave as-is unless clearly a failure banner)
 
-| Path | Why |
-| ---- | --- |
+| Path                                                                   | Why                                                |
+| ---------------------------------------------------------------------- | -------------------------------------------------- |
 | `apps/console/extensions/environments/components/git-status-panel.tsx` | Per-item ok/fail coloring, not a page error banner |
-| `apps/console/extensions/deployments/components/deployment-status.tsx` | Deployment status chip colors |
-| Form `FieldError` / Zod field messages across dialogs | Inline field validation stays |
+| `apps/console/extensions/deployments/components/deployment-status.tsx` | Deployment status chip colors                      |
+| Form `FieldError` / Zod field messages across dialogs                  | Inline field validation stays                      |
 
 ## Scope
 

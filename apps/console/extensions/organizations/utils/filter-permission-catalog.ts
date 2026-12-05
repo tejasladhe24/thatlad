@@ -1,6 +1,9 @@
 import { search } from "fast-fuzzy"
 
-import type { PermissionCatalogFilterState, PermissionCatalogSort } from "../types"
+import type {
+  PermissionCatalogFilterState,
+  PermissionCatalogSort,
+} from "../types"
 
 export type PermissionCatalogItem = {
   resource: string
@@ -26,9 +29,7 @@ export function isPermissionCatalogSort(
   value: string
 ): value is PermissionCatalogSort {
   return (
-    value === "name_asc" ||
-    value === "name_desc" ||
-    value === "selected_first"
+    value === "name_asc" || value === "name_desc" || value === "selected_first"
   )
 }
 
