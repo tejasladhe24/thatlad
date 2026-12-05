@@ -20,7 +20,7 @@ Work items live in status folders. **Do them in numeric order** (filename prefix
 
 Agents must never promote tickets to `done/` themselves.
 
-## Order (1 → 31) — Phase 2 done; Phase 3 console IA/UI + local stack + vault backends
+## Order (1 → 33) — Phase 2 done; Phase 3 console IA/UI + local stack + vault backends; Phase 4 docs
 
 Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) already shipped. Phase 2 tickets **1**–**18** are in `done/`. Phase 3 starts at **19** (console surfaces before real deploy).
 
@@ -71,8 +71,13 @@ Stubs live in [`packages/vault/src/backends`](../../packages/vault/src/backends)
 28. Vault GCP Secret Manager backend
 30. Vault HashiCorp Vault backend
 
-**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20` so Projects/Modules/Database use active org). **Local stack `25`** after **`2`** (parallel with console UI; prefer before Storage UI dogfood against RustFS/S3). **`29` after `19`** (prefer after 20–22 so Deployments/Vault can consume mappings later). **`31` after `22`** (can parallel with remaining Phase 3 UI polish). Vault backends: **file-backend after `22`**; cloud provider backends after file-backend (can parallel). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
+### Phase 4 — docs
 
-**Done:** **1**–**20**. **Open:** `in-progress/` — **19**, **20**, **21**, **22**, **24**, **25** (local stack). `todo/` — **23**, vault backends **25**–**28** / **30**, **29**, **31**.
+32. Framework docs app (`apps/docs`) — thatlad-as-framework documentation site
+33. Project docs view (`/docs`) — Mintlify-like docs UI inside a Project app
+
+**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20` so Projects/Modules/Database use active org). **Local stack `25`** after **`2`** (parallel with console UI; prefer before Storage UI dogfood against RustFS/S3). **`29` after `19`** (prefer after 20–22 so Deployments/Vault can consume mappings later). **`31` after `22`** (can parallel with remaining Phase 3 UI polish). Vault backends: **file-backend after `22`**; cloud provider backends after file-backend (can parallel). Phase 4: **`32`** then prefer **`33`** (shared docs chrome); both after Phase 3 preferred, not hard-blocked. Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
+
+**Done:** **1**–**20**. **Open:** `in-progress/` — **19**, **20**, **21**, **22**, **24**, **25** (local stack). `todo/` — **23**, vault backends **25**–**28** / **30**, **29**, **31**–**33**.
 
 **Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles; Deployments branch→env classification consuming Environments after **29** (Vault dynamic env selection is **in** ticket **29**).
