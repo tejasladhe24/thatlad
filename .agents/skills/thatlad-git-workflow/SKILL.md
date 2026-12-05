@@ -35,12 +35,16 @@ Match AgencyOS / existing thatlad practice:
 
 ## Before opening any PR (`dev` or `main`)
 
-**Required:** run **`bun run ci`** at the repo root and wait for a clean exit.
+**Required** at the repo root, in order:
+
+1. **`bun run format`** — write Prettier fixes so `format:check` does not fail CI.
+2. Commit any formatting changes (same branch; do not leave unstaged format drift).
+3. **`bun run ci`** — wait for a clean exit.
 
 - Do this for every PR — ticket PRs into `dev`, stack PRs into `dev`, and **DEPLOYMENT** PRs into `main`.
-- If CI fails: fix, re-run `bun run ci`, then open/update the PR. Do not open or push a “CI later” PR.
-- Include `bun run ci` (checked off when green) in the PR **Test plan**.
-- Local equivalent scripts also exist as `pnpm ci` / root `package.json` `"ci"`; agents should prefer **`bun run ci`** so behavior matches [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml).
+- If CI fails: fix, re-run **`bun run format`** then **`bun run ci`**, then open/update the PR. Do not open or push a “CI later” PR.
+- Include both steps (checked off when green) in the PR **Test plan**.
+- Local equivalent scripts also exist as `pnpm format` / `pnpm ci` / root `package.json`; agents should prefer **`bun run format`** and **`bun run ci`** so behavior matches [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml).
 
 ## Merge strategy
 
@@ -135,7 +139,7 @@ fix(8): wire right-sheet chrome triggers
 
 ## Test plan
 
-- [x] `bun run ci` (required before opening the PR)
+- [x] `bun run format` then `bun run ci` (required before opening the PR)
 - [ ] <QA / verify steps — prefer checks from the ticket>
 - [ ] <Live UI QA — required when the change is customer-facing; see below>
 ```
@@ -192,12 +196,12 @@ DEPLOYMENT dev->main: 1 2 3
 
 ## Test plan
 
-- [x] `bun run ci` (required before opening the PR)
+- [x] `bun run format` then `bun run ci` (required before opening the PR)
 ```
 
 Notes for agents:
 
-- Run **`bun run ci`** and only open the PR when green (same rule as `dev` PRs).
+- Run **`bun run format`** then **`bun run ci`**, and only open the PR when green (same rule as `dev` PRs).
 - Prefer a clean promotion of `dev` into `main` (or an agreed cherry-pick set). Document every shipped ticket and its **pre-squash** commit(s) on `dev` in the table (those SHAs identify what was included; the squash on `main` creates a new SHA).
 - If history was rewritten or only a subset of `dev` is promoted, say so in Summary and keep the table accurate.
 - Squash-merge the deployment PR by default (`gh pr merge --squash`). Prefer not to land a multi-commit merge commit on `main`.
@@ -208,7 +212,7 @@ Notes for agents:
 ## Agent rules
 
 1. Read this skill before `git commit` or `gh pr create` / `gh pr merge` for thatlad ticket or deployment work.
-2. **Before every `gh pr create` (or pushing commits that open/update a PR to `dev` or `main`): run `bun run ci` and only proceed when it passes.**
+2. **Before every `gh pr create` (or pushing commits that open/update a PR to `dev` or `main`): run `bun run format`, commit any formatting churn, then run `bun run ci` and only proceed when it passes.** Most local CI failures are Prettier `format:check` — formatting first avoids the round-trip.
 3. Default merge is **squash** (`--squash`): per-ticket into `dev`; whole deployment PR into `main`. Use **rebase** (`--rebase`) for stack PRs into `dev` (or when the user asks). Never squash-merge a multi-ticket stack into `dev`.
 4. Do not amend/force-push shared `dev`/`main` unless the user explicitly requests a history rewrite.
 5. Match existing user commit rules (HEREDOC messages, no `-i`, no secrets).
