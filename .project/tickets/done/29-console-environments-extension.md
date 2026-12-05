@@ -1,8 +1,8 @@
 # 29 — Console Environments extension (branch mapping)
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 3  
-**Depends on:** [19](../done/19-console-phase3-ia-nav.md); prefer after [20](../done/20-console-projects-overview-ui.md) / [21](../done/21-console-deployments-ui.md) / [22](../done/22-console-vault-ui.md) so Deployments + Vault can consume the mapping
+**Depends on:** [19](./19-console-phase3-ia-nav.md); prefer after [20](./20-console-projects-overview-ui.md) / [21](./21-console-deployments-ui.md) / [22](./22-console-vault-ui.md) so Deployments + Vault can consume the mapping
 
 ## Goal
 
@@ -28,10 +28,10 @@ Add an **Environments** console extension where users define named environments 
 
 ## Done when
 
-- [ ] Environments appears on the activity rail with create + branch-mapping UI
-- [ ] User can create an environment and bind a git branch (e.g. Production ← `main`, Development ← `dev`)
-- [ ] Vault controller / schemas / client / UI no longer hardcode `production` | `preview` | `development`; create/edit only allow Environments from this extension
-- [ ] Live UI QA in the PR; IA doc lists the extension
+- [x] Environments appears on the activity rail with create + branch-mapping UI
+- [x] User can create an environment and bind a git branch (e.g. Production ← `main`, Development ← `dev`)
+- [x] Vault controller / schemas / client / UI no longer hardcode `production` | `preview` | `development`; create/edit only allow Environments from this extension
+- [x] Live UI QA in the PR; IA doc lists the extension
 
 ## Verify
 

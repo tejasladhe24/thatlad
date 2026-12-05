@@ -1,8 +1,8 @@
 # 40 — Console permission groups (assign + UI/API gates)
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 3  
-**Depends on:** [38](../in-progress/38-console-org-role-rbac.md) (OrgRole `member`|`admin` + Super admin); closes the deferred “permission groups” follow-up from [24](../done/24-console-org-gate-and-team-admin.md)  
+**Depends on:** [38](./38-console-org-role-rbac.md) (OrgRole `member`|`admin` + Super admin); closes the deferred “permission groups” follow-up from [24](./24-console-org-gate-and-team-admin.md)  
 **Reference:** AgentOS Auth permission groups — `packages/core/builtins/auth/api/lib/permission-groups-store.ts`, `permission-groups-routes.ts`, `rbac-store.ts`, UI `account-permission-groups-*.tsx`, gates `<Can>` / `useCan` + `requirePermissions` / `/permissions/check`
 
 ## Goal
@@ -13,7 +13,7 @@ Add **Organization-scoped permission groups** that **admin** and **Super admin**
 
 | Term                      | Meaning                                                                                                                                                   |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **OrgRole**               | Fixed membership role from [38](../in-progress/38-console-org-role-rbac.md): `member` \| `admin`                                                          |
+| **OrgRole**               | Fixed membership role from [38](./38-console-org-role-rbac.md): `member` \| `admin`                                                                       |
 | **Super admin**           | Platform privilege on ConsoleUser — bypasses org membership for admin actions; treat as full catalog (`*`) for gates unless a narrower rule is documented |
 | **Permission group**      | Named org-scoped set of catalog permissions (`resource.action`)                                                                                           |
 | **Permission**            | Catalog string (e.g. `projects.write`, `vault.read`) declared by console extensions / modules                                                             |
@@ -46,7 +46,7 @@ Add **Organization-scoped permission groups** that **admin** and **Super admin**
 8. List / create / get / patch / delete permission groups (org-scoped)
 9. Replace group permission rules
 10. Add / remove Members on a group (target must already be an org Member)
-11. Mutations: `requireOrgAdmin` (or Super admin) — reuse [38](../in-progress/38-console-org-role-rbac.md) authz
+11. Mutations: `requireOrgAdmin` (or Super admin) — reuse [38](./38-console-org-role-rbac.md) authz
 
 ### Backend feature gates
 
@@ -65,21 +65,21 @@ Add **Organization-scoped permission groups** that **admin** and **Super admin**
 
 ## Out of scope
 
-- Impersonation — [39](./39-console-impersonation.md)
+- Impersonation — [39](../todo/39-console-impersonation.md)
 - Plane B WorkspaceRole / app User permission groups
 - Self-serve Super admin promotion
 - SSO → auto-assign permission groups (AgentOS has this; later ticket)
 - Per-Project ACL beyond org membership + groups
-- Changing OrgRole enum from [38](../in-progress/38-console-org-role-rbac.md)
+- Changing OrgRole enum from [38](./38-console-org-role-rbac.md)
 
 ## Done when
 
-- [ ] Admin / Super admin can create groups, set catalog permissions, assign multiple groups per Member
-- [ ] Effective permissions = role defaults ∪ group union; check API returns correct allow/deny
-- [ ] Backend returns **403** for mutations lacking permission
-- [ ] UI gates hide/block unpermitted actions (fail-closed); live UI QA on Organizations permission-groups + at least one gated feature
-- [ ] Removing a Member clears their group memberships in that org
-- [ ] Glossary updated; `bun run ci` green
+- [x] Admin / Super admin can create groups, set catalog permissions, assign multiple groups per Member
+- [x] Effective permissions = role defaults ∪ group union; check API returns correct allow/deny
+- [x] Backend returns **403** for mutations lacking permission
+- [x] UI gates hide/block unpermitted actions (fail-closed); live UI QA on Organizations permission-groups + at least one gated feature
+- [x] Removing a Member clears their group memberships in that org
+- [x] Glossary updated; `bun run ci` green
 
 ## Verify
 

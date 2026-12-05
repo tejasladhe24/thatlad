@@ -2,7 +2,7 @@
 
 **Status:** todo  
 **Phase:** 3  
-**Depends on:** [29](../in-progress/29-console-environments-extension.md) (Environments branch mapping exists as text); prefer after [24](../done/24-console-org-gate-and-team-admin.md) (active Organization)
+**Depends on:** [29](../done/29-console-environments-extension.md) (Environments branch mapping exists as text); prefer after [24](../done/24-console-org-gate-and-team-admin.md) (active Organization)
 
 ## Goal
 

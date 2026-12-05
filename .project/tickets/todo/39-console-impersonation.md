@@ -2,7 +2,7 @@
 
 **Status:** todo  
 **Phase:** 3  
-**Depends on:** [38](../in-progress/38-console-org-role-rbac.md) (OrgRole admin + Super admin)
+**Depends on:** [38](../done/38-console-org-role-rbac.md) (OrgRole admin + Super admin)
 
 ## Goal
 
@@ -18,7 +18,7 @@ Let Organization **admin** and platform **Super admin** impersonate another Cons
 ## Out of scope
 
 - Plane B User impersonation inside Project apps
-- Changing OrgRole / Super admin model from [38](../in-progress/38-console-org-role-rbac.md)
+- Changing OrgRole / Super admin model from [38](../done/38-console-org-role-rbac.md)
 
 ## Done when
 

@@ -54,11 +54,7 @@ Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) alrea
 
 Console primary surfaces and rail order: [../console-ia.md](../console-ia.md).
 
-**Done in Phase 3 so far:** **19**–**22**, **24**, **25** (local stack), **31**.
-
-<!-- prettier-ignore -->
-23. Console Storage UI
-29. Console Environments extension (create env + git branch mapping for Deployments / Vault)
+**Done in Phase 3 so far:** **19**–**23**, **24**, **25** (local stack), **29**, **31**, **38**, **40**–**42**.
 
 ### Git hosting (repos / branches — not Cloud links)
 
@@ -70,11 +66,7 @@ Git hosts are **not** covered by Cloud link providers. Organization **Git hostin
 ### Console RBAC
 
 <!-- prettier-ignore -->
-38. Console OrgRole RBAC (`member`|`admin`) + Super admin — `in-progress/38-console-org-role-rbac.md`
 39. Console impersonation (admin / Super admin) — `todo/39-console-impersonation.md`
-40. Console permission groups (multi-assign + UI/API gates; AgentOS-shaped) — `in-progress/40-console-permission-groups.md`
-41. Console errors via toast API (replace inline banners) — `todo/41-console-toast-errors.md`
-42. Console extensions: drop view stores; use Shell router for multi-page nav — `todo/42-console-extension-router-nav.md`
 
 ### Cloud link + vault backends
 
@@ -100,6 +92,6 @@ Customer-owned cloud via Organization **Cloud link** (first provider: **Cloudfla
 
 **Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20`). **Local stack `25`** after **`2`**. **`29` after `19`**. **`31` after `22`**. Git hosting: **`37` after `29`** (GitHub first; parallel to Cloud link track). RBAC: **`38` after `7`/`24`**; **`39` after `38`**; **`40` after `38`** (permission groups; can parallel **39**); **`41` after `40`** (toast errors); **`42` after `40`** (router nav / no view stores; can parallel **41**). Cloud link: **`34` → `35`**; then unblock **`26`** then **`27`/`28`**; **`36`** after **`34`** (prefer after **`26`** so a replacement path exists). Phase 4: **`32`** then prefer **`33`**. Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
 
-**Done:** **1**–**22**, **24**, **25** (local stack), **31**. **Open:** `in-progress/` — **23**, **29**, **38**, **40**. `todo/` — **32**–**37**, **39**, **41**, **42**. `blocked/` — **26**, **27**, **28**. `canceled/` — vault-file **25**, HashiCorp **30**.
+**Done:** **1**–**23**, **24**, **25** (local stack), **29**, **31**, **38**, **40**–**42**. **Open:** `in-progress/` — empty. `todo/` — **32**–**37**, **39**. `blocked/` — **26**, **27**, **28**. `canceled/` — vault-file **25**, HashiCorp **30**.
 
-**Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles; Deployments branch→env classification consuming Environments after **29** / **37**; GitLab (and other) Git hosting backends after **37**; one-click stack migrate across Cloud links. Impersonation tracked as **39**. Permission groups tracked as **40** (closes ticket **24** follow-up). Toast migration tracked as **41**. Extension router nav (no view stores) tracked as **42**.
+**Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles; Deployments branch→env classification consuming Environments after **29** / **37**; GitLab (and other) Git hosting backends after **37**; one-click stack migrate across Cloud links. Impersonation tracked as **39**.

@@ -1,8 +1,8 @@
 # 42 — Console extensions: drop view stores; navigate with the Shell router
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 3  
-**Depends on:** [40](../done/40-console-permission-groups.md) (Organization already uses `/ext/organization/{section}/{entry}` + `useParams` / `useNavigate`; shell route `ext/$extensionId/{-$section}/{-$entry}`)
+**Depends on:** [40](./40-console-permission-groups.md) (Organization already uses `/ext/organization/{section}/{entry}` + `useParams` / `useNavigate`; shell route `ext/$extensionId/{-$section}/{-$entry}`)
 
 ## Goal
 

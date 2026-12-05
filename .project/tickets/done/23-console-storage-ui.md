@@ -1,8 +1,8 @@
 # 23 — Console Storage UI
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 3  
-**Depends on:** [19](../done/19-console-phase3-ia-nav.md)
+**Depends on:** [19](./19-console-phase3-ia-nav.md)
 
 ## Goal
 
@@ -24,9 +24,9 @@ Add a **Storage** console extension with a Vercel-like storage directory: search
 
 ## Done when
 
-- [ ] Storage is on the activity rail with a credible directory UI
-- [ ] Create/list can use stubs without pretending objects are durable in prod
-- [ ] Live UI QA in the PR
+- [x] Storage is on the activity rail with a credible directory UI
+- [x] Create/list can use stubs without pretending objects are durable in prod
+- [x] Live UI QA in the PR
 
 ## Verify
 
