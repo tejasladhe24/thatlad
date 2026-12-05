@@ -4,7 +4,7 @@ Follow these rules for every change in this repository.
 
 ## Required skills
 
-- [`.agents/skills/thatlad-git-workflow/SKILL.md`](.agents/skills/thatlad-git-workflow/SKILL.md) — commits / PRs; **`bun run ci` before every PR** (to `dev` or `main`); branch names `feat|fix|chore/<n>-slug`; default squash one-ticket PRs → `dev`; stack + rebase-merge when batching; squash `DEPLOYMENT dev->main: …` → `main`
+- [`.agents/skills/thatlad-git-workflow/SKILL.md`](.agents/skills/thatlad-git-workflow/SKILL.md) — commits / PRs; **`bun run format` then `bun run ci` before every PR** (to `dev` or `main`); branch names `feat|fix|chore/<n>-slug`; default squash one-ticket PRs → `dev`; stack + rebase-merge when batching; squash `DEPLOYMENT dev->main: …` → `main`
 
 ## Product glossary (do not mix)
 
