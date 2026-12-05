@@ -57,6 +57,22 @@ export const CONSOLE_PERMISSIONS = [
 
 export type ConsolePermission = (typeof CONSOLE_PERMISSIONS)[number]
 
+export type ConsolePermissionResource =
+  ConsolePermission extends `${infer Resource}.${string}` ? Resource : never
+
+/** Short product copy for each catalog resource in the permission group editor. */
+export const CONSOLE_PERMISSION_RESOURCE_DESCRIPTIONS = {
+  projects: "Create and manage projects.",
+  deployments: "Ship and manage deployments for your projects.",
+  environments: "Configure environments for your projects.",
+  vault: "Store and manage secrets for your projects.",
+  storage: "Manage files and object storage for your projects.",
+  members: "View and manage your organization members.",
+  modules: "Enable and configure modules on your projects.",
+  database: "Connect and manage databases for your projects.",
+  permission_groups: "Create and manage permission groups for members.",
+} as const satisfies Record<ConsolePermissionResource, string>
+
 /** Baseline OrgRole `member` defaults — reads only; writes come from groups. */
 export const MEMBER_DEFAULT_PERMISSIONS = CONSOLE_PERMISSIONS.filter(
   (permission) => permission.endsWith(".read")

@@ -259,7 +259,11 @@ export function MembersTable({
                   </TableCell>
                   <TableCell className="capitalize">{member.role}</TableCell>
                   <TableCell className="text-muted-foreground">
-                    {new Date(member.createdAt).toLocaleDateString()}
+                    {new Date(member.createdAt).toLocaleDateString("en-GB", {
+                      day: "2-digit",
+                      month: "short",
+                      year: "numeric",
+                    })}
                   </TableCell>
                   <TableCell>
                     <DropdownMenu>
