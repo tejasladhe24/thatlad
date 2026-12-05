@@ -1,7 +1,6 @@
 import { defineExtension } from "@thatlad/framework/extensions"
 
 import DeploymentsPage from "./components/deployments-page"
-import DeploymentsSidebar from "./components/deployments-sidebar"
 
 export default defineExtension(
   {
@@ -13,6 +12,5 @@ export default defineExtension(
   },
   (contribute) => {
     contribute("page", DeploymentsPage)
-    contribute("sidebar", DeploymentsSidebar)
   }
 )

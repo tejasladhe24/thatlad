@@ -1,6 +1,6 @@
 # 21 — Console Deployments UI
 
-**Status:** todo  
+**Status:** in-progress  
 **Phase:** 3  
 **Depends on:** [19](./19-console-phase3-ia-nav.md); prefer after [20](./20-console-projects-overview-ui.md)
 
@@ -10,10 +10,10 @@ Add a **Deployments** console extension with a Vercel-like deployments list: pro
 
 ## Scope
 
-1. `apps/console/extensions/deployments` (`module.ts` + page; sidebar filters optional)
+1. `apps/console/extensions/deployments` (`module.ts` + page; **no sidebar**)
 2. Dense list/table: project, status indicator, environment (Production / Preview labels), ref/branch stub, timestamp, author stub
 3. Filter chips / “Add filter” UX can be presentational if backend filters are not ready
-4. Empty state explaining deploys will appear after build/adapter work
+4. Empty state explaining deploys will appear after build/adapter work (empty-first; no demo rows)
 5. Wire to existing deployments module/client **only if** a safe list endpoint already exists; otherwise typed stub data behind a clear “demo/stub” boundary
 
 ## Out of scope
@@ -24,8 +24,8 @@ Add a **Deployments** console extension with a Vercel-like deployments list: pro
 
 ## Done when
 
-- [ ] Deployments appears on the activity rail and renders a credible list UI
-- [ ] No fake “success” that implies a real cloud deploy happened
+- [x] Deployments appears on the activity rail and renders a credible list UI
+- [x] No fake “success” that implies a real cloud deploy happened
 - [ ] Live UI QA in the PR
 
 ## Verify

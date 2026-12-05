@@ -58,6 +58,6 @@ Console primary surfaces and rail order: [../console-ia.md](../console-ia.md).
 
 **Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20` so Projects/Modules/Database use active org). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
 
-**Done:** **1**–**20**. **Open:** `in-progress/` — **24**. `todo/` — **21**–**23**.
+**Done:** **1**–**20**. **Open:** `in-progress/` — **19**, **20**, **21**, **24**. `todo/` — **22**–**23**.
 
 **Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles.
