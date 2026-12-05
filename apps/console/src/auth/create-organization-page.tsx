@@ -1,5 +1,5 @@
 import { useForm } from "@tanstack/react-form"
-import { useState, type ReactElement } from "react"
+import { type ReactElement } from "react"
 import { z } from "zod"
 
 import { Button } from "@workspace/ui/components/button"
@@ -10,6 +10,8 @@ import {
   FieldLabel,
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
+
+import { toastAuthError } from "@/lib/auth-errors"
 
 const schema = z.object({
   name: z.string().trim().min(1, "Organization name is required"),
@@ -40,8 +42,6 @@ export function CreateOrganizationPage({
   onCreate: (name: string) => Promise<void>
   onCancel?: () => void
 }): ReactElement {
-  const [serverError, setServerError] = useState<string | null>(null)
-
   const form = useForm({
     defaultValues: { name: "" },
     validators: {
@@ -57,13 +57,10 @@ export function CreateOrganizationPage({
       },
     },
     onSubmit: async ({ value }) => {
-      setServerError(null)
       try {
         await onCreate(value.name.trim())
       } catch (err) {
-        setServerError(
-          err instanceof Error ? err.message : "Failed to create Organization"
-        )
+        toastAuthError(err, "Failed to create Organization")
       }
     },
   })
@@ -115,11 +112,6 @@ export function CreateOrganizationPage({
               }}
             </form.Field>
           </FieldGroup>
-          {serverError ? (
-            <p className="text-sm text-destructive" role="alert">
-              {serverError}
-            </p>
-          ) : null}
           <form.Subscribe selector={(state) => state.isSubmitting}>
             {(isSubmitting) => (
               <Button type="submit" disabled={isSubmitting} className="w-full">

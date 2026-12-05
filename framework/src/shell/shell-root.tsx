@@ -5,7 +5,6 @@ import {
   ResizablePanelGroup,
   usePanelRef,
 } from "@workspace/ui/components/resizable"
-import { Toaster, toast } from "@workspace/ui/components/toast"
 import { TooltipProvider } from "@workspace/ui/components/tooltip"
 import {
   useEffect,
@@ -70,16 +69,14 @@ export function ShellRoot({
 }: ShellRootProps): ReactElement {
   return (
     <ShellProvider registry={registry} title={title} store={store}>
-      <Toaster toastManager={toast}>
-        <TooltipProvider>
-          <ShellChrome
-            dashboard={dashboard}
-            dashboardSidebar={dashboardSidebar}
-            topBarCenter={topBarCenter}
-            topBarEnd={topBarEnd}
-          />
-        </TooltipProvider>
-      </Toaster>
+      <TooltipProvider>
+        <ShellChrome
+          dashboard={dashboard}
+          dashboardSidebar={dashboardSidebar}
+          topBarCenter={topBarCenter}
+          topBarEnd={topBarEnd}
+        />
+      </TooltipProvider>
     </ShellProvider>
   )
 }
@@ -184,7 +181,6 @@ function ShellChrome({
             withHandle
             disabled={!sidebarExpanded}
             className={cn(
-              "w-1.5",
               !sidebarExpanded && "pointer-events-none opacity-0"
             )}
           />
@@ -200,7 +196,6 @@ function ShellChrome({
             withHandle
             disabled={!rightSidebarExpanded}
             className={cn(
-              "w-1.5",
               !rightSidebarExpanded && "pointer-events-none opacity-0"
             )}
           />

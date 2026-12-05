@@ -10,6 +10,28 @@ export const inviteMemberBodySchema = z.object({
   role: orgRoleSchema,
 })
 
+export const createPermissionGroupBodySchema = z.object({
+  name: z.string().trim().min(1),
+  description: z.string().trim().nullable().optional(),
+})
+
+export const updatePermissionGroupBodySchema = z.object({
+  name: z.string().trim().min(1).optional(),
+  description: z.string().trim().nullable().optional(),
+})
+
+export const replacePermissionGroupPermissionsBodySchema = z.object({
+  permissions: z.array(z.string().trim().min(1)),
+})
+
+export const permissionGroupMemberBodySchema = z.object({
+  consoleUserId: z.string().trim().min(1),
+})
+
+export const checkPermissionBodySchema = z.object({
+  permission: z.string().trim().min(1),
+})
+
 export const updateMemberRoleBodySchema = z.object({
   role: orgRoleSchema,
 })

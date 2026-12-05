@@ -22,7 +22,21 @@ export interface OrganizationMember {
   organizationId: string
   consoleUserId: string
   role: OrgRole
+  name: string | null
+  email: string | null
   createdAt: string
+}
+
+export interface PermissionGroup {
+  id: string
+  organizationId: string
+  name: string
+  description: string | null
+  createdBy: string
+  permissions: string[]
+  memberIds: string[]
+  createdAt: string
+  updatedAt: string
 }
 
 export interface Project {

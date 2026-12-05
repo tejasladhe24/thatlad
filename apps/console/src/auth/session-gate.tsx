@@ -10,6 +10,7 @@ import {
 import { PlatformClient, type Organization } from "@thatlad/framework/client"
 
 import { authClient } from "@/lib/auth-client"
+import { toastAuthError } from "@/lib/auth-errors"
 
 import {
   resolveActiveOrganizationId,
@@ -93,9 +94,8 @@ function OrganizationGate({
         }
       } catch (err) {
         if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : "Failed to load Organizations"
-          )
+          toastAuthError(err, "Failed to load Organizations")
+          setError("Couldn’t load Organizations. Try refreshing the page.")
           setOrganizations([])
           setOrganizationId(null)
           setCreating(true)
@@ -142,8 +142,8 @@ function OrganizationGate({
 
   if (error && organizations.length === 0) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-2 bg-background p-6 text-sm">
-        <p className="text-destructive">{error}</p>
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-2 bg-background p-6 text-sm text-muted-foreground">
+        <p>{error}</p>
       </div>
     )
   }

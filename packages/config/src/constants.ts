@@ -32,3 +32,34 @@ export type OrgRole = (typeof ORG_ROLES)[number]
 export const WORKSPACE_ROLES = ["workspace_admin", "workspace_member"] as const
 
 export type WorkspaceRole = (typeof WORKSPACE_ROLES)[number]
+
+/** Plane A console permission catalog (`resource.action`). */
+export const CONSOLE_PERMISSIONS = [
+  "projects.read",
+  "projects.write",
+  "deployments.read",
+  "deployments.write",
+  "environments.read",
+  "environments.write",
+  "vault.read",
+  "vault.write",
+  "storage.read",
+  "storage.write",
+  "members.read",
+  "members.write",
+  "modules.read",
+  "modules.write",
+  "database.read",
+  "database.write",
+  "permission_groups.read",
+  "permission_groups.write",
+] as const
+
+export type ConsolePermission = (typeof CONSOLE_PERMISSIONS)[number]
+
+/** Baseline OrgRole `member` defaults — reads only; writes come from groups. */
+export const MEMBER_DEFAULT_PERMISSIONS = CONSOLE_PERMISSIONS.filter(
+  (permission) => permission.endsWith(".read")
+)
+
+export const PERMISSION_WILDCARD = "*" as const

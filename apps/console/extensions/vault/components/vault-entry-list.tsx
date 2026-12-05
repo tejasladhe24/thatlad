@@ -55,6 +55,7 @@ import {
 type VaultEntryListProps = {
   groups: VaultProjectGroup[]
   environmentsById: Map<string, ProjectEnvironment>
+  canWrite: boolean
   onCreateVault: (projectId: string) => void
   onMigrateVault: (projectId: string) => void
   onAddEntry: (projectId: string) => void
@@ -64,6 +65,7 @@ type VaultEntryListProps = {
 export function VaultEntryList({
   groups,
   environmentsById,
+  canWrite,
   onCreateVault,
   onMigrateVault,
   onAddEntry,
@@ -76,6 +78,7 @@ export function VaultEntryList({
           key={group.projectId}
           group={group}
           environmentsById={environmentsById}
+          canWrite={canWrite}
           onCreateVault={onCreateVault}
           onMigrateVault={onMigrateVault}
           onAddEntry={onAddEntry}
@@ -89,6 +92,7 @@ export function VaultEntryList({
 type VaultProjectTableProps = {
   group: VaultProjectGroup
   environmentsById: Map<string, ProjectEnvironment>
+  canWrite: boolean
   onCreateVault: (projectId: string) => void
   onMigrateVault: (projectId: string) => void
   onAddEntry: (projectId: string) => void
@@ -98,6 +102,7 @@ type VaultProjectTableProps = {
 function VaultProjectTable({
   group,
   environmentsById,
+  canWrite,
   onCreateVault,
   onMigrateVault,
   onAddEntry,
@@ -112,7 +117,7 @@ function VaultProjectTable({
   )
 
   const canAddEntry =
-    group.vault !== null && isReadyBackend(group.vault.backendId)
+    canWrite && group.vault !== null && isReadyBackend(group.vault.backendId)
   const searchActive = nameQuery.trim().length > 0
 
   return (
@@ -181,7 +186,7 @@ function VaultProjectTable({
               </DropdownMenuRadioGroup>
             </DropdownMenuContent>
           </DropdownMenu>
-          {!group.vault ? (
+          {!group.vault && canWrite ? (
             <Button
               type="button"
               size="sm"
@@ -189,7 +194,7 @@ function VaultProjectTable({
             >
               Create vault
             </Button>
-          ) : (
+          ) : group.vault && canWrite ? (
             <>
               <Tooltip>
                 <TooltipTrigger
@@ -227,7 +232,7 @@ function VaultProjectTable({
                 </TooltipContent>
               </Tooltip>
             </>
-          )}
+          ) : null}
         </div>
       </div>
 
@@ -236,18 +241,22 @@ function VaultProjectTable({
           <EmptyHeader>
             <EmptyTitle>No vault yet</EmptyTitle>
             <EmptyDescription>
-              Create a vault to start adding secrets.
+              {canWrite
+                ? "Create a vault to start adding secrets."
+                : "No vault has been created for this project yet."}
             </EmptyDescription>
           </EmptyHeader>
-          <EmptyContent>
-            <Button
-              type="button"
-              size="sm"
-              onClick={() => onCreateVault(group.projectId)}
-            >
-              Create vault
-            </Button>
-          </EmptyContent>
+          {canWrite ? (
+            <EmptyContent>
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => onCreateVault(group.projectId)}
+              >
+                Create vault
+              </Button>
+            </EmptyContent>
+          ) : null}
         </Empty>
       ) : visibleEntries.length === 0 ? (
         <Empty className="border border-dashed border-border py-6">
@@ -306,14 +315,16 @@ function VaultProjectTable({
                   {formatVaultUpdatedAt(entry.updatedAt)}
                 </TableCell>
                 <TableCell className="text-right">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => onEdit(entry)}
-                  >
-                    Edit
-                  </Button>
+                  {canWrite ? (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => onEdit(entry)}
+                    >
+                      Edit
+                    </Button>
+                  ) : null}
                 </TableCell>
               </TableRow>
             ))}

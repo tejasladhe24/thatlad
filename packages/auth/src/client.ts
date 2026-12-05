@@ -5,6 +5,7 @@ import type {
   AuthClientOptions,
   Organization,
   OrganizationMember,
+  PermissionGroup,
   Project,
   Workspace,
   WorkspaceMembership,
@@ -34,6 +35,47 @@ export interface IAuthClient {
     input: { role: OrgRole }
   ): Promise<OrganizationMember>
   removeMember(organizationId: string, memberId: string): Promise<{ ok: true }>
+
+  listPermissionGroups(
+    organizationId: string
+  ): Promise<{ items: PermissionGroup[] }>
+  getPermissionGroup(
+    organizationId: string,
+    groupId: string
+  ): Promise<PermissionGroup>
+  createPermissionGroup(
+    organizationId: string,
+    input: { name: string; description?: string | null }
+  ): Promise<PermissionGroup>
+  updatePermissionGroup(
+    organizationId: string,
+    groupId: string,
+    input: { name?: string; description?: string | null }
+  ): Promise<PermissionGroup>
+  deletePermissionGroup(
+    organizationId: string,
+    groupId: string
+  ): Promise<{ ok: true }>
+  replacePermissionGroupPermissions(
+    organizationId: string,
+    groupId: string,
+    permissions: string[]
+  ): Promise<PermissionGroup>
+  addPermissionGroupMember(
+    organizationId: string,
+    groupId: string,
+    consoleUserId: string
+  ): Promise<PermissionGroup>
+  removePermissionGroupMember(
+    organizationId: string,
+    groupId: string,
+    consoleUserId: string
+  ): Promise<PermissionGroup>
+  getMyPermissions(organizationId: string): Promise<{ permissions: string[] }>
+  checkPermission(
+    organizationId: string,
+    permission: string
+  ): Promise<{ allowed: boolean }>
 
   listWorkspaces(projectId: string): Promise<{ items: Workspace[] }>
   createWorkspace(input: {
@@ -170,6 +212,118 @@ export class AuthClient implements IAuthClient {
     return this.request(
       `/api/platform/organizations/${organizationId}/members/${memberId}`,
       { method: "DELETE" }
+    )
+  }
+
+  listPermissionGroups(
+    organizationId: string
+  ): Promise<{ items: PermissionGroup[] }> {
+    return this.request(
+      `/api/platform/organizations/${organizationId}/permission-groups`
+    )
+  }
+
+  getPermissionGroup(
+    organizationId: string,
+    groupId: string
+  ): Promise<PermissionGroup> {
+    return this.request(
+      `/api/platform/organizations/${organizationId}/permission-groups/${groupId}`
+    )
+  }
+
+  createPermissionGroup(
+    organizationId: string,
+    input: { name: string; description?: string | null }
+  ): Promise<PermissionGroup> {
+    return this.request(
+      `/api/platform/organizations/${organizationId}/permission-groups`,
+      {
+        method: "POST",
+        body: JSON.stringify(input),
+      }
+    )
+  }
+
+  updatePermissionGroup(
+    organizationId: string,
+    groupId: string,
+    input: { name?: string; description?: string | null }
+  ): Promise<PermissionGroup> {
+    return this.request(
+      `/api/platform/organizations/${organizationId}/permission-groups/${groupId}`,
+      {
+        method: "PATCH",
+        body: JSON.stringify(input),
+      }
+    )
+  }
+
+  deletePermissionGroup(
+    organizationId: string,
+    groupId: string
+  ): Promise<{ ok: true }> {
+    return this.request(
+      `/api/platform/organizations/${organizationId}/permission-groups/${groupId}`,
+      { method: "DELETE" }
+    )
+  }
+
+  replacePermissionGroupPermissions(
+    organizationId: string,
+    groupId: string,
+    permissions: string[]
+  ): Promise<PermissionGroup> {
+    return this.request(
+      `/api/platform/organizations/${organizationId}/permission-groups/${groupId}/permissions`,
+      {
+        method: "PUT",
+        body: JSON.stringify({ permissions }),
+      }
+    )
+  }
+
+  addPermissionGroupMember(
+    organizationId: string,
+    groupId: string,
+    consoleUserId: string
+  ): Promise<PermissionGroup> {
+    return this.request(
+      `/api/platform/organizations/${organizationId}/permission-groups/${groupId}/members`,
+      {
+        method: "POST",
+        body: JSON.stringify({ consoleUserId }),
+      }
+    )
+  }
+
+  removePermissionGroupMember(
+    organizationId: string,
+    groupId: string,
+    consoleUserId: string
+  ): Promise<PermissionGroup> {
+    return this.request(
+      `/api/platform/organizations/${organizationId}/permission-groups/${groupId}/members/${consoleUserId}`,
+      { method: "DELETE" }
+    )
+  }
+
+  getMyPermissions(organizationId: string): Promise<{ permissions: string[] }> {
+    return this.request(
+      `/api/platform/organizations/${organizationId}/permissions/me`
+    )
+  }
+
+  checkPermission(
+    organizationId: string,
+    permission: string
+  ): Promise<{ allowed: boolean }> {
+    return this.request(
+      `/api/platform/organizations/${organizationId}/permissions/check`,
+      {
+        method: "POST",
+        body: JSON.stringify({ permission }),
+      }
     )
   }
 

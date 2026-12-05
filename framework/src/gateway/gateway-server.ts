@@ -128,7 +128,9 @@ export class GatewayServer {
       auth.controller,
       database.controller,
       vault.controller,
-      environments.controller
+      environments.controller,
+      auth.permissionGroupController,
+      auth.consoleAuthz
     )
 
     const server = createServer((req, res) => {

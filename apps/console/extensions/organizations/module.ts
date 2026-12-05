@@ -6,10 +6,10 @@ import OrganizationsSidebar from "./components/organizations-sidebar"
 export default defineExtension(
   {
     name: "Organizations",
-    description: "Invite members and manage roles",
-    order: 50,
+    description: "Manage members and permission groups",
+    order: 80,
     icon: "Cube",
-    activitySection: "primary",
+    activitySection: "secondary",
   },
   (contribute) => {
     contribute("page", OrganizationsPage)
