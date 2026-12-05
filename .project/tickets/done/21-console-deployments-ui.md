@@ -1,6 +1,6 @@
 # 21 — Console Deployments UI
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 3  
 **Depends on:** [19](./19-console-phase3-ia-nav.md); prefer after [20](./20-console-projects-overview-ui.md)
 
@@ -26,7 +26,7 @@ Add a **Deployments** console extension with a Vercel-like deployments list: pro
 
 - [x] Deployments appears on the activity rail and renders a credible list UI
 - [x] No fake “success” that implies a real cloud deploy happened
-- [ ] Live UI QA in the PR
+- [x] Live UI QA in the PR
 
 ## Verify
 

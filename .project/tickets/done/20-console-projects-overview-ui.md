@@ -1,6 +1,6 @@
 # 20 — Console Projects overview UI
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 3  
 **Depends on:** [19](./19-console-phase3-ia-nav.md)
 
@@ -18,15 +18,15 @@ Rebuild the Projects console surface into a Vercel-like **projects overview**: s
 
 ## Out of scope
 
-- Real deployment/git integration on cards (use stubs/labels until [21](./21-console-deployments-ui.md) / deploy backend)
+- Real deployment/git integration on cards (use stubs/labels until [21](./21-console-deployments-ui.md) / deploy backend) — Deployments UI later shipped separately
 - Usage billing / upgrade upsells from the reference screenshots
 - Plane B Workspace product UI
 
 ## Done when
 
-- [ ] Projects overview reads as a project directory, not only a create form + flat list
-- [ ] Create Project still works against the live gateway
-- [ ] Live UI QA checklist in the PR
+- [x] Projects overview reads as a project directory, not only a create form + flat list
+- [x] Create Project still works against the live gateway
+- [x] Live UI QA checklist in the PR
 
 ## Verify
 

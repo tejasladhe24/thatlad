@@ -1,6 +1,6 @@
 # 19 — Console Phase 3 IA / primary navigation
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 3  
 **Depends on:** Phase 2 complete (tickets 1–18)
 

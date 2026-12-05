@@ -2,7 +2,7 @@
 
 **Status:** todo  
 **Phase:** 3  
-**Depends on:** [24](../in-progress/24-console-org-gate-and-team-admin.md) (active Organization); prefer after org gate is usable
+**Depends on:** [24](../done/24-console-org-gate-and-team-admin.md) (active Organization); prefer after org gate is usable
 
 ## Goal
 

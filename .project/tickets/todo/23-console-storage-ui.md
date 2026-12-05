@@ -2,7 +2,7 @@
 
 **Status:** todo  
 **Phase:** 3  
-**Depends on:** [19](./19-console-phase3-ia-nav.md)
+**Depends on:** [19](../done/19-console-phase3-ia-nav.md)
 
 ## Goal
 

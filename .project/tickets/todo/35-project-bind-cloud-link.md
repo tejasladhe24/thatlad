@@ -2,7 +2,7 @@
 
 **Status:** todo  
 **Phase:** 3  
-**Depends on:** [34](./34-console-cloud-links.md); [20](../in-progress/20-console-projects-overview-ui.md) (Project create UX)
+**Depends on:** [34](./34-console-cloud-links.md); [20](../done/20-console-projects-overview-ui.md) (Project create UX)
 
 ## Goal
 

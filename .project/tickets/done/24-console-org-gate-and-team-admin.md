@@ -1,8 +1,8 @@
 # 24 — Console org gate + Organizations as team admin
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 3  
-**Depends on:** [19](../done/19-console-phase3-ia-nav.md) (IA); session/members baseline [6](../done/06-console-session-auth-gates.md) / [7](../done/07-console-members-ui-and-forms.md)  
+**Depends on:** [19](./19-console-phase3-ia-nav.md) (IA); session/members baseline [6](./06-console-session-auth-gates.md) / [7](./07-console-members-ui-and-forms.md)  
 **PR:** https://github.com/tejasladhe24/thatlad/pull/27
 
 ## Goal

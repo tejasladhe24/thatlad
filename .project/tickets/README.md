@@ -50,20 +50,15 @@ Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) alrea
 17. Feature-defined contribution points
 18. Framework ThemeProvider (shared app theming)
 
-### Phase 3 (open) — console IA/UI → Cloud links → vault backends → real deploy
+### Phase 3 — console IA/UI → Cloud links → vault backends → real deploy
 
 Console primary surfaces and rail order: [../console-ia.md](../console-ia.md).
 
+**Done in Phase 3 so far:** **19**–**22**, **24**, **25** (local stack), **31**.
+
 <!-- prettier-ignore -->
-19. Console Phase 3 IA / primary navigation (Projects, Deployments, Vault, Storage)
-20. Console Projects overview UI
-21. Console Deployments UI
-22. Console Vault UI
 23. Console Storage UI
-24. Console org gate (create/select active Organization) + Organizations as team admin (Members / Roles / permission groups)
-25. Local dev stack — Compose Redis + RustFS (S3); rename `db:*` → `stack:*`; `stack:up` migrates
 29. Console Environments extension (create env + git branch mapping for Deployments / Vault)
-31. Console UI copy audit (anti–tech-slop) — product language only
 
 ### Cloud link + vault backends
 
@@ -79,7 +74,7 @@ Customer-owned cloud via Organization **Cloud link** (first provider: **Cloudfla
 
 **Canceled:** [25](./canceled/25-vault-file-secret-backend.md) implement file backend (superseded by **36**); [30](./canceled/30-vault-hashicorp-vault-backend.md) HashiCorp Vault backend.
 
-> **Numbering note:** Local stack remains `in-progress/25-local-dev-stack-compose.md` (distinct from canceled vault-file **25**). Prefer unique prefixes when reconciling branches.
+> **Numbering note:** Local stack is `done/25-local-dev-stack-compose.md` (distinct from canceled vault-file **25**). Prefer unique prefixes when reconciling branches.
 
 ### Phase 4 — docs
 
@@ -89,6 +84,6 @@ Customer-owned cloud via Organization **Cloud link** (first provider: **Cloudfla
 
 **Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20`). **Local stack `25`** after **`2`**. **`29` after `19`**. **`31` after `22`**. Cloud link: **`34` → `35`**; then unblock **`26`** then **`27`/`28`**; **`36`** after **`34`** (prefer after **`26`** so a replacement path exists). Phase 4: **`32`** then prefer **`33`**. Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
 
-**Done:** **1**–**20**. **Open:** `in-progress/` — **19**, **20**, **21**, **22**, **24**, **25** (local stack), **31**. `todo/` — **23**, **29**, **32**–**36**. `blocked/` — **26**, **27**, **28**. `canceled/` — vault-file **25**, HashiCorp **30**.
+**Done:** **1**–**22**, **24**, **25** (local stack), **31**. **Open:** `in-progress/` — empty. `todo/` — **23**, **29**, **32**–**36**. `blocked/` — **26**, **27**, **28**. `canceled/` — vault-file **25**, HashiCorp **30**.
 
 **Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles; Deployments branch→env classification consuming Environments after **29** (Vault dynamic env selection is **in** ticket **29**); one-click stack migrate across Cloud links.
