@@ -1,5 +1,4 @@
 import {
-  ArrowLeftIcon,
   ArrowUpRightIcon,
   MagnifyingGlassIcon,
   PlusIcon,
@@ -45,7 +44,11 @@ import {
   formatVaultUpdatedAt,
   formatVaultValueMask,
 } from "../utils/format"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@workspace/ui/components/tooltip"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@workspace/ui/components/tooltip"
 
 type VaultEntryListProps = {
   groups: VaultProjectGroup[]
@@ -181,37 +184,37 @@ function VaultProjectTable({
             </Button>
           ) : (
             <>
-            <Tooltip>
-              <TooltipTrigger>
-                <Button
-                  type="button"
-                  size="icon-sm"
-                  onClick={() => onAddEntry(group.projectId)}
-                  disabled={!canAddEntry}
-                >
-                  <PlusIcon className="size-3.5" aria-hidden />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>Add entry</p>
-              </TooltipContent>
-            </Tooltip>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    type="button"
+                    size="icon-sm"
+                    onClick={() => onAddEntry(group.projectId)}
+                    disabled={!canAddEntry}
+                  >
+                    <PlusIcon className="size-3.5" aria-hidden />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Add entry</p>
+                </TooltipContent>
+              </Tooltip>
 
-            <Tooltip>
-              <TooltipTrigger>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon-sm"
-                  onClick={() => onMigrateVault(group.projectId)}
-                >
-                  <ArrowUpRightIcon className="size-3.5" aria-hidden />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>Migrate vault</p>
-              </TooltipContent>
-            </Tooltip>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon-sm"
+                    onClick={() => onMigrateVault(group.projectId)}
+                  >
+                    <ArrowUpRightIcon className="size-3.5" aria-hidden />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Migrate vault</p>
+                </TooltipContent>
+              </Tooltip>
             </>
           )}
         </div>

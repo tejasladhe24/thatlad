@@ -63,8 +63,7 @@ const editVaultEntrySchema = z.object({
   value: z
     .string()
     .refine(
-      (value) =>
-        value.length === 0 || value.length >= VAULT_SECRET_MIN_LENGTH,
+      (value) => value.length === 0 || value.length >= VAULT_SECRET_MIN_LENGTH,
       `Value must be at least ${VAULT_SECRET_MIN_LENGTH} characters`
     ),
 })

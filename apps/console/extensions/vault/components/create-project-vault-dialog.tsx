@@ -133,9 +133,7 @@ export function CreateProjectVaultDialog({
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(event) =>
-                        field.handleChange(
-                          event.target.value as VaultBackendId
-                        )
+                        field.handleChange(event.target.value as VaultBackendId)
                       }
                       className={selectClassName}
                     >

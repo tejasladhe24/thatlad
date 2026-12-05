@@ -1,8 +1,4 @@
-import type {
-  ProjectVault,
-  VaultEntry,
-  VaultEnvironment,
-} from "@thatlad/vault"
+import type { ProjectVault, VaultEntry, VaultEnvironment } from "@thatlad/vault"
 
 export type { ProjectVault, VaultEntry, VaultEnvironment }
 

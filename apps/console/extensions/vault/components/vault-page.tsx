@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useMemo, useState, type ReactElement } from "react"
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactElement,
+} from "react"
 
 import {
   usePlatformClient,
@@ -123,7 +129,9 @@ export default function VaultPage(): ReactElement {
 
   const createEntryProjects = useMemo(() => {
     if (!createEntryProjectId) return projects
-    const match = projects.find((project) => project.id === createEntryProjectId)
+    const match = projects.find(
+      (project) => project.id === createEntryProjectId
+    )
     return match ? [match] : projects
   }, [createEntryProjectId, projects])
 

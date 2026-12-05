@@ -50,7 +50,9 @@ export class VaultManager {
     return this.projectVaultService.listByOrganizationId(organizationId)
   }
 
-  createProjectVault(input: CreateProjectVaultInput): Promise<ProjectVaultRecord> {
+  createProjectVault(
+    input: CreateProjectVaultInput
+  ): Promise<ProjectVaultRecord> {
     return this.projectVaultService.create(input)
   }
 

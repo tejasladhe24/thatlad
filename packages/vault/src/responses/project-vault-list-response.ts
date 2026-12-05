@@ -8,9 +8,7 @@ export type ProjectVaultListBody = {
 export class ProjectVaultListResponse {
   constructor(readonly items: ProjectVaultResponse[]) {}
 
-  static fromVaults(
-    items: ProjectVaultResponse[]
-  ): ProjectVaultListResponse {
+  static fromVaults(items: ProjectVaultResponse[]): ProjectVaultListResponse {
     return new ProjectVaultListResponse(items)
   }
 

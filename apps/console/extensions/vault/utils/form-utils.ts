@@ -21,10 +21,7 @@ export function isFieldInvalid(
   meta: { errors: unknown[]; isTouched: boolean },
   submissionAttempts: number
 ): boolean {
-  return (
-    meta.errors.length > 0 &&
-    (meta.isTouched || submissionAttempts > 0)
-  )
+  return meta.errors.length > 0 && (meta.isTouched || submissionAttempts > 0)
 }
 
 export function zodFieldErrors(

@@ -42,7 +42,9 @@ export class FileProjectVaultDao implements IProjectVaultDao {
 
   async findByProjectId(projectId: string): Promise<ProjectVaultRecord | null> {
     const store = await this.readStore()
-    const row = Object.values(store).find((item) => item.projectId === projectId)
+    const row = Object.values(store).find(
+      (item) => item.projectId === projectId
+    )
     return row ? toRecord(row) : null
   }
 
@@ -116,11 +118,10 @@ export class FileProjectVaultDao implements IProjectVaultDao {
 
   private async writeStore(store: ProjectVaultStore): Promise<void> {
     await mkdir(path.dirname(this.storePath), { recursive: true })
-    await writeFile(
-      this.storePath,
-      `${JSON.stringify(store, null, 2)}\n`,
-      { encoding: "utf8", mode: 0o600 }
-    )
+    await writeFile(this.storePath, `${JSON.stringify(store, null, 2)}\n`, {
+      encoding: "utf8",
+      mode: 0o600,
+    })
   }
 }
 

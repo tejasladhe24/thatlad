@@ -17,7 +17,6 @@
       "default": "./src/responses/index.ts"
     }
   },
-
   "types": "./dist/index.d.ts",
   "scripts": {
     "build": "pnpm run build:types",

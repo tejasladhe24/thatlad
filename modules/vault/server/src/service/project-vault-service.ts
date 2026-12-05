@@ -110,8 +110,7 @@ export class ProjectVaultService {
     )
 
     const entries = await this.entryDao.listByProjectId(input.projectId)
-    const nextRefs: { id: string; vaultRef: string; valueSuffix: string }[] =
-      []
+    const nextRefs: { id: string; vaultRef: string; valueSuffix: string }[] = []
 
     try {
       for (const entry of entries) {

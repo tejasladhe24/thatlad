@@ -98,7 +98,9 @@ export class VaultEntryService {
     let valueSuffix = existing.valueSuffix
     if (input.value !== undefined && input.value.length > 0) {
       try {
-        const backend = await this.backendResolver.forProject(existing.projectId)
+        const backend = await this.backendResolver.forProject(
+          existing.projectId
+        )
         vaultRef = await backend.storeSecret(input.value)
         valueSuffix = vaultValueSuffix(input.value)
       } catch (error) {

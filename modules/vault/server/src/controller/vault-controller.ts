@@ -1,8 +1,5 @@
 import { VAULT_SECRET_MIN_LENGTH } from "@thatlad/vault"
-import {
-  isVaultBackendId,
-  type VaultBackendId,
-} from "@thatlad/vault/backends"
+import { isVaultBackendId, type VaultBackendId } from "@thatlad/vault/backends"
 import {
   ProjectVaultListResponse,
   ProjectVaultResponse,
@@ -174,7 +171,9 @@ export class VaultController {
         )
       }
       if (error instanceof VaultBackendNotReadyError) {
-        return VaultHttpResult.notImplemented(VAULT_ERROR_CODES.BACKEND_NOT_READY)
+        return VaultHttpResult.notImplemented(
+          VAULT_ERROR_CODES.BACKEND_NOT_READY
+        )
       }
       throw error
     }
@@ -203,10 +202,7 @@ export class VaultController {
         : input.value.trim().length === 0
           ? undefined
           : input.value.trim()
-    if (
-      value !== undefined &&
-      value.length < VAULT_SECRET_MIN_LENGTH
-    ) {
+    if (value !== undefined && value.length < VAULT_SECRET_MIN_LENGTH) {
       return VaultHttpResult.badRequest(VAULT_ERROR_CODES.INVALID_INPUT)
     }
 
@@ -225,7 +221,9 @@ export class VaultController {
       return VaultHttpResult.ok(toEntryResponse(item))
     } catch (error) {
       if (error instanceof VaultBackendNotReadyError) {
-        return VaultHttpResult.notImplemented(VAULT_ERROR_CODES.BACKEND_NOT_READY)
+        return VaultHttpResult.notImplemented(
+          VAULT_ERROR_CODES.BACKEND_NOT_READY
+        )
       }
       throw error
     }

@@ -14,41 +14,41 @@ Follow `.cursor/rules/console-ui-copy.mdc` and `.agents/skills/thatlad-ui-copy/S
 
 ### Vault (`apps/console/extensions/vault`)
 
-| Location | Issue | Direction |
-| -------- | ----- | --------- |
-| `vault-page.tsx` subtitle | Mentions masking + “BYO connection registration” | Product one-liner about Project secrets |
-| `vault-entry-list.tsx` empty (no vault) | “Database remains for BYO…” | Drop Database cross-sell; say create a vault |
-| `vault-entry-list.tsx` empty (stub backend) | “stub”, “provider ticket” | “Not available yet — use File” |
-| `vault-entry-list.tsx` empty (no entries) | “only the name and metadata are shown” | “Add a secret” / drop lecture |
-| `create-vault-entry-dialog.tsx` | “platform vault stub” | “Saved secrets stay hidden” or drop |
-| `edit-vault-entry-dialog.tsx` | “vaulted once and never shown again” | Softer: “Leave blank to keep the current value” |
-| `create-project-vault-dialog.tsx` | “stubs until later tickets” | “Other providers coming soon” |
-| `migrate-project-vault-dialog.tsx` | “Stub backends fail cleanly without changing refs” | “Move secrets to another backend” |
-| `backend-labels.ts` helpers | Env vars + ticket numbers | Friendly provider blurbs |
-| `vault-filters.tsx` Add-entry title | “provider tickets” | User-facing unavailable message |
-| `module.ts` description | “opaque secret handles” | “Project secrets” |
+| Location                                    | Issue                                              | Direction                                       |
+| ------------------------------------------- | -------------------------------------------------- | ----------------------------------------------- |
+| `vault-page.tsx` subtitle                   | Mentions masking + “BYO connection registration”   | Product one-liner about Project secrets         |
+| `vault-entry-list.tsx` empty (no vault)     | “Database remains for BYO…”                        | Drop Database cross-sell; say create a vault    |
+| `vault-entry-list.tsx` empty (stub backend) | “stub”, “provider ticket”                          | “Not available yet — use File”                  |
+| `vault-entry-list.tsx` empty (no entries)   | “only the name and metadata are shown”             | “Add a secret” / drop lecture                   |
+| `create-vault-entry-dialog.tsx`             | “platform vault stub”                              | “Saved secrets stay hidden” or drop             |
+| `edit-vault-entry-dialog.tsx`               | “vaulted once and never shown again”               | Softer: “Leave blank to keep the current value” |
+| `create-project-vault-dialog.tsx`           | “stubs until later tickets”                        | “Other providers coming soon”                   |
+| `migrate-project-vault-dialog.tsx`          | “Stub backends fail cleanly without changing refs” | “Move secrets to another backend”               |
+| `backend-labels.ts` helpers                 | Env vars + ticket numbers                          | Friendly provider blurbs                        |
+| `vault-filters.tsx` Add-entry title         | “provider tickets”                                 | User-facing unavailable message                 |
+| `module.ts` description                     | “opaque secret handles”                            | “Project secrets”                               |
 
 ### Database (`apps/console/extensions/database`)
 
-| Location | Issue | Direction |
-| -------- | ----- | --------- |
-| `database-page.tsx` subtitle | BYO + opaque vault ref lecture | “Connect a Postgres database to this Project” |
-| `database-page.tsx` empty | opaque vault ref | “Register a connection to get started” |
-| `database-right-sheet.tsx` | opaque ref, Plane A, vault rail | Short how-to without architecture |
-| `database-sidebar.tsx` | vault stub / not Vault rail | Drop or one plain sentence |
-| `module.ts` + sheet description | BYO / opaque | Plain “Database connections” |
+| Location                        | Issue                           | Direction                                     |
+| ------------------------------- | ------------------------------- | --------------------------------------------- |
+| `database-page.tsx` subtitle    | BYO + opaque vault ref lecture  | “Connect a Postgres database to this Project” |
+| `database-page.tsx` empty       | opaque vault ref                | “Register a connection to get started”        |
+| `database-right-sheet.tsx`      | opaque ref, Plane A, vault rail | Short how-to without architecture             |
+| `database-sidebar.tsx`          | vault stub / not Vault rail     | Drop or one plain sentence                    |
+| `module.ts` + sheet description | BYO / opaque                    | Plain “Database connections”                  |
 
 ### Deployments
 
-| Location | Issue | Direction |
-| -------- | ----- | --------- |
+| Location                        | Issue                                      | Direction                                                          |
+| ------------------------------- | ------------------------------------------ | ------------------------------------------------------------------ |
 | `deployments-page.tsx` subtitle | “build adapter”, “not a live cloud deploy” | “Deployment history for this Organization” / “Coming soon” if stub |
 
 ### Auth / home
 
-| Location | Issue | Direction |
-| -------- | ----- | --------- |
-| `home-dashboard.tsx` | “Plane A — manage…” | Product welcome without Plane A |
+| Location                       | Issue                       | Direction                               |
+| ------------------------------ | --------------------------- | --------------------------------------- |
+| `home-dashboard.tsx`           | “Plane A — manage…”         | Product welcome without Plane A         |
 | `create-organization-page.tsx` | “Plane A client boundaries” | “Create an Organization to collaborate” |
 
 ## Scope

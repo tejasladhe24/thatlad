@@ -1,7 +1,4 @@
-import {
-  isVaultBackendId,
-  type VaultBackendId,
-} from "../backends/types"
+import { isVaultBackendId, type VaultBackendId } from "../backends/types"
 import type { ProjectVault } from "../types"
 
 /**

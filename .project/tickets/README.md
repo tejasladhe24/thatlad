@@ -55,8 +55,8 @@ Console primary surfaces and rail order: [../console-ia.md](../console-ia.md).
 22. Console Vault UI
 23. Console Storage UI
 24. Console org gate (create/select active Organization) + Organizations as team admin (Members / Roles / permission groups)
-29. Console Environments extension (create env + git branch mapping for Deployments / Vault)
-31. Console UI copy audit (anti–tech-slop) — product language only
+25. Console Environments extension (create env + git branch mapping for Deployments / Vault)
+26. Console UI copy audit (anti–tech-slop) — product language only
 
 ### Vault backends (after 22) — selectable `VaultSecretBackend` providers
 
@@ -66,7 +66,7 @@ Stubs live in [`packages/vault/src/backends`](../../packages/vault/src/backends)
 26. Vault Cloudflare secrets backend
 27. Vault AWS Secrets Manager backend
 28. Vault GCP Secret Manager backend
-30. Vault HashiCorp Vault backend
+29. Vault HashiCorp Vault backend
 
 **Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20` so Projects/Modules/Database use active org). **`29` after `19`** (prefer after 20–22 so Deployments/Vault can consume mappings later). **`31` after `22`** (can parallel with remaining Phase 3 UI polish). Vault backends: **`25` after `22`**; **`26`/`27`/`28`/`30` after `25`** (can parallel). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
 

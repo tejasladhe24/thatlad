@@ -8,11 +8,11 @@ Production KMS / cloud secret-manager adapters are out of scope — use the
 
 ## Local encrypted stub storage
 
-| Env var / path | Default | Purpose |
-| --- | --- | --- |
-| `VAULT_STUB_PATH` | `.thatlad/vault-stub.json` | Encrypted secret store on disk |
-| `VAULT_MASTER_KEY` | (falls back to `BETTER_AUTH_SECRET`) | Derives AES-256-GCM key (≥16 chars) |
-| companion entries file | `.thatlad/vault-entries-stub.json` | Vault entry metadata (never plaintext) |
+| Env var / path         | Default                              | Purpose                                |
+| ---------------------- | ------------------------------------ | -------------------------------------- |
+| `VAULT_STUB_PATH`      | `.thatlad/vault-stub.json`           | Encrypted secret store on disk         |
+| `VAULT_MASTER_KEY`     | (falls back to `BETTER_AUTH_SECRET`) | Derives AES-256-GCM key (≥16 chars)    |
+| companion entries file | `.thatlad/vault-entries-stub.json`   | Vault entry metadata (never plaintext) |
 
 Secrets are stored as AES-256-GCM envelopes (`iv` / `tag` / `ct`), not raw
 strings. The store file is written with mode `0600`. Prefer a dedicated
@@ -45,8 +45,7 @@ import { createVaultModule } from "@thatlad/module-vault"
 
 const vault = createVaultModule({
   storePath: process.env.VAULT_STUB_PATH ?? ".thatlad/vault-stub.json",
-  masterKey:
-    process.env.VAULT_MASTER_KEY ?? process.env.BETTER_AUTH_SECRET!,
+  masterKey: process.env.VAULT_MASTER_KEY ?? process.env.BETTER_AUTH_SECRET!,
 })
 
 const ref = await vault.secretVault.storeSecret(connectionUrl)

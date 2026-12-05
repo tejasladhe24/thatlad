@@ -55,8 +55,7 @@ export function createVaultModule(deps: CreateVaultModuleDeps): VaultModule {
     deps.entriesStorePath ?? defaultEntriesStorePath(deps.storePath)
   )
   const projectVaultDao = new FileProjectVaultDao(
-    deps.projectVaultsStorePath ??
-      defaultProjectVaultsStorePath(deps.storePath)
+    deps.projectVaultsStorePath ?? defaultProjectVaultsStorePath(deps.storePath)
   )
   const backendResolver = new SecretBackendFactory({
     projectVaultDao,

@@ -132,7 +132,7 @@ export function VaultFilters({
       >
         <ComboboxChips
           ref={environmentAnchor}
-          className="w-full min-w-0 sm:min-w-40 sm:max-w-56"
+          className="w-full min-w-0 sm:max-w-56 sm:min-w-40"
         >
           <ComboboxValue>
             {(values: EnvironmentOption[]) =>
