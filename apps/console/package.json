@@ -19,6 +19,7 @@
     "@thatlad/config": "workspace:*",
     "@thatlad/database": "workspace:*",
     "@thatlad/framework": "workspace:*",
+    "@thatlad/vault": "workspace:*",
     "@workspace/ui": "workspace:*",
     "better-auth": "^1.7.29",
     "react": "^19.3.1",

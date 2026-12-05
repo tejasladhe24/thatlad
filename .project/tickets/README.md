@@ -20,7 +20,7 @@ Work items live in status folders. **Do them in numeric order** (filename prefix
 
 Agents must never promote tickets to `done/` themselves.
 
-## Order (1 → 24) — Phase 2 done; Phase 3 console IA/UI
+## Order (1 → 31) — Phase 2 done; Phase 3 console IA/UI + vault backends
 
 Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) already shipped. Phase 2 tickets **1**–**18** are in `done/`. Phase 3 starts at **19** (console surfaces before real deploy).
 
@@ -55,9 +55,21 @@ Console primary surfaces and rail order: [../console-ia.md](../console-ia.md).
 22. Console Vault UI
 23. Console Storage UI
 24. Console org gate (create/select active Organization) + Organizations as team admin (Members / Roles / permission groups)
+25. Console Environments extension (create env + git branch mapping for Deployments / Vault)
+26. Console UI copy audit (anti–tech-slop) — product language only
 
-**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20` so Projects/Modules/Database use active org). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
+### Vault backends (after 22) — selectable `VaultSecretBackend` providers
 
-**Done:** **1**–**20**. **Open:** `in-progress/` — **19**, **20**, **21**, **24**. `todo/` — **22**–**23**.
+Stubs live in [`packages/vault/src/backends`](../../packages/vault/src/backends). Implement one provider per ticket; wire via module composition (file remains local default).
 
-**Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles.
+25. Vault file secret backend (implement + DI wiring)
+26. Vault Cloudflare secrets backend
+27. Vault AWS Secrets Manager backend
+28. Vault GCP Secret Manager backend
+29. Vault HashiCorp Vault backend
+
+**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20` so Projects/Modules/Database use active org). **`29` after `19`** (prefer after 20–22 so Deployments/Vault can consume mappings later). **`31` after `22`** (can parallel with remaining Phase 3 UI polish). Vault backends: **`25` after `22`**; **`26`/`27`/`28`/`30` after `25`** (can parallel). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
+
+**Done:** **1**–**20**. **Open:** `in-progress/` — **19**, **20**, **21**, **22**, **24**. `todo/` — **23**, **25**–**31**.
+
+**Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Impersonation, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles; Deployments branch→env classification consuming Environments after **29** (Vault dynamic env selection is **in** ticket **29**).

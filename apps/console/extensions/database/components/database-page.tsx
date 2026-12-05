@@ -144,6 +144,7 @@ export default function DatabasePage(): ReactElement {
         <p className="text-sm text-muted-foreground">
           Register BYO Postgres connections for a Project. After save, only the
           label and opaque vault ref are shown — never the connection string.
+          General secret handles live under Vault, not here.
         </p>
       </div>
 
