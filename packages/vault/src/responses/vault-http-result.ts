@@ -1,7 +1,7 @@
-import { ProjectVaultListResponse } from "./project-vault-list-response"
-import { ProjectVaultResponse } from "./project-vault-response"
-import { VaultEntryListResponse } from "./vault-entry-list-response"
-import { VaultEntryResponse } from "./vault-entry-response"
+import type { ProjectVaultListResponse } from "./project-vault-list-response"
+import type { ProjectVaultResponse } from "./project-vault-response"
+import type { VaultEntryListResponse } from "./vault-entry-list-response"
+import type { VaultEntryResponse } from "./vault-entry-response"
 import { VaultErrorResponse } from "./vault-error-response"
 
 export type VaultHttpResultBody = Record<string, unknown>
