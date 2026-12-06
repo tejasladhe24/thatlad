@@ -1,6 +1,6 @@
 # 33 — Project docs extensions (`docs/` tree)
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 4  
 **Depends on:** [32](./32-framework-docs-app.md) (same ship)
 
