@@ -25,7 +25,7 @@ Work items live in status folders. **Do them in numeric order** (filename prefix
 
 Agents must never promote tickets to `done/` themselves.
 
-**Docs:** every ticket prepares/reviews in-app `docs/` (see [thatlad-docs](../../.agents/skills/thatlad-docs/SKILL.md) and `.cursor/rules/project-tickets.mdc`). Ship docs with the code PR unless `Docs: N/A`.
+**Docs:** customer-facing shippable features (extensions, modules, CLI, …) prepare/review in-app `docs/` — see [thatlad-docs](../../.agents/skills/thatlad-docs/SKILL.md). Not required for every chore/CI ticket.
 
 ## Order (1 → 42) — Phase 2 done; Phase 3 console IA/UI + Cloud links + git hosting + vault + RBAC; Phase 4 docs
 

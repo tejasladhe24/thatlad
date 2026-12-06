@@ -37,14 +37,14 @@ Match AgencyOS / existing thatlad practice:
 
 **Required** at the repo root, in order:
 
-1. **Docs prepared/reviewed** for the ticket — update app `docs/` when behavior/APIs/glossary change, or note `Docs: N/A` in the test plan ([thatlad-docs](../thatlad-docs/SKILL.md)).
+1. **Docs** — for customer-facing shippable features (extensions, modules, CLI, …), prepare/review app `docs/` in this PR ([thatlad-docs](../thatlad-docs/SKILL.md)). Skip for pure chores/CI/internal refactors.
 2. **`bun run format`** — write Prettier fixes so `format:check` does not fail CI.
 3. Commit any formatting changes (same branch; do not leave unstaged format drift).
 4. **`bun run ci`** — wait for a clean exit.
 
 - Do this for every PR — ticket PRs into `dev`, stack PRs into `dev`, and **DEPLOYMENT** PRs into `main`.
 - If CI fails: fix, re-run **`bun run format`** then **`bun run ci`**, then open/update the PR. Do not open or push a “CI later” PR.
-- Include format/ci (and docs) checked off when green in the PR **Test plan**.
+- Include format/ci (and docs when applicable) checked off when green in the PR **Test plan**.
 - Local equivalent scripts also exist as `pnpm format` / `pnpm ci` / root `package.json`; agents should prefer **`bun run format`** and **`bun run ci`** so behavior matches [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml).
 
 ## Merge strategy
@@ -140,7 +140,7 @@ fix(8): wire right-sheet chrome triggers
 
 ## Test plan
 
-- [x] Docs prepared/reviewed (or `Docs: N/A — <reason>`)
+- [x] Docs prepared/reviewed if customer-facing feature (else omit)
 - [x] `bun run format` then `bun run ci` (required before opening the PR)
 - [ ] <QA / verify steps — prefer checks from the ticket>
 - [ ] <Live UI QA — required when the change is customer-facing; see below>

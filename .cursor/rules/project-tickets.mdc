@@ -26,13 +26,12 @@ Agents must never promote tickets to `done/` themselves.
 
 Do tickets in numeric order (filename prefix). See the tickets README for the ordered index.
 
-## Docs with every ticket
+## Docs for customer-facing features
 
-For **every** ticket (not only docs tickets):
+When a ticket ships a **customer-facing, shippable** surface (console extension, module UX, CLI, auth/RBAC/deploy/vault/etc. — not every chore/CI ticket):
 
-1. **Prepare** — while implementing, update or add pages under the app’s `docs/` tree (console: [`apps/console/docs/`](../../apps/console/docs/)) when behavior, APIs, CLI, glossary, or architecture change.
-2. **Review** — before leaving the ticket finished in `in-progress/`, spot-check `/docs` (and affected nested slugs) so copy matches the shipped work; glossary stays Plane A/B correct.
-3. Ship docs in the **same PR** as the code. If there is truly no docs surface, say `Docs: N/A — <reason>` in the PR test plan.
+1. **Prepare** — update or add pages under the app’s `docs/` tree (console: [`apps/console/docs/`](../../apps/console/docs/)) in the same PR.
+2. **Review** — before leaving the ticket finished in `in-progress/`, spot-check `/docs` so copy matches the shipped work; glossary stays Plane A/B correct.
 
 Full checklist: [`.agents/skills/thatlad-docs/SKILL.md`](../../.agents/skills/thatlad-docs/SKILL.md).
 
