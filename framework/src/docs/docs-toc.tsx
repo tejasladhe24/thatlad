@@ -26,6 +26,16 @@ function collectHeadings(root: HTMLElement | null): DocsTocHeading[] {
   return out
 }
 
+function headingsEqual(a: DocsTocHeading[], b: DocsTocHeading[]): boolean {
+  if (a.length !== b.length) return false
+  return a.every(
+    (heading, index) =>
+      heading.id === b[index]?.id &&
+      heading.text === b[index]?.text &&
+      heading.level === b[index]?.level
+  )
+}
+
 export function DocsToc({
   articleRef,
   pageKey,
@@ -39,7 +49,30 @@ export function DocsToc({
   const [headings, setHeadings] = useState<DocsTocHeading[]>([])
 
   useLayoutEffect(() => {
-    setHeadings(collectHeadings(articleRef.current))
+    const root = articleRef.current
+
+    function refresh() {
+      const next = collectHeadings(root)
+      setHeadings((prev) => (headingsEqual(prev, next) ? prev : next))
+    }
+
+    // Clear stale TOC immediately; Outlet content may land after this pass.
+    setHeadings([])
+    refresh()
+
+    if (!root) return
+
+    const observer = new MutationObserver(() => {
+      refresh()
+    })
+    observer.observe(root, { childList: true, subtree: true })
+
+    const frame = requestAnimationFrame(refresh)
+
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
   }, [articleRef, pageKey])
 
   if (headings.length === 0) return null
