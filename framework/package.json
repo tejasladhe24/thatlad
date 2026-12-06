@@ -31,6 +31,10 @@
     "./client": {
       "types": "./dist/client/index.d.ts",
       "default": "./src/client/index.ts"
+    },
+    "./docs": {
+      "types": "./dist/docs/index.d.ts",
+      "default": "./src/docs/index.ts"
     }
   },
   "types": "./dist/index.d.ts",

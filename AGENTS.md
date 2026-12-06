@@ -5,6 +5,7 @@ Follow these rules for every change in this repository.
 ## Required skills
 
 - [`.agents/skills/thatlad-git-workflow/SKILL.md`](.agents/skills/thatlad-git-workflow/SKILL.md) — commits / PRs; **`bun run format` then `bun run ci` before every PR** (to `dev` or `main`); branch names `feat|fix|chore/<n>-slug`; default squash one-ticket PRs → `dev`; stack + rebase-merge when batching; squash `DEPLOYMENT dev->main: …` → `main`
+- [`.agents/skills/thatlad-docs/SKILL.md`](.agents/skills/thatlad-docs/SKILL.md) — **prepare and review** in-app `docs/` for customer-facing shippable features (extensions, modules, CLI, …; same PR as the code)
 
 ## Product glossary (do not mix)
 
@@ -103,6 +104,7 @@ Request flow is one direction. No upward imports.
 ## Work tracking
 
 - Tickets live in [`.project/tickets/`](./.project/tickets/README.md) only (`todo/` / `in-progress/` / `blocked/` / `canceled/` / `done/`) — never Linear for this repo (see `.cursor/rules/project-tickets.mdc`)
+- **Docs gate:** customer-facing shippable features prepare/review app `docs/` (console: `apps/console/docs/`) — see [thatlad-docs](.agents/skills/thatlad-docs/SKILL.md)
 - Integration lands on **`dev`** via pull requests; promote **`dev` → `main`** only with a deployment PR ([git workflow](.agents/skills/thatlad-git-workflow/SKILL.md))
 
 ## Anti-patterns
@@ -114,3 +116,4 @@ Request flow is one direction. No upward imports.
 - Using “tenant” as a product keyword for Plane B
 - Form fields via `useState` + manual submit handlers instead of `@tanstack/react-form` + Zod
 - Creating or updating Linear issues for thatlad work
+- Shipping a customer-facing extension/module/CLI (etc.) without updating in-app docs

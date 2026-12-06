@@ -18,6 +18,14 @@ import {
   type ReactNode,
 } from "react"
 
+import {
+  DocsIndexPage,
+  DocsSlugPage,
+  ProjectDocsLayout,
+  docsConfigFromRegistry,
+  type DocsConfig,
+  type DocsRegistry,
+} from "../../docs"
 import type { ExtensionRegistry } from "../../extensions/types"
 import type { IShellStore } from "../ports"
 import { ShellRoot } from "../shell-root"
@@ -38,6 +46,13 @@ export type CreateAppRouterOptions = {
   topBarEnd?: ReactNode
   /** Start at this pathname with in-memory history (tests / SSR). */
   initialPathname?: string
+  /**
+   * Docs host + page extensions from `virtual:thatlad-docs-registry`
+   * (`docs/module.ts` + `docs/<page>/module.ts`).
+   */
+  docsRegistry?: DocsRegistry
+  /** Optional override; defaults to config built from `docsRegistry`. */
+  docs?: DocsConfig
 }
 
 export type AppRouterProps = CreateAppRouterOptions
@@ -50,11 +65,20 @@ const RenderNothing = (): null => null
  * `_shell` (pathless layout) mounts Shell chrome once. Its children render
  * nothing: pages stay mounted in MainCanvas, driven by the store. A sync
  * controller keeps URL ↔ store in step.
+ *
+ * `/docs` is a sibling of `_shell` — Mintlify-like Project docs chrome.
  */
 export function createAppRouter(options: CreateAppRouterOptions) {
   const title = options.title ?? "thatlad"
   const registry = options.registry
   const store = options.store ?? new ShellStore()
+  const docsConfig: DocsConfig = {
+    ...docsConfigFromRegistry(options.docsRegistry),
+    ...options.docs,
+    basePath: "/docs",
+    showBackToApp: true,
+    backHref: options.docs?.backHref ?? "/",
+  }
 
   const history: RouterHistory =
     options.initialPathname != null
@@ -131,6 +155,28 @@ export function createAppRouter(options: CreateAppRouterOptions) {
     component: RenderNothing,
   })
 
+  function DocsLayout(): ReactElement {
+    return <ProjectDocsLayout config={docsConfig} />
+  }
+
+  const docsRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "docs",
+    component: DocsLayout,
+  })
+
+  const docsIndexRoute = createRoute({
+    getParentRoute: () => docsRoute,
+    path: "/",
+    component: DocsIndexPage,
+  })
+
+  const docsSlugRoute = createRoute({
+    getParentRoute: () => docsRoute,
+    path: "$slug",
+    component: DocsSlugPage,
+  })
+
   const catchAllRoute = createRoute({
     getParentRoute: () => rootRoute,
     path: "$",
@@ -147,6 +193,7 @@ export function createAppRouter(options: CreateAppRouterOptions) {
       extensionsRoute,
       extensionRoute,
     ]),
+    docsRoute.addChildren([docsIndexRoute, docsSlugRoute]),
     catchAllRoute,
   ])
 

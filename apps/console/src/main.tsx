@@ -1,5 +1,6 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
+import { docsRegistry } from "virtual:thatlad-docs-registry"
 import { registry } from "virtual:thatlad-registry"
 
 import "@workspace/ui/globals.css"
@@ -39,6 +40,7 @@ createRoot(root).render(
             >
               <AppRouter
                 registry={registry}
+                docsRegistry={docsRegistry}
                 title="thatlad"
                 dashboard={ConsoleHomeDashboard}
                 topBarCenter={<OrganizationSwitcher />}

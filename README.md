@@ -4,15 +4,16 @@ Unified development and deployment framework + console for building modern web a
 
 ## Structure
 
-| Path               | Role                                                                       |
-| ------------------ | -------------------------------------------------------------------------- |
-| `apps/console`     | Vercel-like console (Projects, Deployments, Vault, Storage + Orgs/modules) |
-| `apps/portfolio`   | Personal portfolio site                                                    |
-| `apps/blog`        | Blog / SEO                                                                 |
-| `framework`        | `@thatlad/framework` + `thatlad` CLI                                       |
-| `modules/*/server` | Platform modules (Controller → Manager → Service → DAO)                    |
-| `packages/*`       | Typed clients (`@thatlad/auth`, …) and shared libs                         |
-| `projects/*`       | Apps built on the stack (dogfood: `model-router`)                          |
+| Path                | Role                                                                         |
+| ------------------- | ---------------------------------------------------------------------------- |
+| `apps/console`      | Vercel-like console (Projects, Deployments, Vault, Storage + Orgs/modules)   |
+| `apps/console/docs` | Console docs host + page extensions (framework + console docs at `/docs`)    |
+| `apps/portfolio`    | Personal portfolio site                                                      |
+| `apps/blog`         | Blog / SEO                                                                   |
+| `framework`         | `@thatlad/framework` + `thatlad` CLI (apps host docs via `docs/` extensions) |
+| `modules/*/server`  | Platform modules (Controller → Manager → Service → DAO)                      |
+| `packages/*`        | Typed clients (`@thatlad/auth`, …) and shared libs                           |
+| `projects/*`        | Apps built on the stack (dogfood: `model-router`)                            |
 
 ## Glossary
 

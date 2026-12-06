@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router"
 import { Badge } from "@workspace/ui/components/badge"
 import type { ReactElement } from "react"
 
@@ -40,6 +41,12 @@ export function StatusBar(): ReactElement {
       </div>
       <div data-slot="status-bar-end" className="flex items-center gap-2">
         <span>⌘K</span>
+        <Link
+          to="/docs"
+          className="text-muted-foreground transition-colors hover:text-foreground"
+        >
+          Docs
+        </Link>
         <span>thatlad shell</span>
       </div>
     </footer>

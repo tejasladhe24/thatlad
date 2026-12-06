@@ -8,5 +8,5 @@
       "@workspace/ui/*": ["../../packages/ui/src/*"]
     }
   },
-  "include": ["src", "extensions"]
+  "include": ["src", "extensions", "docs"]
 }
