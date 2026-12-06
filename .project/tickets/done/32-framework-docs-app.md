@@ -1,6 +1,6 @@
 # 32 — Framework + console docs (docs parent-extension)
 
-**Status:** in-progress  
+**Status:** done  
 **Phase:** 4  
 **Depends on:** Phase 3 console track preferred (not a hard dep)
 
