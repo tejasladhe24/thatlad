@@ -19,6 +19,7 @@ For commits and PRs, follow `.agents/skills/thatlad-git-workflow/SKILL.md` (`bun
 - Glossary: Organization/Member (console) vs Workspace/User/WorkspaceRole (app) — never mix
 - Forms: `@tanstack/react-form` + Zod — not `useState` field wiring (`.cursor/rules/tanstack-react-form.mdc`)
 - Console UI copy: product language only — no stub/ticket/architecture narration in the UI (`.cursor/rules/console-ui-copy.mdc`)
+- Docs: prepare and review app `docs/` for every ticket that changes behavior/APIs/glossary (`.agents/skills/thatlad-docs/SKILL.md`; `.cursor/rules/project-tickets.mdc`)
 
 ## Languages
 

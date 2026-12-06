@@ -37,13 +37,14 @@ Match AgencyOS / existing thatlad practice:
 
 **Required** at the repo root, in order:
 
-1. **`bun run format`** — write Prettier fixes so `format:check` does not fail CI.
-2. Commit any formatting changes (same branch; do not leave unstaged format drift).
-3. **`bun run ci`** — wait for a clean exit.
+1. **Docs prepared/reviewed** for the ticket — update app `docs/` when behavior/APIs/glossary change, or note `Docs: N/A` in the test plan ([thatlad-docs](../thatlad-docs/SKILL.md)).
+2. **`bun run format`** — write Prettier fixes so `format:check` does not fail CI.
+3. Commit any formatting changes (same branch; do not leave unstaged format drift).
+4. **`bun run ci`** — wait for a clean exit.
 
 - Do this for every PR — ticket PRs into `dev`, stack PRs into `dev`, and **DEPLOYMENT** PRs into `main`.
 - If CI fails: fix, re-run **`bun run format`** then **`bun run ci`**, then open/update the PR. Do not open or push a “CI later” PR.
-- Include both steps (checked off when green) in the PR **Test plan**.
+- Include format/ci (and docs) checked off when green in the PR **Test plan**.
 - Local equivalent scripts also exist as `pnpm format` / `pnpm ci` / root `package.json`; agents should prefer **`bun run format`** and **`bun run ci`** so behavior matches [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml).
 
 ## Merge strategy
@@ -139,6 +140,7 @@ fix(8): wire right-sheet chrome triggers
 
 ## Test plan
 
+- [x] Docs prepared/reviewed (or `Docs: N/A — <reason>`)
 - [x] `bun run format` then `bun run ci` (required before opening the PR)
 - [ ] <QA / verify steps — prefer checks from the ticket>
 - [ ] <Live UI QA — required when the change is customer-facing; see below>
@@ -146,13 +148,13 @@ fix(8): wire right-sheet chrome triggers
 
 ### Live UI QA (customer-facing)
 
-If the PR ships anything a user can see or interact with in the Shell, console extensions, auth screens, Home, settings, etc., the **Test plan must include live UI QA** steps, for example:
+If the PR ships anything a user can see or interact with in the Shell, console extensions, auth screens, Home, settings, **`/docs`**, etc., the **Test plan must include live UI QA** steps, for example:
 
-- Where to look (route / extension / widget)
+- Where to look (route / extension / widget / docs slug)
 - What should look or behave differently after merge
 - Local `thatlad` / console `dev` until a staging URL exists
 
-Skip live UI QA only for non-UI work (docs, CI, pure API/backend with no customer-visible surface). Say so briefly in the test plan when skipped.
+Skip live UI QA only for non-UI work (CI, pure API/backend with no customer-visible surface). Say so briefly in the test plan when skipped.
 
 Base branch: **`dev`**.
 
