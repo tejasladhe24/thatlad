@@ -27,7 +27,7 @@ Agents must never promote tickets to `done/` themselves.
 
 **Docs:** customer-facing shippable features (extensions, modules, CLI, …) prepare/review in-app `docs/` — see [thatlad-docs](../../.agents/skills/thatlad-docs/SKILL.md). Not required for every chore/CI ticket.
 
-## Order (1 → 42) — Phase 2 done; Phase 3 console IA/UI + Cloud links + git hosting + vault + RBAC; Phase 4 docs
+## Order (1 → 43) — Phase 2 done; Phase 3 console IA/UI + Cloud links + git hosting + vault + RBAC; Phase 4 docs; Phase 5 operator model
 
 Phase 0 (workspace foundation) and Phase 1 (framework shell + console POC) already shipped. Phase 2 tickets **1**–**18** are in `done/`. Phase 3 starts at **19** (console surfaces before real deploy).
 
@@ -90,8 +90,15 @@ Customer-owned cloud via Organization **Cloud link** (first provider: **Cloudfla
 
 **Done:** **32**, **33** (console `docs/` parent-extension + shared AppRouter docs model).
 
-**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20`). **Local stack `25`** after **`2`**. **`29` after `19`**. **`31` after `22`**. Git hosting: **`37` after `29`** (GitHub first; parallel to Cloud link track). RBAC: **`38` after `7`/`24`**; **`39` after `38`**; **`40` after `38`** (permission groups; can parallel **39**); **`41` after `40`** (toast errors); **`42` after `40`** (router nav / no view stores; can parallel **41**). Cloud link: **`34` → `35`**; then unblock **`26`** then **`27`/`28`**; **`36`** after **`34`** (prefer after **`26`** so a replacement path exists). Phase 4: **`32`** + **`33`** (33 proven via console `docs/` in 32). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
+### Phase 5 — operator / agency product model
 
-**Done:** **1**–**23**, **24**, **25** (local stack), **29**, **31**–**33**, **38**, **40**–**42**. **Open:** `in-progress/` — empty. `todo/` — **34**–**37**, **39**. `blocked/` — **26**, **27**, **28**. `canceled/` — vault-file **25**, HashiCorp **30**.
+Umbrella plan for solo-dev hosted console, domain signup, CLI handshake, independent Project repos, flattened modules, thatlad-hosted vs BYO cloud. Split into child tickets as workstreams ship.
 
-**Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles; Deployments branch→env classification consuming Environments after **29** / **37**; GitLab (and other) Git hosting backends after **37**; one-click stack migrate across Cloud links. Impersonation tracked as **39**.
+<!-- prettier-ignore -->
+43. Operator console product plan (agency solo-dev model) — `in-progress/43-operator-console-product-plan.md`
+
+**Dependencies:** Phase 2: `1` → `2` → `3` → `4` → `5` → `6` → `7`; `8`/`9` parallel after shell; `10` → `11` → `12`; extension track `13` → `14` then `15`/`16`/`17`; `18` independent. Phase 3: `19` → `20`; `21`/`22`/`23` after `19` (can parallel); **`24` after `19`** (prefer before or with `20`). **Local stack `25`** after **`2`**. **`29` after `19`**. **`31` after `22`**. Git hosting: **`37` after `29`** (GitHub first; parallel to Cloud link track). RBAC: **`38` after `7`/`24`**; **`39` after `38`**; **`40` after `38`** (permission groups; can parallel **39**); **`41` after `40`** (toast errors); **`42` after `40`** (router nav / no view stores; can parallel **41**). Cloud link: **`34` → `35`**; then unblock **`26`** then **`27`/`28`**; **`36`** after **`34`** (prefer after **`26`** so a replacement path exists). Phase 4: **`32`** + **`33`** (33 proven via console `docs/` in 32). Phase 5: **`43`** after **38** (coordinates **34**–**37**, **39**). Real Cloudflare adapter / `thatlad build` stays **after** this UI track. Extensions stay in-app folders — not publishable packages.
+
+**Done:** **1**–**23**, **24**, **25** (local stack), **29**, **31**–**33**, **38**, **40**–**42**. **Open:** `in-progress/` — **43**. `todo/` — **34**–**37**, **39**. `blocked/` — **26**, **27**, **28**. `canceled/` — vault-file **25**, HashiCorp **30**.
+
+**Deferred (later tickets):** real Cloudflare adapter / `thatlad build`, ChatPanel, Plane B product UX beyond APIs needed for console, observability/CDN/firewall nav from reference consoles; Deployments branch→env classification consuming Environments after **29** / **37**; GitLab (and other) Git hosting backends after **37**; one-click stack migrate across Cloud links. Impersonation tracked as **39**. Operator model streams under **43**.
