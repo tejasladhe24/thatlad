@@ -74,20 +74,20 @@ Never mix Plane A/B glossary ([AGENTS.md](../../AGENTS.md)).
 
 ## Implementation workstreams (split or sequence as needed)
 
-| # | Workstream | Notes |
-| - | ---------- | ----- |
-| A | Decouple `projects/*` from pnpm workspace + README | Quick chore; unblocks mental model |
-| B | Flatten `modules/<name>/` (drop `server`/`ui` nesting) | Workspace + tsconfig + docs paths |
-| C | Org domain column + signup/join-request APIs + UI | Auth / Members; product copy only |
-| D | Super admin env bootstrap | Seed + first-login |
-| E | `thatlad init` platform scaffold | No `projects/` workspace package |
-| F | Same-origin gateway deploy story + docs | Adapters later; document contract now |
-| G | CLI handshake + `pair` + credential store | `/api/v1/cli-handshake` |
-| H | CLI project CRUD + status + anywhere scaffold | Replaces placeholder `thatlad create` |
-| I | Git bind → linked status ([37](../todo/37-console-github-git-hosting.md)) | Status reads console git fields |
-| J | thatlad-hosted vs BYO cloud mode on Project | Coordinates with **34**/**35** |
-| K | Project-local domain module layout docs + scaffold hooks | CRM-style server in Project |
-| L | Console docs pass | CLI, auth, modules, glossary, deploy |
+| #   | Workstream                                                                | Notes                                 |
+| --- | ------------------------------------------------------------------------- | ------------------------------------- |
+| A   | Decouple `projects/*` from pnpm workspace + README                        | Quick chore; unblocks mental model    |
+| B   | Flatten `modules/<name>/` (drop `server`/`ui` nesting)                    | Workspace + tsconfig + docs paths     |
+| C   | Org domain column + signup/join-request APIs + UI                         | Auth / Members; product copy only     |
+| D   | Super admin env bootstrap                                                 | Seed + first-login                    |
+| E   | `thatlad init` platform scaffold                                          | No `projects/` workspace package      |
+| F   | Same-origin gateway deploy story + docs                                   | Adapters later; document contract now |
+| G   | CLI handshake + `pair` + credential store                                 | `/api/v1/cli-handshake`               |
+| H   | CLI project CRUD + status + anywhere scaffold                             | Replaces placeholder `thatlad create` |
+| I   | Git bind → linked status ([37](../todo/37-console-github-git-hosting.md)) | Status reads console git fields       |
+| J   | thatlad-hosted vs BYO cloud mode on Project                               | Coordinates with **34**/**35**        |
+| K   | Project-local domain module layout docs + scaffold hooks                  | CRM-style server in Project           |
+| L   | Console docs pass                                                         | CLI, auth, modules, glossary, deploy  |
 
 ## Out of scope (this umbrella)
 
